@@ -14,6 +14,9 @@ const VIEW_PERMISSION: Record<ApprovalDocType, string> = {
   WORK_ORDER_COST: PERMISSIONS.WORK_ORDER_VIEW.code,
   CASH_ADVANCE: PERMISSIONS.CASH_ADVANCE_VIEW.code,
   ADVANCE_RETURN: PERMISSIONS.CASH_ADVANCE_VIEW.code,
+  DAMAGE_REPORT: 'damage_report:read',
+  PURCHASE_REQUEST: 'purchase_request:read',
+
 };
 
 export interface ApprovalEntry {

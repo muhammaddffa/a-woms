@@ -1,0 +1,1 @@
+TS=$(login supir1); TG=$(login garasi); TK=$(login kepalagarasi); TF=$(login keuangan); TD=$(login direktur); TA=$(login admin)

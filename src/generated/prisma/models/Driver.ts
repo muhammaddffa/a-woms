@@ -29,6 +29,7 @@ export type DriverMinAggregateOutputType = {
   code: string | null
   name: string | null
   phone: string | null
+  userId: string | null
 }
 
 export type DriverMaxAggregateOutputType = {
@@ -36,6 +37,7 @@ export type DriverMaxAggregateOutputType = {
   code: string | null
   name: string | null
   phone: string | null
+  userId: string | null
 }
 
 export type DriverCountAggregateOutputType = {
@@ -43,6 +45,7 @@ export type DriverCountAggregateOutputType = {
   code: number
   name: number
   phone: number
+  userId: number
   _all: number
 }
 
@@ -52,6 +55,7 @@ export type DriverMinAggregateInputType = {
   code?: true
   name?: true
   phone?: true
+  userId?: true
 }
 
 export type DriverMaxAggregateInputType = {
@@ -59,6 +63,7 @@ export type DriverMaxAggregateInputType = {
   code?: true
   name?: true
   phone?: true
+  userId?: true
 }
 
 export type DriverCountAggregateInputType = {
@@ -66,6 +71,7 @@ export type DriverCountAggregateInputType = {
   code?: true
   name?: true
   phone?: true
+  userId?: true
   _all?: true
 }
 
@@ -146,6 +152,7 @@ export type DriverGroupByOutputType = {
   code: string
   name: string
   phone: string | null
+  userId: string | null
   _count: DriverCountAggregateOutputType | null
   _min: DriverMinAggregateOutputType | null
   _max: DriverMaxAggregateOutputType | null
@@ -174,7 +181,10 @@ export type DriverWhereInput = {
   code?: Prisma.StringFilter<"Driver"> | string
   name?: Prisma.StringFilter<"Driver"> | string
   phone?: Prisma.StringNullableFilter<"Driver"> | string | null
+  userId?: Prisma.UuidNullableFilter<"Driver"> | string | null
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   workOrderItems?: Prisma.WorkOrderItemListRelationFilter
+  damageReports?: Prisma.DamageReportListRelationFilter
 }
 
 export type DriverOrderByWithRelationInput = {
@@ -182,25 +192,32 @@ export type DriverOrderByWithRelationInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
   workOrderItems?: Prisma.WorkOrderItemOrderByRelationAggregateInput
+  damageReports?: Prisma.DamageReportOrderByRelationAggregateInput
 }
 
 export type DriverWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   code?: string
+  userId?: string
   AND?: Prisma.DriverWhereInput | Prisma.DriverWhereInput[]
   OR?: Prisma.DriverWhereInput[]
   NOT?: Prisma.DriverWhereInput | Prisma.DriverWhereInput[]
   name?: Prisma.StringFilter<"Driver"> | string
   phone?: Prisma.StringNullableFilter<"Driver"> | string | null
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   workOrderItems?: Prisma.WorkOrderItemListRelationFilter
-}, "id" | "code">
+  damageReports?: Prisma.DamageReportListRelationFilter
+}, "id" | "code" | "userId">
 
 export type DriverOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.DriverCountOrderByAggregateInput
   _max?: Prisma.DriverMaxOrderByAggregateInput
   _min?: Prisma.DriverMinOrderByAggregateInput
@@ -214,6 +231,7 @@ export type DriverScalarWhereWithAggregatesInput = {
   code?: Prisma.StringWithAggregatesFilter<"Driver"> | string
   name?: Prisma.StringWithAggregatesFilter<"Driver"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"Driver"> | string | null
+  userId?: Prisma.UuidNullableWithAggregatesFilter<"Driver"> | string | null
 }
 
 export type DriverCreateInput = {
@@ -221,7 +239,9 @@ export type DriverCreateInput = {
   code: string
   name: string
   phone?: string | null
+  user?: Prisma.UserCreateNestedOneWithoutDriverInput
   workOrderItems?: Prisma.WorkOrderItemCreateNestedManyWithoutDriverInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUncheckedCreateInput = {
@@ -229,7 +249,9 @@ export type DriverUncheckedCreateInput = {
   code: string
   name: string
   phone?: string | null
+  userId?: string | null
   workOrderItems?: Prisma.WorkOrderItemUncheckedCreateNestedManyWithoutDriverInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUpdateInput = {
@@ -237,7 +259,9 @@ export type DriverUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneWithoutDriverNestedInput
   workOrderItems?: Prisma.WorkOrderItemUpdateManyWithoutDriverNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverUncheckedUpdateInput = {
@@ -245,7 +269,9 @@ export type DriverUncheckedUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workOrderItems?: Prisma.WorkOrderItemUncheckedUpdateManyWithoutDriverNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverCreateManyInput = {
@@ -253,6 +279,7 @@ export type DriverCreateManyInput = {
   code: string
   name: string
   phone?: string | null
+  userId?: string | null
 }
 
 export type DriverUpdateManyMutationInput = {
@@ -267,6 +294,12 @@ export type DriverUncheckedUpdateManyInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type DriverNullableScalarRelationFilter = {
+  is?: Prisma.DriverWhereInput | null
+  isNot?: Prisma.DriverWhereInput | null
 }
 
 export type DriverCountOrderByAggregateInput = {
@@ -274,6 +307,7 @@ export type DriverCountOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type DriverMaxOrderByAggregateInput = {
@@ -281,6 +315,7 @@ export type DriverMaxOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type DriverMinOrderByAggregateInput = {
@@ -288,11 +323,39 @@ export type DriverMinOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
-export type DriverNullableScalarRelationFilter = {
-  is?: Prisma.DriverWhereInput | null
-  isNot?: Prisma.DriverWhereInput | null
+export type DriverCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutUserInput, Prisma.DriverUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutUserInput
+  connect?: Prisma.DriverWhereUniqueInput
+}
+
+export type DriverUncheckedCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutUserInput, Prisma.DriverUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutUserInput
+  connect?: Prisma.DriverWhereUniqueInput
+}
+
+export type DriverUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutUserInput, Prisma.DriverUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutUserInput
+  upsert?: Prisma.DriverUpsertWithoutUserInput
+  disconnect?: Prisma.DriverWhereInput | boolean
+  delete?: Prisma.DriverWhereInput | boolean
+  connect?: Prisma.DriverWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DriverUpdateToOneWithWhereWithoutUserInput, Prisma.DriverUpdateWithoutUserInput>, Prisma.DriverUncheckedUpdateWithoutUserInput>
+}
+
+export type DriverUncheckedUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutUserInput, Prisma.DriverUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutUserInput
+  upsert?: Prisma.DriverUpsertWithoutUserInput
+  disconnect?: Prisma.DriverWhereInput | boolean
+  delete?: Prisma.DriverWhereInput | boolean
+  connect?: Prisma.DriverWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DriverUpdateToOneWithWhereWithoutUserInput, Prisma.DriverUpdateWithoutUserInput>, Prisma.DriverUncheckedUpdateWithoutUserInput>
 }
 
 export type DriverCreateNestedOneWithoutWorkOrderItemsInput = {
@@ -311,11 +374,81 @@ export type DriverUpdateOneWithoutWorkOrderItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DriverUpdateToOneWithWhereWithoutWorkOrderItemsInput, Prisma.DriverUpdateWithoutWorkOrderItemsInput>, Prisma.DriverUncheckedUpdateWithoutWorkOrderItemsInput>
 }
 
+export type DriverCreateNestedOneWithoutDamageReportsInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutDamageReportsInput, Prisma.DriverUncheckedCreateWithoutDamageReportsInput>
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutDamageReportsInput
+  connect?: Prisma.DriverWhereUniqueInput
+}
+
+export type DriverUpdateOneWithoutDamageReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutDamageReportsInput, Prisma.DriverUncheckedCreateWithoutDamageReportsInput>
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutDamageReportsInput
+  upsert?: Prisma.DriverUpsertWithoutDamageReportsInput
+  disconnect?: Prisma.DriverWhereInput | boolean
+  delete?: Prisma.DriverWhereInput | boolean
+  connect?: Prisma.DriverWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DriverUpdateToOneWithWhereWithoutDamageReportsInput, Prisma.DriverUpdateWithoutDamageReportsInput>, Prisma.DriverUncheckedUpdateWithoutDamageReportsInput>
+}
+
+export type DriverCreateWithoutUserInput = {
+  id?: string
+  code: string
+  name: string
+  phone?: string | null
+  workOrderItems?: Prisma.WorkOrderItemCreateNestedManyWithoutDriverInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutDriverInput
+}
+
+export type DriverUncheckedCreateWithoutUserInput = {
+  id?: string
+  code: string
+  name: string
+  phone?: string | null
+  workOrderItems?: Prisma.WorkOrderItemUncheckedCreateNestedManyWithoutDriverInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutDriverInput
+}
+
+export type DriverCreateOrConnectWithoutUserInput = {
+  where: Prisma.DriverWhereUniqueInput
+  create: Prisma.XOR<Prisma.DriverCreateWithoutUserInput, Prisma.DriverUncheckedCreateWithoutUserInput>
+}
+
+export type DriverUpsertWithoutUserInput = {
+  update: Prisma.XOR<Prisma.DriverUpdateWithoutUserInput, Prisma.DriverUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.DriverCreateWithoutUserInput, Prisma.DriverUncheckedCreateWithoutUserInput>
+  where?: Prisma.DriverWhereInput
+}
+
+export type DriverUpdateToOneWithWhereWithoutUserInput = {
+  where?: Prisma.DriverWhereInput
+  data: Prisma.XOR<Prisma.DriverUpdateWithoutUserInput, Prisma.DriverUncheckedUpdateWithoutUserInput>
+}
+
+export type DriverUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workOrderItems?: Prisma.WorkOrderItemUpdateManyWithoutDriverNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutDriverNestedInput
+}
+
+export type DriverUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workOrderItems?: Prisma.WorkOrderItemUncheckedUpdateManyWithoutDriverNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutDriverNestedInput
+}
+
 export type DriverCreateWithoutWorkOrderItemsInput = {
   id?: string
   code: string
   name: string
   phone?: string | null
+  user?: Prisma.UserCreateNestedOneWithoutDriverInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUncheckedCreateWithoutWorkOrderItemsInput = {
@@ -323,6 +456,8 @@ export type DriverUncheckedCreateWithoutWorkOrderItemsInput = {
   code: string
   name: string
   phone?: string | null
+  userId?: string | null
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutDriverInput
 }
 
 export type DriverCreateOrConnectWithoutWorkOrderItemsInput = {
@@ -346,6 +481,8 @@ export type DriverUpdateWithoutWorkOrderItemsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneWithoutDriverNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverUncheckedUpdateWithoutWorkOrderItemsInput = {
@@ -353,6 +490,60 @@ export type DriverUncheckedUpdateWithoutWorkOrderItemsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutDriverNestedInput
+}
+
+export type DriverCreateWithoutDamageReportsInput = {
+  id?: string
+  code: string
+  name: string
+  phone?: string | null
+  user?: Prisma.UserCreateNestedOneWithoutDriverInput
+  workOrderItems?: Prisma.WorkOrderItemCreateNestedManyWithoutDriverInput
+}
+
+export type DriverUncheckedCreateWithoutDamageReportsInput = {
+  id?: string
+  code: string
+  name: string
+  phone?: string | null
+  userId?: string | null
+  workOrderItems?: Prisma.WorkOrderItemUncheckedCreateNestedManyWithoutDriverInput
+}
+
+export type DriverCreateOrConnectWithoutDamageReportsInput = {
+  where: Prisma.DriverWhereUniqueInput
+  create: Prisma.XOR<Prisma.DriverCreateWithoutDamageReportsInput, Prisma.DriverUncheckedCreateWithoutDamageReportsInput>
+}
+
+export type DriverUpsertWithoutDamageReportsInput = {
+  update: Prisma.XOR<Prisma.DriverUpdateWithoutDamageReportsInput, Prisma.DriverUncheckedUpdateWithoutDamageReportsInput>
+  create: Prisma.XOR<Prisma.DriverCreateWithoutDamageReportsInput, Prisma.DriverUncheckedCreateWithoutDamageReportsInput>
+  where?: Prisma.DriverWhereInput
+}
+
+export type DriverUpdateToOneWithWhereWithoutDamageReportsInput = {
+  where?: Prisma.DriverWhereInput
+  data: Prisma.XOR<Prisma.DriverUpdateWithoutDamageReportsInput, Prisma.DriverUncheckedUpdateWithoutDamageReportsInput>
+}
+
+export type DriverUpdateWithoutDamageReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneWithoutDriverNestedInput
+  workOrderItems?: Prisma.WorkOrderItemUpdateManyWithoutDriverNestedInput
+}
+
+export type DriverUncheckedUpdateWithoutDamageReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workOrderItems?: Prisma.WorkOrderItemUncheckedUpdateManyWithoutDriverNestedInput
 }
 
 
@@ -362,10 +553,12 @@ export type DriverUncheckedUpdateWithoutWorkOrderItemsInput = {
 
 export type DriverCountOutputType = {
   workOrderItems: number
+  damageReports: number
 }
 
 export type DriverCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workOrderItems?: boolean | DriverCountOutputTypeCountWorkOrderItemsArgs
+  damageReports?: boolean | DriverCountOutputTypeCountDamageReportsArgs
 }
 
 /**
@@ -385,13 +578,23 @@ export type DriverCountOutputTypeCountWorkOrderItemsArgs<ExtArgs extends runtime
   where?: Prisma.WorkOrderItemWhereInput
 }
 
+/**
+ * DriverCountOutputType without action
+ */
+export type DriverCountOutputTypeCountDamageReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DamageReportWhereInput
+}
+
 
 export type DriverSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   code?: boolean
   name?: boolean
   phone?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.Driver$userArgs<ExtArgs>
   workOrderItems?: boolean | Prisma.Driver$workOrderItemsArgs<ExtArgs>
+  damageReports?: boolean | Prisma.Driver$damageReportsArgs<ExtArgs>
   _count?: boolean | Prisma.DriverCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["driver"]>
 
@@ -400,6 +603,8 @@ export type DriverSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   code?: boolean
   name?: boolean
   phone?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.Driver$userArgs<ExtArgs>
 }, ExtArgs["result"]["driver"]>
 
 export type DriverSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -407,6 +612,8 @@ export type DriverSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   code?: boolean
   name?: boolean
   phone?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.Driver$userArgs<ExtArgs>
 }, ExtArgs["result"]["driver"]>
 
 export type DriverSelectScalar = {
@@ -414,26 +621,36 @@ export type DriverSelectScalar = {
   code?: boolean
   name?: boolean
   phone?: boolean
+  userId?: boolean
 }
 
-export type DriverOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "phone", ExtArgs["result"]["driver"]>
+export type DriverOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "phone" | "userId", ExtArgs["result"]["driver"]>
 export type DriverInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Driver$userArgs<ExtArgs>
   workOrderItems?: boolean | Prisma.Driver$workOrderItemsArgs<ExtArgs>
+  damageReports?: boolean | Prisma.Driver$damageReportsArgs<ExtArgs>
   _count?: boolean | Prisma.DriverCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type DriverIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type DriverIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type DriverIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Driver$userArgs<ExtArgs>
+}
+export type DriverIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Driver$userArgs<ExtArgs>
+}
 
 export type $DriverPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Driver"
   objects: {
+    user: Prisma.$UserPayload<ExtArgs> | null
     workOrderItems: Prisma.$WorkOrderItemPayload<ExtArgs>[]
+    damageReports: Prisma.$DamageReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     code: string
     name: string
     phone: string | null
+    userId: string | null
   }, ExtArgs["result"]["driver"]>
   composites: {}
 }
@@ -828,7 +1045,9 @@ readonly fields: DriverFieldRefs;
  */
 export interface Prisma__DriverClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  user<T extends Prisma.Driver$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Driver$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   workOrderItems<T extends Prisma.Driver$workOrderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Driver$workOrderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  damageReports<T extends Prisma.Driver$damageReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Driver$damageReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DamageReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -862,6 +1081,7 @@ export interface DriverFieldRefs {
   readonly code: Prisma.FieldRef<"Driver", 'String'>
   readonly name: Prisma.FieldRef<"Driver", 'String'>
   readonly phone: Prisma.FieldRef<"Driver", 'String'>
+  readonly userId: Prisma.FieldRef<"Driver", 'String'>
 }
     
 
@@ -1116,6 +1336,10 @@ export type DriverCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    */
   data: Prisma.DriverCreateManyInput | Prisma.DriverCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DriverIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1186,6 +1410,10 @@ export type DriverUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many Drivers to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DriverIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1255,6 +1483,25 @@ export type DriverDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * Driver.user
+ */
+export type Driver$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
  * Driver.workOrderItems
  */
 export type Driver$workOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1276,6 +1523,30 @@ export type Driver$workOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.WorkOrderItemScalarFieldEnum | Prisma.WorkOrderItemScalarFieldEnum[]
+}
+
+/**
+ * Driver.damageReports
+ */
+export type Driver$damageReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DamageReport
+   */
+  select?: Prisma.DamageReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DamageReport
+   */
+  omit?: Prisma.DamageReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DamageReportInclude<ExtArgs> | null
+  where?: Prisma.DamageReportWhereInput
+  orderBy?: Prisma.DamageReportOrderByWithRelationInput | Prisma.DamageReportOrderByWithRelationInput[]
+  cursor?: Prisma.DamageReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DamageReportScalarFieldEnum | Prisma.DamageReportScalarFieldEnum[]
 }
 
 /**

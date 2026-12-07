@@ -27,6 +27,16 @@ import { CashAdvanceModule } from './cash-advance/cash-advance.module.js';
 import { WorkflowSettingModule } from './workflow-setting/workflow-setting.module.js';
 import { AdvanceReturnModule } from './advance-return/advance-return.module.js';
 import { ContainerPositionModule } from './container-position/container-position.module.js';
+import { ReportModule } from './report/report.module.js';
+import { PartModule } from './part/part.module.js';
+import { VehicleComponentModule } from './vehicle-component/vehicle-component.module.js';
+import { StockModule } from './stock/stock.module.js';
+import { WarehouseModule } from './warehouse/warehouse.module.js';
+import { DamageReportModule } from './damage-report/damage-report.module.js';
+import { DamageAssessmentModule } from './damage-assessment/damage-assessment.module.js';
+import { RepairOrderModule } from './repair/repair-order.module.js';
+import { PurchaseRequestModule } from './Purchase/purchase-request.module.js';
+import { GarageReportModule } from './garage-report/garage-report.module.js';
 
 @Module({
   imports: [
@@ -49,10 +59,19 @@ import { ContainerPositionModule } from './container-position/container-position
     PlannedCostModule,
     CashAdvanceModule,
     WorkflowSettingModule,
-    BillableChargeModule,
-    PlannedCostModule,
     AdvanceReturnModule,
     ContainerPositionModule,
+    ReportModule,
+    // Modul garasi (Step 7a)
+    PartModule,
+    VehicleComponentModule,
+    StockModule,
+    WarehouseModule,
+    DamageReportModule,
+    DamageAssessmentModule, // Step 7b: penilaian kerusakan
+    RepairOrderModule, // Step 7e: pelaksanaan perintah perbaikan
+    PurchaseRequestModule, // Step 7f: permintaan pembelian part
+    GarageReportModule, // Step 7g: laporan garasi
   ],
   // controllers: [AppController],
   providers: [

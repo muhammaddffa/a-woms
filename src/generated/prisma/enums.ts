@@ -73,7 +73,8 @@ export type CostBearer = (typeof CostBearer)[keyof typeof CostBearer]
 
 export const CashAdvanceType = {
   OPERATIONAL: 'OPERATIONAL',
-  DRIVER_ALLOWANCE: 'DRIVER_ALLOWANCE'
+  DRIVER_ALLOWANCE: 'DRIVER_ALLOWANCE',
+  PART_PURCHASE: 'PART_PURCHASE'
 } as const
 
 export type CashAdvanceType = (typeof CashAdvanceType)[keyof typeof CashAdvanceType]
@@ -116,7 +117,9 @@ export type AdvanceReturnDirection = (typeof AdvanceReturnDirection)[keyof typeo
 export const ApprovalDocType = {
   WORK_ORDER_COST: 'WORK_ORDER_COST',
   CASH_ADVANCE: 'CASH_ADVANCE',
-  ADVANCE_RETURN: 'ADVANCE_RETURN'
+  ADVANCE_RETURN: 'ADVANCE_RETURN',
+  DAMAGE_REPORT: 'DAMAGE_REPORT',
+  PURCHASE_REQUEST: 'PURCHASE_REQUEST'
 } as const
 
 export type ApprovalDocType = (typeof ApprovalDocType)[keyof typeof ApprovalDocType]
@@ -130,7 +133,11 @@ export const ApprovalStep = {
   REPORT_SUBMIT: 'REPORT_SUBMIT',
   REPORT_CHECK: 'REPORT_CHECK',
   REPORT_APPROVE: 'REPORT_APPROVE',
-  RECEIVE: 'RECEIVE'
+  RECEIVE: 'RECEIVE',
+  START: 'START',
+  COMPLETE: 'COMPLETE',
+  SUBMIT: 'SUBMIT',
+  PRICE: 'PRICE'
 } as const
 
 export type ApprovalStep = (typeof ApprovalStep)[keyof typeof ApprovalStep]
@@ -150,7 +157,9 @@ export const AttachmentOwnerType = {
   CASH_ADVANCE_ITEM: 'CASH_ADVANCE_ITEM',
   CASH_ADVANCE_EXTRA_COST: 'CASH_ADVANCE_EXTRA_COST',
   ADVANCE_RETURN: 'ADVANCE_RETURN',
-  WORK_ORDER_ITEM: 'WORK_ORDER_ITEM'
+  WORK_ORDER_ITEM: 'WORK_ORDER_ITEM',
+  DAMAGE_REPORT: 'DAMAGE_REPORT',
+  DAMAGE_INSPECTION: 'DAMAGE_INSPECTION'
 } as const
 
 export type AttachmentOwnerType = (typeof AttachmentOwnerType)[keyof typeof AttachmentOwnerType]
@@ -173,3 +182,116 @@ export const AccountingEventStatus = {
 } as const
 
 export type AccountingEventStatus = (typeof AccountingEventStatus)[keyof typeof AccountingEventStatus]
+
+
+export const AssetType = {
+  TRUCK_HEAD: 'TRUCK_HEAD',
+  TRAILER: 'TRAILER',
+  CHASSIS: 'CHASSIS',
+  OTHER: 'OTHER'
+} as const
+
+export type AssetType = (typeof AssetType)[keyof typeof AssetType]
+
+
+export const StockMovementType = {
+  IN: 'IN',
+  OUT: 'OUT',
+  ADJUST: 'ADJUST'
+} as const
+
+export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
+
+
+export const StockSourceType = {
+  OPENING_BALANCE: 'OPENING_BALANCE',
+  PURCHASE_RECEIPT: 'PURCHASE_RECEIPT',
+  REPAIR_ORDER: 'REPAIR_ORDER',
+  STOCK_OPNAME: 'STOCK_OPNAME',
+  MANUAL_ADJUSTMENT: 'MANUAL_ADJUSTMENT'
+} as const
+
+export type StockSourceType = (typeof StockSourceType)[keyof typeof StockSourceType]
+
+
+export const DamageUrgency = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL'
+} as const
+
+export type DamageUrgency = (typeof DamageUrgency)[keyof typeof DamageUrgency]
+
+
+export const DamageReportStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  INSPECTING: 'INSPECTING',
+  CONFIRMED: 'CONFIRMED',
+  ASSESSED: 'ASSESSED',
+  WAITING_PART: 'WAITING_PART',
+  APPROVED: 'APPROVED',
+  IN_REPAIR: 'IN_REPAIR',
+  DONE: 'DONE',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type DamageReportStatus = (typeof DamageReportStatus)[keyof typeof DamageReportStatus]
+
+
+export const DamageInspectionResult = {
+  CONFIRMED: 'CONFIRMED',
+  NOT_PROVEN: 'NOT_PROVEN'
+} as const
+
+export type DamageInspectionResult = (typeof DamageInspectionResult)[keyof typeof DamageInspectionResult]
+
+
+export const AssessmentDecision = {
+  PERBAIKI: 'PERBAIKI',
+  GANTI_PART_BARU: 'GANTI_PART_BARU',
+  GANTI_PART_ALTERNATIF: 'GANTI_PART_ALTERNATIF',
+  TIDAK_PERLU_TINDAKAN: 'TIDAK_PERLU_TINDAKAN'
+} as const
+
+export type AssessmentDecision = (typeof AssessmentDecision)[keyof typeof AssessmentDecision]
+
+
+export const RepairOrderStatus = {
+  ISSUED: 'ISSUED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  DONE: 'DONE',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type RepairOrderStatus = (typeof RepairOrderStatus)[keyof typeof RepairOrderStatus]
+
+
+export const ReservationStatus = {
+  ACTIVE: 'ACTIVE',
+  CONSUMED: 'CONSUMED',
+  RELEASED: 'RELEASED'
+} as const
+
+export type ReservationStatus = (typeof ReservationStatus)[keyof typeof ReservationStatus]
+
+
+export const PurchaseRequestStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  PRICED: 'PRICED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PurchaseRequestStatus = (typeof PurchaseRequestStatus)[keyof typeof PurchaseRequestStatus]
+
+
+export const PurchaseRequestSource = {
+  WAITING_PART: 'WAITING_PART',
+  LOW_STOCK: 'LOW_STOCK',
+  MANUAL: 'MANUAL'
+} as const
+
+export type PurchaseRequestSource = (typeof PurchaseRequestSource)[keyof typeof PurchaseRequestSource]

@@ -514,6 +514,11 @@ export type WorkOrderScalarRelationFilter = {
   isNot?: Prisma.WorkOrderWhereInput
 }
 
+export type WorkOrderNullableScalarRelationFilter = {
+  is?: Prisma.WorkOrderWhereInput | null
+  isNot?: Prisma.WorkOrderWhereInput | null
+}
+
 export type WorkOrderCreateNestedManyWithoutCreatedByInput = {
   create?: Prisma.XOR<Prisma.WorkOrderCreateWithoutCreatedByInput, Prisma.WorkOrderUncheckedCreateWithoutCreatedByInput> | Prisma.WorkOrderCreateWithoutCreatedByInput[] | Prisma.WorkOrderUncheckedCreateWithoutCreatedByInput[]
   connectOrCreate?: Prisma.WorkOrderCreateOrConnectWithoutCreatedByInput | Prisma.WorkOrderCreateOrConnectWithoutCreatedByInput[]
@@ -622,10 +627,12 @@ export type WorkOrderCreateNestedOneWithoutCashAdvancesInput = {
   connect?: Prisma.WorkOrderWhereUniqueInput
 }
 
-export type WorkOrderUpdateOneRequiredWithoutCashAdvancesNestedInput = {
+export type WorkOrderUpdateOneWithoutCashAdvancesNestedInput = {
   create?: Prisma.XOR<Prisma.WorkOrderCreateWithoutCashAdvancesInput, Prisma.WorkOrderUncheckedCreateWithoutCashAdvancesInput>
   connectOrCreate?: Prisma.WorkOrderCreateOrConnectWithoutCashAdvancesInput
   upsert?: Prisma.WorkOrderUpsertWithoutCashAdvancesInput
+  disconnect?: Prisma.WorkOrderWhereInput | boolean
+  delete?: Prisma.WorkOrderWhereInput | boolean
   connect?: Prisma.WorkOrderWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkOrderUpdateToOneWithWhereWithoutCashAdvancesInput, Prisma.WorkOrderUpdateWithoutCashAdvancesInput>, Prisma.WorkOrderUncheckedUpdateWithoutCashAdvancesInput>
 }

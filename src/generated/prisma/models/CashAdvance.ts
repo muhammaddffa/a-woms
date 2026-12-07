@@ -239,7 +239,7 @@ export type CashAdvanceGroupByOutputType = {
   id: string
   number: string
   advanceType: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId: string | null
   advanceDate: Date
   recipient: string
   holderId: string | null
@@ -280,7 +280,7 @@ export type CashAdvanceWhereInput = {
   id?: Prisma.UuidFilter<"CashAdvance"> | string
   number?: Prisma.StringFilter<"CashAdvance"> | string
   advanceType?: Prisma.EnumCashAdvanceTypeFilter<"CashAdvance"> | $Enums.CashAdvanceType
-  workOrderId?: Prisma.UuidFilter<"CashAdvance"> | string
+  workOrderId?: Prisma.UuidNullableFilter<"CashAdvance"> | string | null
   advanceDate?: Prisma.DateTimeFilter<"CashAdvance"> | Date | string
   recipient?: Prisma.StringFilter<"CashAdvance"> | string
   holderId?: Prisma.UuidNullableFilter<"CashAdvance"> | string | null
@@ -292,20 +292,21 @@ export type CashAdvanceWhereInput = {
   createdById?: Prisma.UuidNullableFilter<"CashAdvance"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CashAdvance"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CashAdvance"> | Date | string
-  workOrder?: Prisma.XOR<Prisma.WorkOrderScalarRelationFilter, Prisma.WorkOrderWhereInput>
+  workOrder?: Prisma.XOR<Prisma.WorkOrderNullableScalarRelationFilter, Prisma.WorkOrderWhereInput> | null
   holder?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   cashAccount?: Prisma.XOR<Prisma.CashAccountNullableScalarRelationFilter, Prisma.CashAccountWhereInput> | null
   items?: Prisma.CashAdvanceItemListRelationFilter
   extraCosts?: Prisma.CashAdvanceExtraCostListRelationFilter
   returnItems?: Prisma.AdvanceReturnItemListRelationFilter
+  purchaseReceipt?: Prisma.XOR<Prisma.PurchaseReceiptNullableScalarRelationFilter, Prisma.PurchaseReceiptWhereInput> | null
 }
 
 export type CashAdvanceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   number?: Prisma.SortOrder
   advanceType?: Prisma.SortOrder
-  workOrderId?: Prisma.SortOrder
+  workOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
   advanceDate?: Prisma.SortOrder
   recipient?: Prisma.SortOrder
   holderId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -324,6 +325,7 @@ export type CashAdvanceOrderByWithRelationInput = {
   items?: Prisma.CashAdvanceItemOrderByRelationAggregateInput
   extraCosts?: Prisma.CashAdvanceExtraCostOrderByRelationAggregateInput
   returnItems?: Prisma.AdvanceReturnItemOrderByRelationAggregateInput
+  purchaseReceipt?: Prisma.PurchaseReceiptOrderByWithRelationInput
 }
 
 export type CashAdvanceWhereUniqueInput = Prisma.AtLeast<{
@@ -333,7 +335,7 @@ export type CashAdvanceWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CashAdvanceWhereInput[]
   NOT?: Prisma.CashAdvanceWhereInput | Prisma.CashAdvanceWhereInput[]
   advanceType?: Prisma.EnumCashAdvanceTypeFilter<"CashAdvance"> | $Enums.CashAdvanceType
-  workOrderId?: Prisma.UuidFilter<"CashAdvance"> | string
+  workOrderId?: Prisma.UuidNullableFilter<"CashAdvance"> | string | null
   advanceDate?: Prisma.DateTimeFilter<"CashAdvance"> | Date | string
   recipient?: Prisma.StringFilter<"CashAdvance"> | string
   holderId?: Prisma.UuidNullableFilter<"CashAdvance"> | string | null
@@ -345,20 +347,21 @@ export type CashAdvanceWhereUniqueInput = Prisma.AtLeast<{
   createdById?: Prisma.UuidNullableFilter<"CashAdvance"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CashAdvance"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CashAdvance"> | Date | string
-  workOrder?: Prisma.XOR<Prisma.WorkOrderScalarRelationFilter, Prisma.WorkOrderWhereInput>
+  workOrder?: Prisma.XOR<Prisma.WorkOrderNullableScalarRelationFilter, Prisma.WorkOrderWhereInput> | null
   holder?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   cashAccount?: Prisma.XOR<Prisma.CashAccountNullableScalarRelationFilter, Prisma.CashAccountWhereInput> | null
   items?: Prisma.CashAdvanceItemListRelationFilter
   extraCosts?: Prisma.CashAdvanceExtraCostListRelationFilter
   returnItems?: Prisma.AdvanceReturnItemListRelationFilter
+  purchaseReceipt?: Prisma.XOR<Prisma.PurchaseReceiptNullableScalarRelationFilter, Prisma.PurchaseReceiptWhereInput> | null
 }, "id" | "number">
 
 export type CashAdvanceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   number?: Prisma.SortOrder
   advanceType?: Prisma.SortOrder
-  workOrderId?: Prisma.SortOrder
+  workOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
   advanceDate?: Prisma.SortOrder
   recipient?: Prisma.SortOrder
   holderId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -384,7 +387,7 @@ export type CashAdvanceScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"CashAdvance"> | string
   number?: Prisma.StringWithAggregatesFilter<"CashAdvance"> | string
   advanceType?: Prisma.EnumCashAdvanceTypeWithAggregatesFilter<"CashAdvance"> | $Enums.CashAdvanceType
-  workOrderId?: Prisma.UuidWithAggregatesFilter<"CashAdvance"> | string
+  workOrderId?: Prisma.UuidNullableWithAggregatesFilter<"CashAdvance"> | string | null
   advanceDate?: Prisma.DateTimeWithAggregatesFilter<"CashAdvance"> | Date | string
   recipient?: Prisma.StringWithAggregatesFilter<"CashAdvance"> | string
   holderId?: Prisma.UuidNullableWithAggregatesFilter<"CashAdvance"> | string | null
@@ -410,20 +413,21 @@ export type CashAdvanceCreateInput = {
   requiredSteps?: Prisma.CashAdvanceCreaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  workOrder: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
+  workOrder?: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
   holder?: Prisma.UserCreateNestedOneWithoutHeldCashAdvancesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedCashAdvancesInput
   cashAccount?: Prisma.CashAccountCreateNestedOneWithoutCashAdvancesInput
   items?: Prisma.CashAdvanceItemCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceUncheckedCreateInput = {
   id?: string
   number: string
   advanceType?: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId?: string | null
   advanceDate: Date | string
   recipient: string
   holderId?: string | null
@@ -438,6 +442,7 @@ export type CashAdvanceUncheckedCreateInput = {
   items?: Prisma.CashAdvanceItemUncheckedCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceUpdateInput = {
@@ -452,20 +457,21 @@ export type CashAdvanceUpdateInput = {
   requiredSteps?: Prisma.CashAdvanceUpdaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workOrder?: Prisma.WorkOrderUpdateOneRequiredWithoutCashAdvancesNestedInput
+  workOrder?: Prisma.WorkOrderUpdateOneWithoutCashAdvancesNestedInput
   holder?: Prisma.UserUpdateOneWithoutHeldCashAdvancesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedCashAdvancesNestedInput
   cashAccount?: Prisma.CashAccountUpdateOneWithoutCashAdvancesNestedInput
   items?: Prisma.CashAdvanceItemUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
-  workOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recipient?: Prisma.StringFieldUpdateOperationsInput | string
   holderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -480,13 +486,14 @@ export type CashAdvanceUncheckedUpdateInput = {
   items?: Prisma.CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceCreateManyInput = {
   id?: string
   number: string
   advanceType?: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId?: string | null
   advanceDate: Date | string
   recipient: string
   holderId?: string | null
@@ -518,7 +525,7 @@ export type CashAdvanceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
-  workOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recipient?: Prisma.StringFieldUpdateOperationsInput | string
   holderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -842,6 +849,20 @@ export type CashAdvanceUpdateOneRequiredWithoutReturnItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CashAdvanceUpdateToOneWithWhereWithoutReturnItemsInput, Prisma.CashAdvanceUpdateWithoutReturnItemsInput>, Prisma.CashAdvanceUncheckedUpdateWithoutReturnItemsInput>
 }
 
+export type CashAdvanceCreateNestedOneWithoutPurchaseReceiptInput = {
+  create?: Prisma.XOR<Prisma.CashAdvanceCreateWithoutPurchaseReceiptInput, Prisma.CashAdvanceUncheckedCreateWithoutPurchaseReceiptInput>
+  connectOrCreate?: Prisma.CashAdvanceCreateOrConnectWithoutPurchaseReceiptInput
+  connect?: Prisma.CashAdvanceWhereUniqueInput
+}
+
+export type CashAdvanceUpdateOneRequiredWithoutPurchaseReceiptNestedInput = {
+  create?: Prisma.XOR<Prisma.CashAdvanceCreateWithoutPurchaseReceiptInput, Prisma.CashAdvanceUncheckedCreateWithoutPurchaseReceiptInput>
+  connectOrCreate?: Prisma.CashAdvanceCreateOrConnectWithoutPurchaseReceiptInput
+  upsert?: Prisma.CashAdvanceUpsertWithoutPurchaseReceiptInput
+  connect?: Prisma.CashAdvanceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CashAdvanceUpdateToOneWithWhereWithoutPurchaseReceiptInput, Prisma.CashAdvanceUpdateWithoutPurchaseReceiptInput>, Prisma.CashAdvanceUncheckedUpdateWithoutPurchaseReceiptInput>
+}
+
 export type CashAdvanceCreateWithoutCreatedByInput = {
   id?: string
   number: string
@@ -854,19 +875,20 @@ export type CashAdvanceCreateWithoutCreatedByInput = {
   requiredSteps?: Prisma.CashAdvanceCreaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  workOrder: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
+  workOrder?: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
   holder?: Prisma.UserCreateNestedOneWithoutHeldCashAdvancesInput
   cashAccount?: Prisma.CashAccountCreateNestedOneWithoutCashAdvancesInput
   items?: Prisma.CashAdvanceItemCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceUncheckedCreateWithoutCreatedByInput = {
   id?: string
   number: string
   advanceType?: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId?: string | null
   advanceDate: Date | string
   recipient: string
   holderId?: string | null
@@ -880,6 +902,7 @@ export type CashAdvanceUncheckedCreateWithoutCreatedByInput = {
   items?: Prisma.CashAdvanceItemUncheckedCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceCreateOrConnectWithoutCreatedByInput = {
@@ -904,19 +927,20 @@ export type CashAdvanceCreateWithoutHolderInput = {
   requiredSteps?: Prisma.CashAdvanceCreaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  workOrder: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
+  workOrder?: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedCashAdvancesInput
   cashAccount?: Prisma.CashAccountCreateNestedOneWithoutCashAdvancesInput
   items?: Prisma.CashAdvanceItemCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceUncheckedCreateWithoutHolderInput = {
   id?: string
   number: string
   advanceType?: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId?: string | null
   advanceDate: Date | string
   recipient: string
   cashAccountId?: string | null
@@ -930,6 +954,7 @@ export type CashAdvanceUncheckedCreateWithoutHolderInput = {
   items?: Prisma.CashAdvanceItemUncheckedCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceCreateOrConnectWithoutHolderInput = {
@@ -965,7 +990,7 @@ export type CashAdvanceScalarWhereInput = {
   id?: Prisma.UuidFilter<"CashAdvance"> | string
   number?: Prisma.StringFilter<"CashAdvance"> | string
   advanceType?: Prisma.EnumCashAdvanceTypeFilter<"CashAdvance"> | $Enums.CashAdvanceType
-  workOrderId?: Prisma.UuidFilter<"CashAdvance"> | string
+  workOrderId?: Prisma.UuidNullableFilter<"CashAdvance"> | string | null
   advanceDate?: Prisma.DateTimeFilter<"CashAdvance"> | Date | string
   recipient?: Prisma.StringFilter<"CashAdvance"> | string
   holderId?: Prisma.UuidNullableFilter<"CashAdvance"> | string | null
@@ -1007,19 +1032,20 @@ export type CashAdvanceCreateWithoutCashAccountInput = {
   requiredSteps?: Prisma.CashAdvanceCreaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  workOrder: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
+  workOrder?: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
   holder?: Prisma.UserCreateNestedOneWithoutHeldCashAdvancesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedCashAdvancesInput
   items?: Prisma.CashAdvanceItemCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceUncheckedCreateWithoutCashAccountInput = {
   id?: string
   number: string
   advanceType?: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId?: string | null
   advanceDate: Date | string
   recipient: string
   holderId?: string | null
@@ -1033,6 +1059,7 @@ export type CashAdvanceUncheckedCreateWithoutCashAccountInput = {
   items?: Prisma.CashAdvanceItemUncheckedCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceCreateOrConnectWithoutCashAccountInput = {
@@ -1079,6 +1106,7 @@ export type CashAdvanceCreateWithoutWorkOrderInput = {
   items?: Prisma.CashAdvanceItemCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceUncheckedCreateWithoutWorkOrderInput = {
@@ -1099,6 +1127,7 @@ export type CashAdvanceUncheckedCreateWithoutWorkOrderInput = {
   items?: Prisma.CashAdvanceItemUncheckedCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceCreateOrConnectWithoutWorkOrderInput = {
@@ -1139,19 +1168,20 @@ export type CashAdvanceCreateWithoutItemsInput = {
   requiredSteps?: Prisma.CashAdvanceCreaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  workOrder: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
+  workOrder?: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
   holder?: Prisma.UserCreateNestedOneWithoutHeldCashAdvancesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedCashAdvancesInput
   cashAccount?: Prisma.CashAccountCreateNestedOneWithoutCashAdvancesInput
   extraCosts?: Prisma.CashAdvanceExtraCostCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceUncheckedCreateWithoutItemsInput = {
   id?: string
   number: string
   advanceType?: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId?: string | null
   advanceDate: Date | string
   recipient: string
   holderId?: string | null
@@ -1165,6 +1195,7 @@ export type CashAdvanceUncheckedCreateWithoutItemsInput = {
   updatedAt?: Date | string
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceCreateOrConnectWithoutItemsInput = {
@@ -1195,19 +1226,20 @@ export type CashAdvanceUpdateWithoutItemsInput = {
   requiredSteps?: Prisma.CashAdvanceUpdaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workOrder?: Prisma.WorkOrderUpdateOneRequiredWithoutCashAdvancesNestedInput
+  workOrder?: Prisma.WorkOrderUpdateOneWithoutCashAdvancesNestedInput
   holder?: Prisma.UserUpdateOneWithoutHeldCashAdvancesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedCashAdvancesNestedInput
   cashAccount?: Prisma.CashAccountUpdateOneWithoutCashAdvancesNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
-  workOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recipient?: Prisma.StringFieldUpdateOperationsInput | string
   holderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1221,6 +1253,7 @@ export type CashAdvanceUncheckedUpdateWithoutItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceCreateWithoutExtraCostsInput = {
@@ -1235,19 +1268,20 @@ export type CashAdvanceCreateWithoutExtraCostsInput = {
   requiredSteps?: Prisma.CashAdvanceCreaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  workOrder: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
+  workOrder?: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
   holder?: Prisma.UserCreateNestedOneWithoutHeldCashAdvancesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedCashAdvancesInput
   cashAccount?: Prisma.CashAccountCreateNestedOneWithoutCashAdvancesInput
   items?: Prisma.CashAdvanceItemCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceUncheckedCreateWithoutExtraCostsInput = {
   id?: string
   number: string
   advanceType?: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId?: string | null
   advanceDate: Date | string
   recipient: string
   holderId?: string | null
@@ -1261,6 +1295,7 @@ export type CashAdvanceUncheckedCreateWithoutExtraCostsInput = {
   updatedAt?: Date | string
   items?: Prisma.CashAdvanceItemUncheckedCreateNestedManyWithoutCashAdvanceInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceCreateOrConnectWithoutExtraCostsInput = {
@@ -1291,19 +1326,20 @@ export type CashAdvanceUpdateWithoutExtraCostsInput = {
   requiredSteps?: Prisma.CashAdvanceUpdaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workOrder?: Prisma.WorkOrderUpdateOneRequiredWithoutCashAdvancesNestedInput
+  workOrder?: Prisma.WorkOrderUpdateOneWithoutCashAdvancesNestedInput
   holder?: Prisma.UserUpdateOneWithoutHeldCashAdvancesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedCashAdvancesNestedInput
   cashAccount?: Prisma.CashAccountUpdateOneWithoutCashAdvancesNestedInput
   items?: Prisma.CashAdvanceItemUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateWithoutExtraCostsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
-  workOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recipient?: Prisma.StringFieldUpdateOperationsInput | string
   holderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1317,6 +1353,7 @@ export type CashAdvanceUncheckedUpdateWithoutExtraCostsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceCreateWithoutReturnItemsInput = {
@@ -1331,19 +1368,20 @@ export type CashAdvanceCreateWithoutReturnItemsInput = {
   requiredSteps?: Prisma.CashAdvanceCreaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  workOrder: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
+  workOrder?: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
   holder?: Prisma.UserCreateNestedOneWithoutHeldCashAdvancesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedCashAdvancesInput
   cashAccount?: Prisma.CashAccountCreateNestedOneWithoutCashAdvancesInput
   items?: Prisma.CashAdvanceItemCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceUncheckedCreateWithoutReturnItemsInput = {
   id?: string
   number: string
   advanceType?: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId?: string | null
   advanceDate: Date | string
   recipient: string
   holderId?: string | null
@@ -1357,6 +1395,7 @@ export type CashAdvanceUncheckedCreateWithoutReturnItemsInput = {
   updatedAt?: Date | string
   items?: Prisma.CashAdvanceItemUncheckedCreateNestedManyWithoutCashAdvanceInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedCreateNestedManyWithoutCashAdvanceInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedCreateNestedOneWithoutCashAdvanceInput
 }
 
 export type CashAdvanceCreateOrConnectWithoutReturnItemsInput = {
@@ -1387,19 +1426,20 @@ export type CashAdvanceUpdateWithoutReturnItemsInput = {
   requiredSteps?: Prisma.CashAdvanceUpdaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workOrder?: Prisma.WorkOrderUpdateOneRequiredWithoutCashAdvancesNestedInput
+  workOrder?: Prisma.WorkOrderUpdateOneWithoutCashAdvancesNestedInput
   holder?: Prisma.UserUpdateOneWithoutHeldCashAdvancesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedCashAdvancesNestedInput
   cashAccount?: Prisma.CashAccountUpdateOneWithoutCashAdvancesNestedInput
   items?: Prisma.CashAdvanceItemUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateWithoutReturnItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
-  workOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recipient?: Prisma.StringFieldUpdateOperationsInput | string
   holderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1413,13 +1453,114 @@ export type CashAdvanceUncheckedUpdateWithoutReturnItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedUpdateOneWithoutCashAdvanceNestedInput
+}
+
+export type CashAdvanceCreateWithoutPurchaseReceiptInput = {
+  id?: string
+  number: string
+  advanceType?: $Enums.CashAdvanceType
+  advanceDate: Date | string
+  recipient: string
+  transferFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  description?: string | null
+  status?: $Enums.CashAdvanceStatus
+  requiredSteps?: Prisma.CashAdvanceCreaterequiredStepsInput | $Enums.ApprovalStep[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workOrder?: Prisma.WorkOrderCreateNestedOneWithoutCashAdvancesInput
+  holder?: Prisma.UserCreateNestedOneWithoutHeldCashAdvancesInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedCashAdvancesInput
+  cashAccount?: Prisma.CashAccountCreateNestedOneWithoutCashAdvancesInput
+  items?: Prisma.CashAdvanceItemCreateNestedManyWithoutCashAdvanceInput
+  extraCosts?: Prisma.CashAdvanceExtraCostCreateNestedManyWithoutCashAdvanceInput
+  returnItems?: Prisma.AdvanceReturnItemCreateNestedManyWithoutCashAdvanceInput
+}
+
+export type CashAdvanceUncheckedCreateWithoutPurchaseReceiptInput = {
+  id?: string
+  number: string
+  advanceType?: $Enums.CashAdvanceType
+  workOrderId?: string | null
+  advanceDate: Date | string
+  recipient: string
+  holderId?: string | null
+  cashAccountId?: string | null
+  transferFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  description?: string | null
+  status?: $Enums.CashAdvanceStatus
+  requiredSteps?: Prisma.CashAdvanceCreaterequiredStepsInput | $Enums.ApprovalStep[]
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.CashAdvanceItemUncheckedCreateNestedManyWithoutCashAdvanceInput
+  extraCosts?: Prisma.CashAdvanceExtraCostUncheckedCreateNestedManyWithoutCashAdvanceInput
+  returnItems?: Prisma.AdvanceReturnItemUncheckedCreateNestedManyWithoutCashAdvanceInput
+}
+
+export type CashAdvanceCreateOrConnectWithoutPurchaseReceiptInput = {
+  where: Prisma.CashAdvanceWhereUniqueInput
+  create: Prisma.XOR<Prisma.CashAdvanceCreateWithoutPurchaseReceiptInput, Prisma.CashAdvanceUncheckedCreateWithoutPurchaseReceiptInput>
+}
+
+export type CashAdvanceUpsertWithoutPurchaseReceiptInput = {
+  update: Prisma.XOR<Prisma.CashAdvanceUpdateWithoutPurchaseReceiptInput, Prisma.CashAdvanceUncheckedUpdateWithoutPurchaseReceiptInput>
+  create: Prisma.XOR<Prisma.CashAdvanceCreateWithoutPurchaseReceiptInput, Prisma.CashAdvanceUncheckedCreateWithoutPurchaseReceiptInput>
+  where?: Prisma.CashAdvanceWhereInput
+}
+
+export type CashAdvanceUpdateToOneWithWhereWithoutPurchaseReceiptInput = {
+  where?: Prisma.CashAdvanceWhereInput
+  data: Prisma.XOR<Prisma.CashAdvanceUpdateWithoutPurchaseReceiptInput, Prisma.CashAdvanceUncheckedUpdateWithoutPurchaseReceiptInput>
+}
+
+export type CashAdvanceUpdateWithoutPurchaseReceiptInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
+  advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recipient?: Prisma.StringFieldUpdateOperationsInput | string
+  transferFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCashAdvanceStatusFieldUpdateOperationsInput | $Enums.CashAdvanceStatus
+  requiredSteps?: Prisma.CashAdvanceUpdaterequiredStepsInput | $Enums.ApprovalStep[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workOrder?: Prisma.WorkOrderUpdateOneWithoutCashAdvancesNestedInput
+  holder?: Prisma.UserUpdateOneWithoutHeldCashAdvancesNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedCashAdvancesNestedInput
+  cashAccount?: Prisma.CashAccountUpdateOneWithoutCashAdvancesNestedInput
+  items?: Prisma.CashAdvanceItemUpdateManyWithoutCashAdvanceNestedInput
+  extraCosts?: Prisma.CashAdvanceExtraCostUpdateManyWithoutCashAdvanceNestedInput
+  returnItems?: Prisma.AdvanceReturnItemUpdateManyWithoutCashAdvanceNestedInput
+}
+
+export type CashAdvanceUncheckedUpdateWithoutPurchaseReceiptInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recipient?: Prisma.StringFieldUpdateOperationsInput | string
+  holderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transferFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCashAdvanceStatusFieldUpdateOperationsInput | $Enums.CashAdvanceStatus
+  requiredSteps?: Prisma.CashAdvanceUpdaterequiredStepsInput | $Enums.ApprovalStep[]
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
+  extraCosts?: Prisma.CashAdvanceExtraCostUncheckedUpdateManyWithoutCashAdvanceNestedInput
+  returnItems?: Prisma.AdvanceReturnItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceCreateManyCreatedByInput = {
   id?: string
   number: string
   advanceType?: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId?: string | null
   advanceDate: Date | string
   recipient: string
   holderId?: string | null
@@ -1436,7 +1577,7 @@ export type CashAdvanceCreateManyHolderInput = {
   id?: string
   number: string
   advanceType?: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId?: string | null
   advanceDate: Date | string
   recipient: string
   cashAccountId?: string | null
@@ -1461,19 +1602,20 @@ export type CashAdvanceUpdateWithoutCreatedByInput = {
   requiredSteps?: Prisma.CashAdvanceUpdaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workOrder?: Prisma.WorkOrderUpdateOneRequiredWithoutCashAdvancesNestedInput
+  workOrder?: Prisma.WorkOrderUpdateOneWithoutCashAdvancesNestedInput
   holder?: Prisma.UserUpdateOneWithoutHeldCashAdvancesNestedInput
   cashAccount?: Prisma.CashAccountUpdateOneWithoutCashAdvancesNestedInput
   items?: Prisma.CashAdvanceItemUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
-  workOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recipient?: Prisma.StringFieldUpdateOperationsInput | string
   holderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1487,13 +1629,14 @@ export type CashAdvanceUncheckedUpdateWithoutCreatedByInput = {
   items?: Prisma.CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
-  workOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recipient?: Prisma.StringFieldUpdateOperationsInput | string
   holderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1518,19 +1661,20 @@ export type CashAdvanceUpdateWithoutHolderInput = {
   requiredSteps?: Prisma.CashAdvanceUpdaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workOrder?: Prisma.WorkOrderUpdateOneRequiredWithoutCashAdvancesNestedInput
+  workOrder?: Prisma.WorkOrderUpdateOneWithoutCashAdvancesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedCashAdvancesNestedInput
   cashAccount?: Prisma.CashAccountUpdateOneWithoutCashAdvancesNestedInput
   items?: Prisma.CashAdvanceItemUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateWithoutHolderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
-  workOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recipient?: Prisma.StringFieldUpdateOperationsInput | string
   cashAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1544,13 +1688,14 @@ export type CashAdvanceUncheckedUpdateWithoutHolderInput = {
   items?: Prisma.CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateManyWithoutHolderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
-  workOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recipient?: Prisma.StringFieldUpdateOperationsInput | string
   cashAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1567,7 +1712,7 @@ export type CashAdvanceCreateManyCashAccountInput = {
   id?: string
   number: string
   advanceType?: $Enums.CashAdvanceType
-  workOrderId: string
+  workOrderId?: string | null
   advanceDate: Date | string
   recipient: string
   holderId?: string | null
@@ -1592,19 +1737,20 @@ export type CashAdvanceUpdateWithoutCashAccountInput = {
   requiredSteps?: Prisma.CashAdvanceUpdaterequiredStepsInput | $Enums.ApprovalStep[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workOrder?: Prisma.WorkOrderUpdateOneRequiredWithoutCashAdvancesNestedInput
+  workOrder?: Prisma.WorkOrderUpdateOneWithoutCashAdvancesNestedInput
   holder?: Prisma.UserUpdateOneWithoutHeldCashAdvancesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedCashAdvancesNestedInput
   items?: Prisma.CashAdvanceItemUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateWithoutCashAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
-  workOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recipient?: Prisma.StringFieldUpdateOperationsInput | string
   holderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1618,13 +1764,14 @@ export type CashAdvanceUncheckedUpdateWithoutCashAccountInput = {
   items?: Prisma.CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateManyWithoutCashAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   advanceType?: Prisma.EnumCashAdvanceTypeFieldUpdateOperationsInput | $Enums.CashAdvanceType
-  workOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  workOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recipient?: Prisma.StringFieldUpdateOperationsInput | string
   holderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1672,6 +1819,7 @@ export type CashAdvanceUpdateWithoutWorkOrderInput = {
   items?: Prisma.CashAdvanceItemUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateWithoutWorkOrderInput = {
@@ -1692,6 +1840,7 @@ export type CashAdvanceUncheckedUpdateWithoutWorkOrderInput = {
   items?: Prisma.CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
   extraCosts?: Prisma.CashAdvanceExtraCostUncheckedUpdateManyWithoutCashAdvanceNestedInput
   returnItems?: Prisma.AdvanceReturnItemUncheckedUpdateManyWithoutCashAdvanceNestedInput
+  purchaseReceipt?: Prisma.PurchaseReceiptUncheckedUpdateOneWithoutCashAdvanceNestedInput
 }
 
 export type CashAdvanceUncheckedUpdateManyWithoutWorkOrderInput = {
@@ -1776,13 +1925,14 @@ export type CashAdvanceSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  workOrder?: boolean | Prisma.WorkOrderDefaultArgs<ExtArgs>
+  workOrder?: boolean | Prisma.CashAdvance$workOrderArgs<ExtArgs>
   holder?: boolean | Prisma.CashAdvance$holderArgs<ExtArgs>
   createdBy?: boolean | Prisma.CashAdvance$createdByArgs<ExtArgs>
   cashAccount?: boolean | Prisma.CashAdvance$cashAccountArgs<ExtArgs>
   items?: boolean | Prisma.CashAdvance$itemsArgs<ExtArgs>
   extraCosts?: boolean | Prisma.CashAdvance$extraCostsArgs<ExtArgs>
   returnItems?: boolean | Prisma.CashAdvance$returnItemsArgs<ExtArgs>
+  purchaseReceipt?: boolean | Prisma.CashAdvance$purchaseReceiptArgs<ExtArgs>
   _count?: boolean | Prisma.CashAdvanceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cashAdvance"]>
 
@@ -1802,7 +1952,7 @@ export type CashAdvanceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  workOrder?: boolean | Prisma.WorkOrderDefaultArgs<ExtArgs>
+  workOrder?: boolean | Prisma.CashAdvance$workOrderArgs<ExtArgs>
   holder?: boolean | Prisma.CashAdvance$holderArgs<ExtArgs>
   createdBy?: boolean | Prisma.CashAdvance$createdByArgs<ExtArgs>
   cashAccount?: boolean | Prisma.CashAdvance$cashAccountArgs<ExtArgs>
@@ -1824,7 +1974,7 @@ export type CashAdvanceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  workOrder?: boolean | Prisma.WorkOrderDefaultArgs<ExtArgs>
+  workOrder?: boolean | Prisma.CashAdvance$workOrderArgs<ExtArgs>
   holder?: boolean | Prisma.CashAdvance$holderArgs<ExtArgs>
   createdBy?: boolean | Prisma.CashAdvance$createdByArgs<ExtArgs>
   cashAccount?: boolean | Prisma.CashAdvance$cashAccountArgs<ExtArgs>
@@ -1850,23 +2000,24 @@ export type CashAdvanceSelectScalar = {
 
 export type CashAdvanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "advanceType" | "workOrderId" | "advanceDate" | "recipient" | "holderId" | "cashAccountId" | "transferFee" | "description" | "status" | "requiredSteps" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["cashAdvance"]>
 export type CashAdvanceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  workOrder?: boolean | Prisma.WorkOrderDefaultArgs<ExtArgs>
+  workOrder?: boolean | Prisma.CashAdvance$workOrderArgs<ExtArgs>
   holder?: boolean | Prisma.CashAdvance$holderArgs<ExtArgs>
   createdBy?: boolean | Prisma.CashAdvance$createdByArgs<ExtArgs>
   cashAccount?: boolean | Prisma.CashAdvance$cashAccountArgs<ExtArgs>
   items?: boolean | Prisma.CashAdvance$itemsArgs<ExtArgs>
   extraCosts?: boolean | Prisma.CashAdvance$extraCostsArgs<ExtArgs>
   returnItems?: boolean | Prisma.CashAdvance$returnItemsArgs<ExtArgs>
+  purchaseReceipt?: boolean | Prisma.CashAdvance$purchaseReceiptArgs<ExtArgs>
   _count?: boolean | Prisma.CashAdvanceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CashAdvanceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  workOrder?: boolean | Prisma.WorkOrderDefaultArgs<ExtArgs>
+  workOrder?: boolean | Prisma.CashAdvance$workOrderArgs<ExtArgs>
   holder?: boolean | Prisma.CashAdvance$holderArgs<ExtArgs>
   createdBy?: boolean | Prisma.CashAdvance$createdByArgs<ExtArgs>
   cashAccount?: boolean | Prisma.CashAdvance$cashAccountArgs<ExtArgs>
 }
 export type CashAdvanceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  workOrder?: boolean | Prisma.WorkOrderDefaultArgs<ExtArgs>
+  workOrder?: boolean | Prisma.CashAdvance$workOrderArgs<ExtArgs>
   holder?: boolean | Prisma.CashAdvance$holderArgs<ExtArgs>
   createdBy?: boolean | Prisma.CashAdvance$createdByArgs<ExtArgs>
   cashAccount?: boolean | Prisma.CashAdvance$cashAccountArgs<ExtArgs>
@@ -1875,19 +2026,20 @@ export type CashAdvanceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type $CashAdvancePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CashAdvance"
   objects: {
-    workOrder: Prisma.$WorkOrderPayload<ExtArgs>
+    workOrder: Prisma.$WorkOrderPayload<ExtArgs> | null
     holder: Prisma.$UserPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs> | null
     cashAccount: Prisma.$CashAccountPayload<ExtArgs> | null
     items: Prisma.$CashAdvanceItemPayload<ExtArgs>[]
     extraCosts: Prisma.$CashAdvanceExtraCostPayload<ExtArgs>[]
     returnItems: Prisma.$AdvanceReturnItemPayload<ExtArgs>[]
+    purchaseReceipt: Prisma.$PurchaseReceiptPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     number: string
     advanceType: $Enums.CashAdvanceType
-    workOrderId: string
+    workOrderId: string | null
     advanceDate: Date
     recipient: string
     holderId: string | null
@@ -2293,13 +2445,14 @@ readonly fields: CashAdvanceFieldRefs;
  */
 export interface Prisma__CashAdvanceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  workOrder<T extends Prisma.WorkOrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkOrderDefaultArgs<ExtArgs>>): Prisma.Prisma__WorkOrderClient<runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  workOrder<T extends Prisma.CashAdvance$workOrderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvance$workOrderArgs<ExtArgs>>): Prisma.Prisma__WorkOrderClient<runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   holder<T extends Prisma.CashAdvance$holderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvance$holderArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.CashAdvance$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvance$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   cashAccount<T extends Prisma.CashAdvance$cashAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvance$cashAccountArgs<ExtArgs>>): Prisma.Prisma__CashAccountClient<runtime.Types.Result.GetResult<Prisma.$CashAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.CashAdvance$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvance$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CashAdvanceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   extraCosts<T extends Prisma.CashAdvance$extraCostsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvance$extraCostsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CashAdvanceExtraCostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   returnItems<T extends Prisma.CashAdvance$returnItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvance$returnItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdvanceReturnItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseReceipt<T extends Prisma.CashAdvance$purchaseReceiptArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvance$purchaseReceiptArgs<ExtArgs>>): Prisma.Prisma__PurchaseReceiptClient<runtime.Types.Result.GetResult<Prisma.$PurchaseReceiptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2745,6 +2898,25 @@ export type CashAdvanceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * CashAdvance.workOrder
+ */
+export type CashAdvance$workOrderArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkOrder
+   */
+  select?: Prisma.WorkOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkOrder
+   */
+  omit?: Prisma.WorkOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkOrderInclude<ExtArgs> | null
+  where?: Prisma.WorkOrderWhereInput
+}
+
+/**
  * CashAdvance.holder
  */
 export type CashAdvance$holderArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2871,6 +3043,25 @@ export type CashAdvance$returnItemsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.AdvanceReturnItemScalarFieldEnum | Prisma.AdvanceReturnItemScalarFieldEnum[]
+}
+
+/**
+ * CashAdvance.purchaseReceipt
+ */
+export type CashAdvance$purchaseReceiptArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseReceipt
+   */
+  select?: Prisma.PurchaseReceiptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseReceipt
+   */
+  omit?: Prisma.PurchaseReceiptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseReceiptInclude<ExtArgs> | null
+  where?: Prisma.PurchaseReceiptWhereInput
 }
 
 /**

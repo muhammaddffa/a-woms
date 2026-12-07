@@ -522,9 +522,9 @@ export type PlannedCostSumOrderByAggregateInput = {
   totalCost?: Prisma.SortOrder
 }
 
-export type PlannedCostScalarRelationFilter = {
-  is?: Prisma.PlannedCostWhereInput
-  isNot?: Prisma.PlannedCostWhereInput
+export type PlannedCostNullableScalarRelationFilter = {
+  is?: Prisma.PlannedCostWhereInput | null
+  isNot?: Prisma.PlannedCostWhereInput | null
 }
 
 export type PlannedCostCreateNestedManyWithoutCreatedByInput = {
@@ -663,10 +663,12 @@ export type PlannedCostCreateNestedOneWithoutAdvanceItemsInput = {
   connect?: Prisma.PlannedCostWhereUniqueInput
 }
 
-export type PlannedCostUpdateOneRequiredWithoutAdvanceItemsNestedInput = {
+export type PlannedCostUpdateOneWithoutAdvanceItemsNestedInput = {
   create?: Prisma.XOR<Prisma.PlannedCostCreateWithoutAdvanceItemsInput, Prisma.PlannedCostUncheckedCreateWithoutAdvanceItemsInput>
   connectOrCreate?: Prisma.PlannedCostCreateOrConnectWithoutAdvanceItemsInput
   upsert?: Prisma.PlannedCostUpsertWithoutAdvanceItemsInput
+  disconnect?: Prisma.PlannedCostWhereInput | boolean
+  delete?: Prisma.PlannedCostWhereInput | boolean
   connect?: Prisma.PlannedCostWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.PlannedCostUpdateToOneWithWhereWithoutAdvanceItemsInput, Prisma.PlannedCostUpdateWithoutAdvanceItemsInput>, Prisma.PlannedCostUncheckedUpdateWithoutAdvanceItemsInput>
 }

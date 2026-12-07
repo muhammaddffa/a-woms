@@ -1,0 +1,31 @@
+    const open = await this.prisma.purchaseRequestItem.findMany({
+      where: {
+        partId: { in: ids },
+        purchaseRequest: { status: { in: [...ACTIVE_STATUSES] } },
+      },
+      select: { id: true, partId: true, quantity: true },
+    });
+    // Qty yang sudah diterima dan diposting ke stok (7f-3) tidak lagi dihitung sebagai permintaan terbuka:
+    // stok fisiknya sudah menambah "tersedia", sehingga tanpa pengurangan ini kebutuhan terhitung ganda.
+    const postedReceipts = await this.prisma.purchaseReceiptItem.findMany({
+      where: {
+        receipt: { postedAt: { not: null } },
+        cashAdvanceItem: { purchaseRequestItemId: { in: open.map((o) => o.id) } },
+      },
+      select: {
+        receivedQuantity: true,
+        cashAdvanceItem: { select: { purchaseRequestItemId: true } },
+      },
+    });
+    const receivedByItem = new Map<string, Dec>();
+    for (const r of postedReceipts) {
+      const key = r.cashAdvanceItem.purchaseRequestItemId;
+      if (key)
+        receivedByItem.set(key, (receivedByItem.get(key) ?? ZERO).plus(r.receivedQuantity));
+    }
+    const openByPart = new Map<string, Dec>();
+    for (const o of open) {
+      const remaining = o.quantity.minus(receivedByItem.get(o.id) ?? ZERO);
+      if (remaining.lessThanOrEqualTo(0)) continue;
+      openByPart.set(o.partId, (openByPart.get(o.partId) ?? ZERO).plus(remaining));
+    }

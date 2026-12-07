@@ -29,6 +29,7 @@ export type VehicleMinAggregateOutputType = {
   plateNo: string | null
   ownerCode: string | null
   isInternal: boolean | null
+  assetType: $Enums.AssetType | null
 }
 
 export type VehicleMaxAggregateOutputType = {
@@ -36,6 +37,7 @@ export type VehicleMaxAggregateOutputType = {
   plateNo: string | null
   ownerCode: string | null
   isInternal: boolean | null
+  assetType: $Enums.AssetType | null
 }
 
 export type VehicleCountAggregateOutputType = {
@@ -43,6 +45,7 @@ export type VehicleCountAggregateOutputType = {
   plateNo: number
   ownerCode: number
   isInternal: number
+  assetType: number
   _all: number
 }
 
@@ -52,6 +55,7 @@ export type VehicleMinAggregateInputType = {
   plateNo?: true
   ownerCode?: true
   isInternal?: true
+  assetType?: true
 }
 
 export type VehicleMaxAggregateInputType = {
@@ -59,6 +63,7 @@ export type VehicleMaxAggregateInputType = {
   plateNo?: true
   ownerCode?: true
   isInternal?: true
+  assetType?: true
 }
 
 export type VehicleCountAggregateInputType = {
@@ -66,6 +71,7 @@ export type VehicleCountAggregateInputType = {
   plateNo?: true
   ownerCode?: true
   isInternal?: true
+  assetType?: true
   _all?: true
 }
 
@@ -146,6 +152,7 @@ export type VehicleGroupByOutputType = {
   plateNo: string
   ownerCode: string | null
   isInternal: boolean
+  assetType: $Enums.AssetType
   _count: VehicleCountAggregateOutputType | null
   _min: VehicleMinAggregateOutputType | null
   _max: VehicleMaxAggregateOutputType | null
@@ -174,7 +181,9 @@ export type VehicleWhereInput = {
   plateNo?: Prisma.StringFilter<"Vehicle"> | string
   ownerCode?: Prisma.StringNullableFilter<"Vehicle"> | string | null
   isInternal?: Prisma.BoolFilter<"Vehicle"> | boolean
+  assetType?: Prisma.EnumAssetTypeFilter<"Vehicle"> | $Enums.AssetType
   workOrderItems?: Prisma.WorkOrderItemListRelationFilter
+  damageReports?: Prisma.DamageReportListRelationFilter
 }
 
 export type VehicleOrderByWithRelationInput = {
@@ -182,7 +191,9 @@ export type VehicleOrderByWithRelationInput = {
   plateNo?: Prisma.SortOrder
   ownerCode?: Prisma.SortOrderInput | Prisma.SortOrder
   isInternal?: Prisma.SortOrder
+  assetType?: Prisma.SortOrder
   workOrderItems?: Prisma.WorkOrderItemOrderByRelationAggregateInput
+  damageReports?: Prisma.DamageReportOrderByRelationAggregateInput
 }
 
 export type VehicleWhereUniqueInput = Prisma.AtLeast<{
@@ -193,7 +204,9 @@ export type VehicleWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.VehicleWhereInput | Prisma.VehicleWhereInput[]
   ownerCode?: Prisma.StringNullableFilter<"Vehicle"> | string | null
   isInternal?: Prisma.BoolFilter<"Vehicle"> | boolean
+  assetType?: Prisma.EnumAssetTypeFilter<"Vehicle"> | $Enums.AssetType
   workOrderItems?: Prisma.WorkOrderItemListRelationFilter
+  damageReports?: Prisma.DamageReportListRelationFilter
 }, "id" | "plateNo">
 
 export type VehicleOrderByWithAggregationInput = {
@@ -201,6 +214,7 @@ export type VehicleOrderByWithAggregationInput = {
   plateNo?: Prisma.SortOrder
   ownerCode?: Prisma.SortOrderInput | Prisma.SortOrder
   isInternal?: Prisma.SortOrder
+  assetType?: Prisma.SortOrder
   _count?: Prisma.VehicleCountOrderByAggregateInput
   _max?: Prisma.VehicleMaxOrderByAggregateInput
   _min?: Prisma.VehicleMinOrderByAggregateInput
@@ -214,6 +228,7 @@ export type VehicleScalarWhereWithAggregatesInput = {
   plateNo?: Prisma.StringWithAggregatesFilter<"Vehicle"> | string
   ownerCode?: Prisma.StringNullableWithAggregatesFilter<"Vehicle"> | string | null
   isInternal?: Prisma.BoolWithAggregatesFilter<"Vehicle"> | boolean
+  assetType?: Prisma.EnumAssetTypeWithAggregatesFilter<"Vehicle"> | $Enums.AssetType
 }
 
 export type VehicleCreateInput = {
@@ -221,7 +236,9 @@ export type VehicleCreateInput = {
   plateNo: string
   ownerCode?: string | null
   isInternal?: boolean
+  assetType?: $Enums.AssetType
   workOrderItems?: Prisma.WorkOrderItemCreateNestedManyWithoutVehicleInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutVehicleInput
 }
 
 export type VehicleUncheckedCreateInput = {
@@ -229,7 +246,9 @@ export type VehicleUncheckedCreateInput = {
   plateNo: string
   ownerCode?: string | null
   isInternal?: boolean
+  assetType?: $Enums.AssetType
   workOrderItems?: Prisma.WorkOrderItemUncheckedCreateNestedManyWithoutVehicleInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutVehicleInput
 }
 
 export type VehicleUpdateInput = {
@@ -237,7 +256,9 @@ export type VehicleUpdateInput = {
   plateNo?: Prisma.StringFieldUpdateOperationsInput | string
   ownerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isInternal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
   workOrderItems?: Prisma.WorkOrderItemUpdateManyWithoutVehicleNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutVehicleNestedInput
 }
 
 export type VehicleUncheckedUpdateInput = {
@@ -245,7 +266,9 @@ export type VehicleUncheckedUpdateInput = {
   plateNo?: Prisma.StringFieldUpdateOperationsInput | string
   ownerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isInternal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
   workOrderItems?: Prisma.WorkOrderItemUncheckedUpdateManyWithoutVehicleNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutVehicleNestedInput
 }
 
 export type VehicleCreateManyInput = {
@@ -253,6 +276,7 @@ export type VehicleCreateManyInput = {
   plateNo: string
   ownerCode?: string | null
   isInternal?: boolean
+  assetType?: $Enums.AssetType
 }
 
 export type VehicleUpdateManyMutationInput = {
@@ -260,6 +284,7 @@ export type VehicleUpdateManyMutationInput = {
   plateNo?: Prisma.StringFieldUpdateOperationsInput | string
   ownerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isInternal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
 }
 
 export type VehicleUncheckedUpdateManyInput = {
@@ -267,6 +292,7 @@ export type VehicleUncheckedUpdateManyInput = {
   plateNo?: Prisma.StringFieldUpdateOperationsInput | string
   ownerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isInternal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
 }
 
 export type VehicleCountOrderByAggregateInput = {
@@ -274,6 +300,7 @@ export type VehicleCountOrderByAggregateInput = {
   plateNo?: Prisma.SortOrder
   ownerCode?: Prisma.SortOrder
   isInternal?: Prisma.SortOrder
+  assetType?: Prisma.SortOrder
 }
 
 export type VehicleMaxOrderByAggregateInput = {
@@ -281,6 +308,7 @@ export type VehicleMaxOrderByAggregateInput = {
   plateNo?: Prisma.SortOrder
   ownerCode?: Prisma.SortOrder
   isInternal?: Prisma.SortOrder
+  assetType?: Prisma.SortOrder
 }
 
 export type VehicleMinOrderByAggregateInput = {
@@ -288,11 +316,21 @@ export type VehicleMinOrderByAggregateInput = {
   plateNo?: Prisma.SortOrder
   ownerCode?: Prisma.SortOrder
   isInternal?: Prisma.SortOrder
+  assetType?: Prisma.SortOrder
 }
 
 export type VehicleNullableScalarRelationFilter = {
   is?: Prisma.VehicleWhereInput | null
   isNot?: Prisma.VehicleWhereInput | null
+}
+
+export type VehicleScalarRelationFilter = {
+  is?: Prisma.VehicleWhereInput
+  isNot?: Prisma.VehicleWhereInput
+}
+
+export type EnumAssetTypeFieldUpdateOperationsInput = {
+  set?: $Enums.AssetType
 }
 
 export type VehicleCreateNestedOneWithoutWorkOrderItemsInput = {
@@ -311,11 +349,27 @@ export type VehicleUpdateOneWithoutWorkOrderItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VehicleUpdateToOneWithWhereWithoutWorkOrderItemsInput, Prisma.VehicleUpdateWithoutWorkOrderItemsInput>, Prisma.VehicleUncheckedUpdateWithoutWorkOrderItemsInput>
 }
 
+export type VehicleCreateNestedOneWithoutDamageReportsInput = {
+  create?: Prisma.XOR<Prisma.VehicleCreateWithoutDamageReportsInput, Prisma.VehicleUncheckedCreateWithoutDamageReportsInput>
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutDamageReportsInput
+  connect?: Prisma.VehicleWhereUniqueInput
+}
+
+export type VehicleUpdateOneRequiredWithoutDamageReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.VehicleCreateWithoutDamageReportsInput, Prisma.VehicleUncheckedCreateWithoutDamageReportsInput>
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutDamageReportsInput
+  upsert?: Prisma.VehicleUpsertWithoutDamageReportsInput
+  connect?: Prisma.VehicleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VehicleUpdateToOneWithWhereWithoutDamageReportsInput, Prisma.VehicleUpdateWithoutDamageReportsInput>, Prisma.VehicleUncheckedUpdateWithoutDamageReportsInput>
+}
+
 export type VehicleCreateWithoutWorkOrderItemsInput = {
   id?: string
   plateNo: string
   ownerCode?: string | null
   isInternal?: boolean
+  assetType?: $Enums.AssetType
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutVehicleInput
 }
 
 export type VehicleUncheckedCreateWithoutWorkOrderItemsInput = {
@@ -323,6 +377,8 @@ export type VehicleUncheckedCreateWithoutWorkOrderItemsInput = {
   plateNo: string
   ownerCode?: string | null
   isInternal?: boolean
+  assetType?: $Enums.AssetType
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutVehicleInput
 }
 
 export type VehicleCreateOrConnectWithoutWorkOrderItemsInput = {
@@ -346,6 +402,8 @@ export type VehicleUpdateWithoutWorkOrderItemsInput = {
   plateNo?: Prisma.StringFieldUpdateOperationsInput | string
   ownerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isInternal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  damageReports?: Prisma.DamageReportUpdateManyWithoutVehicleNestedInput
 }
 
 export type VehicleUncheckedUpdateWithoutWorkOrderItemsInput = {
@@ -353,6 +411,60 @@ export type VehicleUncheckedUpdateWithoutWorkOrderItemsInput = {
   plateNo?: Prisma.StringFieldUpdateOperationsInput | string
   ownerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isInternal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutVehicleNestedInput
+}
+
+export type VehicleCreateWithoutDamageReportsInput = {
+  id?: string
+  plateNo: string
+  ownerCode?: string | null
+  isInternal?: boolean
+  assetType?: $Enums.AssetType
+  workOrderItems?: Prisma.WorkOrderItemCreateNestedManyWithoutVehicleInput
+}
+
+export type VehicleUncheckedCreateWithoutDamageReportsInput = {
+  id?: string
+  plateNo: string
+  ownerCode?: string | null
+  isInternal?: boolean
+  assetType?: $Enums.AssetType
+  workOrderItems?: Prisma.WorkOrderItemUncheckedCreateNestedManyWithoutVehicleInput
+}
+
+export type VehicleCreateOrConnectWithoutDamageReportsInput = {
+  where: Prisma.VehicleWhereUniqueInput
+  create: Prisma.XOR<Prisma.VehicleCreateWithoutDamageReportsInput, Prisma.VehicleUncheckedCreateWithoutDamageReportsInput>
+}
+
+export type VehicleUpsertWithoutDamageReportsInput = {
+  update: Prisma.XOR<Prisma.VehicleUpdateWithoutDamageReportsInput, Prisma.VehicleUncheckedUpdateWithoutDamageReportsInput>
+  create: Prisma.XOR<Prisma.VehicleCreateWithoutDamageReportsInput, Prisma.VehicleUncheckedCreateWithoutDamageReportsInput>
+  where?: Prisma.VehicleWhereInput
+}
+
+export type VehicleUpdateToOneWithWhereWithoutDamageReportsInput = {
+  where?: Prisma.VehicleWhereInput
+  data: Prisma.XOR<Prisma.VehicleUpdateWithoutDamageReportsInput, Prisma.VehicleUncheckedUpdateWithoutDamageReportsInput>
+}
+
+export type VehicleUpdateWithoutDamageReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  plateNo?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isInternal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  workOrderItems?: Prisma.WorkOrderItemUpdateManyWithoutVehicleNestedInput
+}
+
+export type VehicleUncheckedUpdateWithoutDamageReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  plateNo?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isInternal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assetType?: Prisma.EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
+  workOrderItems?: Prisma.WorkOrderItemUncheckedUpdateManyWithoutVehicleNestedInput
 }
 
 
@@ -362,10 +474,12 @@ export type VehicleUncheckedUpdateWithoutWorkOrderItemsInput = {
 
 export type VehicleCountOutputType = {
   workOrderItems: number
+  damageReports: number
 }
 
 export type VehicleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workOrderItems?: boolean | VehicleCountOutputTypeCountWorkOrderItemsArgs
+  damageReports?: boolean | VehicleCountOutputTypeCountDamageReportsArgs
 }
 
 /**
@@ -385,13 +499,22 @@ export type VehicleCountOutputTypeCountWorkOrderItemsArgs<ExtArgs extends runtim
   where?: Prisma.WorkOrderItemWhereInput
 }
 
+/**
+ * VehicleCountOutputType without action
+ */
+export type VehicleCountOutputTypeCountDamageReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DamageReportWhereInput
+}
+
 
 export type VehicleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   plateNo?: boolean
   ownerCode?: boolean
   isInternal?: boolean
+  assetType?: boolean
   workOrderItems?: boolean | Prisma.Vehicle$workOrderItemsArgs<ExtArgs>
+  damageReports?: boolean | Prisma.Vehicle$damageReportsArgs<ExtArgs>
   _count?: boolean | Prisma.VehicleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["vehicle"]>
 
@@ -400,6 +523,7 @@ export type VehicleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   plateNo?: boolean
   ownerCode?: boolean
   isInternal?: boolean
+  assetType?: boolean
 }, ExtArgs["result"]["vehicle"]>
 
 export type VehicleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -407,6 +531,7 @@ export type VehicleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   plateNo?: boolean
   ownerCode?: boolean
   isInternal?: boolean
+  assetType?: boolean
 }, ExtArgs["result"]["vehicle"]>
 
 export type VehicleSelectScalar = {
@@ -414,11 +539,13 @@ export type VehicleSelectScalar = {
   plateNo?: boolean
   ownerCode?: boolean
   isInternal?: boolean
+  assetType?: boolean
 }
 
-export type VehicleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "plateNo" | "ownerCode" | "isInternal", ExtArgs["result"]["vehicle"]>
+export type VehicleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "plateNo" | "ownerCode" | "isInternal" | "assetType", ExtArgs["result"]["vehicle"]>
 export type VehicleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workOrderItems?: boolean | Prisma.Vehicle$workOrderItemsArgs<ExtArgs>
+  damageReports?: boolean | Prisma.Vehicle$damageReportsArgs<ExtArgs>
   _count?: boolean | Prisma.VehicleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type VehicleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -428,12 +555,14 @@ export type $VehiclePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Vehicle"
   objects: {
     workOrderItems: Prisma.$WorkOrderItemPayload<ExtArgs>[]
+    damageReports: Prisma.$DamageReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     plateNo: string
     ownerCode: string | null
     isInternal: boolean
+    assetType: $Enums.AssetType
   }, ExtArgs["result"]["vehicle"]>
   composites: {}
 }
@@ -829,6 +958,7 @@ readonly fields: VehicleFieldRefs;
 export interface Prisma__VehicleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   workOrderItems<T extends Prisma.Vehicle$workOrderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Vehicle$workOrderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkOrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  damageReports<T extends Prisma.Vehicle$damageReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Vehicle$damageReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DamageReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -862,6 +992,7 @@ export interface VehicleFieldRefs {
   readonly plateNo: Prisma.FieldRef<"Vehicle", 'String'>
   readonly ownerCode: Prisma.FieldRef<"Vehicle", 'String'>
   readonly isInternal: Prisma.FieldRef<"Vehicle", 'Boolean'>
+  readonly assetType: Prisma.FieldRef<"Vehicle", 'AssetType'>
 }
     
 
@@ -1276,6 +1407,30 @@ export type Vehicle$workOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.WorkOrderItemScalarFieldEnum | Prisma.WorkOrderItemScalarFieldEnum[]
+}
+
+/**
+ * Vehicle.damageReports
+ */
+export type Vehicle$damageReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DamageReport
+   */
+  select?: Prisma.DamageReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DamageReport
+   */
+  omit?: Prisma.DamageReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DamageReportInclude<ExtArgs> | null
+  where?: Prisma.DamageReportWhereInput
+  orderBy?: Prisma.DamageReportOrderByWithRelationInput | Prisma.DamageReportOrderByWithRelationInput[]
+  cursor?: Prisma.DamageReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DamageReportScalarFieldEnum | Prisma.DamageReportScalarFieldEnum[]
 }
 
 /**

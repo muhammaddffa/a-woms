@@ -121,6 +121,13 @@ export class CashAdvanceService {
             advanceAmount: true,
             actualAmount: true,
             note: true,
+            purchaseRequestItem: {
+              select: {
+                id: true,
+                purchaseRequestId: true,
+                part: { select: { id: true, code: true, name: true, unit: true } },
+              },
+            },
             plannedCost: {
               select: {
                 id: true,
@@ -238,13 +245,16 @@ export class CashAdvanceService {
 
   async update(actor: AuthUser, id: string, dto: UpdateCashAdvanceDto) {
     const ca = await this.loadDraft(actor, id);
+    if (ca.advanceType === 'PART_PURCHASE' && dto.items) {
+      throw new BadRequestException('Baris cashbon pembelian part tidak dapat diubah. Batalkan lalu buat ulang');
+    }
     if (dto.holderId) await this.assertHolder(dto.holderId);
 
     await this.prisma.$transaction(async (tx) => {
       let requiredSteps: Prisma.CashAdvanceUpdateInput['requiredSteps'];
       if (dto.items) {
         await this.validateItems(tx, {
-          workOrderId: ca.workOrderId,
+          workOrderId: ca.workOrderId!,
           advanceType: ca.advanceType,
           items: dto.items,
           excludeAdvanceId: id,

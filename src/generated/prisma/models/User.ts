@@ -217,6 +217,18 @@ export type UserWhereInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingListRelationFilter
   workflowSettingLogs?: Prisma.WorkflowSettingLogListRelationFilter
   containerPositionLogs?: Prisma.ContainerPositionLogListRelationFilter
+  driver?: Prisma.XOR<Prisma.DriverNullableScalarRelationFilter, Prisma.DriverWhereInput> | null
+  stockMovements?: Prisma.StockMovementListRelationFilter
+  damageReports?: Prisma.DamageReportListRelationFilter
+  damageInspections?: Prisma.DamageInspectionListRelationFilter
+  damageAssessments?: Prisma.DamageAssessmentListRelationFilter
+  issuedRepairOrders?: Prisma.RepairOrderListRelationFilter
+  assessedDamageReports?: Prisma.DamageReportListRelationFilter
+  recordedRepairOrderParts?: Prisma.RepairOrderPartListRelationFilter
+  createdPurchaseRequests?: Prisma.PurchaseRequestListRelationFilter
+  pricedPurchaseRequests?: Prisma.PurchaseRequestListRelationFilter
+  refreshTokens?: Prisma.RefreshTokenListRelationFilter
+  purchaseReceipts?: Prisma.PurchaseReceiptListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -239,6 +251,18 @@ export type UserOrderByWithRelationInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingOrderByRelationAggregateInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogOrderByRelationAggregateInput
   containerPositionLogs?: Prisma.ContainerPositionLogOrderByRelationAggregateInput
+  driver?: Prisma.DriverOrderByWithRelationInput
+  stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
+  damageReports?: Prisma.DamageReportOrderByRelationAggregateInput
+  damageInspections?: Prisma.DamageInspectionOrderByRelationAggregateInput
+  damageAssessments?: Prisma.DamageAssessmentOrderByRelationAggregateInput
+  issuedRepairOrders?: Prisma.RepairOrderOrderByRelationAggregateInput
+  assessedDamageReports?: Prisma.DamageReportOrderByRelationAggregateInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartOrderByRelationAggregateInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestOrderByRelationAggregateInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestOrderByRelationAggregateInput
+  refreshTokens?: Prisma.RefreshTokenOrderByRelationAggregateInput
+  purchaseReceipts?: Prisma.PurchaseReceiptOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -264,6 +288,18 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedWorkflowSettings?: Prisma.WorkflowSettingListRelationFilter
   workflowSettingLogs?: Prisma.WorkflowSettingLogListRelationFilter
   containerPositionLogs?: Prisma.ContainerPositionLogListRelationFilter
+  driver?: Prisma.XOR<Prisma.DriverNullableScalarRelationFilter, Prisma.DriverWhereInput> | null
+  stockMovements?: Prisma.StockMovementListRelationFilter
+  damageReports?: Prisma.DamageReportListRelationFilter
+  damageInspections?: Prisma.DamageInspectionListRelationFilter
+  damageAssessments?: Prisma.DamageAssessmentListRelationFilter
+  issuedRepairOrders?: Prisma.RepairOrderListRelationFilter
+  assessedDamageReports?: Prisma.DamageReportListRelationFilter
+  recordedRepairOrderParts?: Prisma.RepairOrderPartListRelationFilter
+  createdPurchaseRequests?: Prisma.PurchaseRequestListRelationFilter
+  pricedPurchaseRequests?: Prisma.PurchaseRequestListRelationFilter
+  refreshTokens?: Prisma.RefreshTokenListRelationFilter
+  purchaseReceipts?: Prisma.PurchaseReceiptListRelationFilter
 }, "id" | "username" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -314,6 +350,18 @@ export type UserCreateInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -336,6 +384,18 @@ export type UserUncheckedCreateInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUpdateInput = {
@@ -358,6 +418,18 @@ export type UserUpdateInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -380,6 +452,18 @@ export type UserUncheckedUpdateInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -474,6 +558,20 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type UserCreateNestedOneWithoutRefreshTokensInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRefreshTokensInput, Prisma.UserUncheckedCreateWithoutRefreshTokensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRefreshTokensInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRefreshTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRefreshTokensInput, Prisma.UserUncheckedCreateWithoutRefreshTokensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRefreshTokensInput
+  upsert?: Prisma.UserUpsertWithoutRefreshTokensInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRefreshTokensInput, Prisma.UserUpdateWithoutRefreshTokensInput>, Prisma.UserUncheckedUpdateWithoutRefreshTokensInput>
+}
+
 export type UserCreateNestedOneWithoutRolesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutRolesInput, Prisma.UserUncheckedCreateWithoutRolesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutRolesInput
@@ -486,6 +584,22 @@ export type UserUpdateOneRequiredWithoutRolesNestedInput = {
   upsert?: Prisma.UserUpsertWithoutRolesInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRolesInput, Prisma.UserUpdateWithoutRolesInput>, Prisma.UserUncheckedUpdateWithoutRolesInput>
+}
+
+export type UserCreateNestedOneWithoutDriverInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDriverInput, Prisma.UserUncheckedCreateWithoutDriverInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDriverInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutDriverNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDriverInput, Prisma.UserUncheckedCreateWithoutDriverInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDriverInput
+  upsert?: Prisma.UserUpsertWithoutDriverInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDriverInput, Prisma.UserUpdateWithoutDriverInput>, Prisma.UserUncheckedUpdateWithoutDriverInput>
 }
 
 export type UserCreateNestedOneWithoutCreatedWorkOrdersInput = {
@@ -642,6 +756,298 @@ export type UserUpdateOneRequiredWithoutContainerPositionLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutContainerPositionLogsInput, Prisma.UserUpdateWithoutContainerPositionLogsInput>, Prisma.UserUncheckedUpdateWithoutContainerPositionLogsInput>
 }
 
+export type UserCreateNestedOneWithoutStockMovementsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockMovementsInput, Prisma.UserUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockMovementsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutStockMovementsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockMovementsInput, Prisma.UserUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockMovementsInput
+  upsert?: Prisma.UserUpsertWithoutStockMovementsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStockMovementsInput, Prisma.UserUpdateWithoutStockMovementsInput>, Prisma.UserUncheckedUpdateWithoutStockMovementsInput>
+}
+
+export type UserCreateNestedOneWithoutDamageReportsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDamageReportsInput, Prisma.UserUncheckedCreateWithoutDamageReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDamageReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAssessedDamageReportsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssessedDamageReportsInput, Prisma.UserUncheckedCreateWithoutAssessedDamageReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssessedDamageReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDamageReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDamageReportsInput, Prisma.UserUncheckedCreateWithoutDamageReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDamageReportsInput
+  upsert?: Prisma.UserUpsertWithoutDamageReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDamageReportsInput, Prisma.UserUpdateWithoutDamageReportsInput>, Prisma.UserUncheckedUpdateWithoutDamageReportsInput>
+}
+
+export type UserUpdateOneWithoutAssessedDamageReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssessedDamageReportsInput, Prisma.UserUncheckedCreateWithoutAssessedDamageReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssessedDamageReportsInput
+  upsert?: Prisma.UserUpsertWithoutAssessedDamageReportsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssessedDamageReportsInput, Prisma.UserUpdateWithoutAssessedDamageReportsInput>, Prisma.UserUncheckedUpdateWithoutAssessedDamageReportsInput>
+}
+
+export type UserCreateNestedOneWithoutDamageInspectionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDamageInspectionsInput, Prisma.UserUncheckedCreateWithoutDamageInspectionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDamageInspectionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDamageInspectionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDamageInspectionsInput, Prisma.UserUncheckedCreateWithoutDamageInspectionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDamageInspectionsInput
+  upsert?: Prisma.UserUpsertWithoutDamageInspectionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDamageInspectionsInput, Prisma.UserUpdateWithoutDamageInspectionsInput>, Prisma.UserUncheckedUpdateWithoutDamageInspectionsInput>
+}
+
+export type UserCreateNestedOneWithoutDamageAssessmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDamageAssessmentsInput, Prisma.UserUncheckedCreateWithoutDamageAssessmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDamageAssessmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDamageAssessmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDamageAssessmentsInput, Prisma.UserUncheckedCreateWithoutDamageAssessmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDamageAssessmentsInput
+  upsert?: Prisma.UserUpsertWithoutDamageAssessmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDamageAssessmentsInput, Prisma.UserUpdateWithoutDamageAssessmentsInput>, Prisma.UserUncheckedUpdateWithoutDamageAssessmentsInput>
+}
+
+export type UserCreateNestedOneWithoutIssuedRepairOrdersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIssuedRepairOrdersInput, Prisma.UserUncheckedCreateWithoutIssuedRepairOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIssuedRepairOrdersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutIssuedRepairOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIssuedRepairOrdersInput, Prisma.UserUncheckedCreateWithoutIssuedRepairOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIssuedRepairOrdersInput
+  upsert?: Prisma.UserUpsertWithoutIssuedRepairOrdersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIssuedRepairOrdersInput, Prisma.UserUpdateWithoutIssuedRepairOrdersInput>, Prisma.UserUncheckedUpdateWithoutIssuedRepairOrdersInput>
+}
+
+export type UserCreateNestedOneWithoutRecordedRepairOrderPartsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedRepairOrderPartsInput, Prisma.UserUncheckedCreateWithoutRecordedRepairOrderPartsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedRepairOrderPartsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRecordedRepairOrderPartsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedRepairOrderPartsInput, Prisma.UserUncheckedCreateWithoutRecordedRepairOrderPartsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedRepairOrderPartsInput
+  upsert?: Prisma.UserUpsertWithoutRecordedRepairOrderPartsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecordedRepairOrderPartsInput, Prisma.UserUpdateWithoutRecordedRepairOrderPartsInput>, Prisma.UserUncheckedUpdateWithoutRecordedRepairOrderPartsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedPurchaseRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedPurchaseRequestsInput, Prisma.UserUncheckedCreateWithoutCreatedPurchaseRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedPurchaseRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutPricedPurchaseRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPricedPurchaseRequestsInput, Prisma.UserUncheckedCreateWithoutPricedPurchaseRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPricedPurchaseRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedPurchaseRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedPurchaseRequestsInput, Prisma.UserUncheckedCreateWithoutCreatedPurchaseRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedPurchaseRequestsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedPurchaseRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedPurchaseRequestsInput, Prisma.UserUpdateWithoutCreatedPurchaseRequestsInput>, Prisma.UserUncheckedUpdateWithoutCreatedPurchaseRequestsInput>
+}
+
+export type UserUpdateOneWithoutPricedPurchaseRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPricedPurchaseRequestsInput, Prisma.UserUncheckedCreateWithoutPricedPurchaseRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPricedPurchaseRequestsInput
+  upsert?: Prisma.UserUpsertWithoutPricedPurchaseRequestsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPricedPurchaseRequestsInput, Prisma.UserUpdateWithoutPricedPurchaseRequestsInput>, Prisma.UserUncheckedUpdateWithoutPricedPurchaseRequestsInput>
+}
+
+export type UserCreateNestedOneWithoutPurchaseReceiptsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPurchaseReceiptsInput, Prisma.UserUncheckedCreateWithoutPurchaseReceiptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPurchaseReceiptsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPurchaseReceiptsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPurchaseReceiptsInput, Prisma.UserUncheckedCreateWithoutPurchaseReceiptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPurchaseReceiptsInput
+  upsert?: Prisma.UserUpsertWithoutPurchaseReceiptsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPurchaseReceiptsInput, Prisma.UserUpdateWithoutPurchaseReceiptsInput>, Prisma.UserUncheckedUpdateWithoutPurchaseReceiptsInput>
+}
+
+export type UserCreateWithoutRefreshTokensInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutRefreshTokensInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutRefreshTokensInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRefreshTokensInput, Prisma.UserUncheckedCreateWithoutRefreshTokensInput>
+}
+
+export type UserUpsertWithoutRefreshTokensInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRefreshTokensInput, Prisma.UserUncheckedUpdateWithoutRefreshTokensInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRefreshTokensInput, Prisma.UserUncheckedCreateWithoutRefreshTokensInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRefreshTokensInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRefreshTokensInput, Prisma.UserUncheckedUpdateWithoutRefreshTokensInput>
+}
+
+export type UserUpdateWithoutRefreshTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRefreshTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
 export type UserCreateWithoutRolesInput = {
   id?: string
   username: string
@@ -661,6 +1067,18 @@ export type UserCreateWithoutRolesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -682,6 +1100,18 @@ export type UserUncheckedCreateWithoutRolesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -719,6 +1149,18 @@ export type UserUpdateWithoutRolesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -740,6 +1182,166 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutDriverInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutDriverInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutDriverInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDriverInput, Prisma.UserUncheckedCreateWithoutDriverInput>
+}
+
+export type UserUpsertWithoutDriverInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDriverInput, Prisma.UserUncheckedUpdateWithoutDriverInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDriverInput, Prisma.UserUncheckedCreateWithoutDriverInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDriverInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDriverInput, Prisma.UserUncheckedUpdateWithoutDriverInput>
+}
+
+export type UserUpdateWithoutDriverInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDriverInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutCreatedWorkOrdersInput = {
@@ -761,6 +1363,18 @@ export type UserCreateWithoutCreatedWorkOrdersInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedWorkOrdersInput = {
@@ -782,6 +1396,18 @@ export type UserUncheckedCreateWithoutCreatedWorkOrdersInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedWorkOrdersInput = {
@@ -819,6 +1445,18 @@ export type UserUpdateWithoutCreatedWorkOrdersInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedWorkOrdersInput = {
@@ -840,6 +1478,18 @@ export type UserUncheckedUpdateWithoutCreatedWorkOrdersInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutCreatedPlannedCostsInput = {
@@ -861,6 +1511,18 @@ export type UserCreateWithoutCreatedPlannedCostsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPlannedCostsInput = {
@@ -882,6 +1544,18 @@ export type UserUncheckedCreateWithoutCreatedPlannedCostsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPlannedCostsInput = {
@@ -919,6 +1593,18 @@ export type UserUpdateWithoutCreatedPlannedCostsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPlannedCostsInput = {
@@ -940,6 +1626,18 @@ export type UserUncheckedUpdateWithoutCreatedPlannedCostsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutHeldCashAdvancesInput = {
@@ -961,6 +1659,18 @@ export type UserCreateWithoutHeldCashAdvancesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutHeldCashAdvancesInput = {
@@ -982,6 +1692,18 @@ export type UserUncheckedCreateWithoutHeldCashAdvancesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutHeldCashAdvancesInput = {
@@ -1008,6 +1730,18 @@ export type UserCreateWithoutCreatedCashAdvancesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCashAdvancesInput = {
@@ -1029,6 +1763,18 @@ export type UserUncheckedCreateWithoutCreatedCashAdvancesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCashAdvancesInput = {
@@ -1066,6 +1812,18 @@ export type UserUpdateWithoutHeldCashAdvancesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutHeldCashAdvancesInput = {
@@ -1087,6 +1845,18 @@ export type UserUncheckedUpdateWithoutHeldCashAdvancesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedCashAdvancesInput = {
@@ -1119,6 +1889,18 @@ export type UserUpdateWithoutCreatedCashAdvancesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCashAdvancesInput = {
@@ -1140,6 +1922,18 @@ export type UserUncheckedUpdateWithoutCreatedCashAdvancesInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutCreatedAdvanceReturnsInput = {
@@ -1161,6 +1955,18 @@ export type UserCreateWithoutCreatedAdvanceReturnsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedAdvanceReturnsInput = {
@@ -1182,6 +1988,18 @@ export type UserUncheckedCreateWithoutCreatedAdvanceReturnsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedAdvanceReturnsInput = {
@@ -1219,6 +2037,18 @@ export type UserUpdateWithoutCreatedAdvanceReturnsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedAdvanceReturnsInput = {
@@ -1240,6 +2070,18 @@ export type UserUncheckedUpdateWithoutCreatedAdvanceReturnsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutApprovalActionsInput = {
@@ -1261,6 +2103,18 @@ export type UserCreateWithoutApprovalActionsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovalActionsInput = {
@@ -1282,6 +2136,18 @@ export type UserUncheckedCreateWithoutApprovalActionsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovalActionsInput = {
@@ -1319,6 +2185,18 @@ export type UserUpdateWithoutApprovalActionsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovalActionsInput = {
@@ -1340,6 +2218,18 @@ export type UserUncheckedUpdateWithoutApprovalActionsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutUploadedAttachmentsInput = {
@@ -1361,6 +2251,18 @@ export type UserCreateWithoutUploadedAttachmentsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutUploadedAttachmentsInput = {
@@ -1382,6 +2284,18 @@ export type UserUncheckedCreateWithoutUploadedAttachmentsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedAttachmentsInput = {
@@ -1419,6 +2333,18 @@ export type UserUpdateWithoutUploadedAttachmentsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedAttachmentsInput = {
@@ -1440,6 +2366,18 @@ export type UserUncheckedUpdateWithoutUploadedAttachmentsInput = {
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutUpdatedWorkflowSettingsInput = {
@@ -1461,6 +2399,18 @@ export type UserCreateWithoutUpdatedWorkflowSettingsInput = {
   uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedWorkflowSettingsInput = {
@@ -1482,6 +2432,18 @@ export type UserUncheckedCreateWithoutUpdatedWorkflowSettingsInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedWorkflowSettingsInput = {
@@ -1519,6 +2481,18 @@ export type UserUpdateWithoutUpdatedWorkflowSettingsInput = {
   uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedWorkflowSettingsInput = {
@@ -1540,6 +2514,18 @@ export type UserUncheckedUpdateWithoutUpdatedWorkflowSettingsInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutWorkflowSettingLogsInput = {
@@ -1561,6 +2547,18 @@ export type UserCreateWithoutWorkflowSettingLogsInput = {
   uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
   updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutWorkflowSettingLogsInput = {
@@ -1582,6 +2580,18 @@ export type UserUncheckedCreateWithoutWorkflowSettingLogsInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutWorkflowSettingLogsInput = {
@@ -1619,6 +2629,18 @@ export type UserUpdateWithoutWorkflowSettingLogsInput = {
   uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
   updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWorkflowSettingLogsInput = {
@@ -1640,6 +2662,18 @@ export type UserUncheckedUpdateWithoutWorkflowSettingLogsInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutContainerPositionLogsInput = {
@@ -1661,6 +2695,18 @@ export type UserCreateWithoutContainerPositionLogsInput = {
   uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
   updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutContainerPositionLogsInput = {
@@ -1682,6 +2728,18 @@ export type UserUncheckedCreateWithoutContainerPositionLogsInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutContainerPositionLogsInput = {
@@ -1719,6 +2777,18 @@ export type UserUpdateWithoutContainerPositionLogsInput = {
   uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
   updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutContainerPositionLogsInput = {
@@ -1740,6 +2810,1498 @@ export type UserUncheckedUpdateWithoutContainerPositionLogsInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
   updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutStockMovementsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutStockMovementsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutStockMovementsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockMovementsInput, Prisma.UserUncheckedCreateWithoutStockMovementsInput>
+}
+
+export type UserUpsertWithoutStockMovementsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStockMovementsInput, Prisma.UserUncheckedUpdateWithoutStockMovementsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockMovementsInput, Prisma.UserUncheckedCreateWithoutStockMovementsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStockMovementsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStockMovementsInput, Prisma.UserUncheckedUpdateWithoutStockMovementsInput>
+}
+
+export type UserUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStockMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutDamageReportsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutDamageReportsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutDamageReportsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDamageReportsInput, Prisma.UserUncheckedCreateWithoutDamageReportsInput>
+}
+
+export type UserCreateWithoutAssessedDamageReportsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutAssessedDamageReportsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutAssessedDamageReportsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssessedDamageReportsInput, Prisma.UserUncheckedCreateWithoutAssessedDamageReportsInput>
+}
+
+export type UserUpsertWithoutDamageReportsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDamageReportsInput, Prisma.UserUncheckedUpdateWithoutDamageReportsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDamageReportsInput, Prisma.UserUncheckedCreateWithoutDamageReportsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDamageReportsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDamageReportsInput, Prisma.UserUncheckedUpdateWithoutDamageReportsInput>
+}
+
+export type UserUpdateWithoutDamageReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDamageReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutAssessedDamageReportsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssessedDamageReportsInput, Prisma.UserUncheckedUpdateWithoutAssessedDamageReportsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssessedDamageReportsInput, Prisma.UserUncheckedCreateWithoutAssessedDamageReportsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssessedDamageReportsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssessedDamageReportsInput, Prisma.UserUncheckedUpdateWithoutAssessedDamageReportsInput>
+}
+
+export type UserUpdateWithoutAssessedDamageReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssessedDamageReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutDamageInspectionsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutDamageInspectionsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutDamageInspectionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDamageInspectionsInput, Prisma.UserUncheckedCreateWithoutDamageInspectionsInput>
+}
+
+export type UserUpsertWithoutDamageInspectionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDamageInspectionsInput, Prisma.UserUncheckedUpdateWithoutDamageInspectionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDamageInspectionsInput, Prisma.UserUncheckedCreateWithoutDamageInspectionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDamageInspectionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDamageInspectionsInput, Prisma.UserUncheckedUpdateWithoutDamageInspectionsInput>
+}
+
+export type UserUpdateWithoutDamageInspectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDamageInspectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutDamageAssessmentsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutDamageAssessmentsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutDamageAssessmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDamageAssessmentsInput, Prisma.UserUncheckedCreateWithoutDamageAssessmentsInput>
+}
+
+export type UserUpsertWithoutDamageAssessmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDamageAssessmentsInput, Prisma.UserUncheckedUpdateWithoutDamageAssessmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDamageAssessmentsInput, Prisma.UserUncheckedCreateWithoutDamageAssessmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDamageAssessmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDamageAssessmentsInput, Prisma.UserUncheckedUpdateWithoutDamageAssessmentsInput>
+}
+
+export type UserUpdateWithoutDamageAssessmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDamageAssessmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutIssuedRepairOrdersInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutIssuedRepairOrdersInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutIssuedRepairOrdersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIssuedRepairOrdersInput, Prisma.UserUncheckedCreateWithoutIssuedRepairOrdersInput>
+}
+
+export type UserUpsertWithoutIssuedRepairOrdersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIssuedRepairOrdersInput, Prisma.UserUncheckedUpdateWithoutIssuedRepairOrdersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIssuedRepairOrdersInput, Prisma.UserUncheckedCreateWithoutIssuedRepairOrdersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIssuedRepairOrdersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIssuedRepairOrdersInput, Prisma.UserUncheckedUpdateWithoutIssuedRepairOrdersInput>
+}
+
+export type UserUpdateWithoutIssuedRepairOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIssuedRepairOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutRecordedRepairOrderPartsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutRecordedRepairOrderPartsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutRecordedRepairOrderPartsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedRepairOrderPartsInput, Prisma.UserUncheckedCreateWithoutRecordedRepairOrderPartsInput>
+}
+
+export type UserUpsertWithoutRecordedRepairOrderPartsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRecordedRepairOrderPartsInput, Prisma.UserUncheckedUpdateWithoutRecordedRepairOrderPartsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedRepairOrderPartsInput, Prisma.UserUncheckedCreateWithoutRecordedRepairOrderPartsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRecordedRepairOrderPartsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRecordedRepairOrderPartsInput, Prisma.UserUncheckedUpdateWithoutRecordedRepairOrderPartsInput>
+}
+
+export type UserUpdateWithoutRecordedRepairOrderPartsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRecordedRepairOrderPartsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutCreatedPurchaseRequestsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedPurchaseRequestsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedPurchaseRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedPurchaseRequestsInput, Prisma.UserUncheckedCreateWithoutCreatedPurchaseRequestsInput>
+}
+
+export type UserCreateWithoutPricedPurchaseRequestsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutPricedPurchaseRequestsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutPricedPurchaseRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPricedPurchaseRequestsInput, Prisma.UserUncheckedCreateWithoutPricedPurchaseRequestsInput>
+}
+
+export type UserUpsertWithoutCreatedPurchaseRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedPurchaseRequestsInput, Prisma.UserUncheckedUpdateWithoutCreatedPurchaseRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedPurchaseRequestsInput, Prisma.UserUncheckedCreateWithoutCreatedPurchaseRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedPurchaseRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedPurchaseRequestsInput, Prisma.UserUncheckedUpdateWithoutCreatedPurchaseRequestsInput>
+}
+
+export type UserUpdateWithoutCreatedPurchaseRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedPurchaseRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutPricedPurchaseRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPricedPurchaseRequestsInput, Prisma.UserUncheckedUpdateWithoutPricedPurchaseRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPricedPurchaseRequestsInput, Prisma.UserUncheckedCreateWithoutPricedPurchaseRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPricedPurchaseRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPricedPurchaseRequestsInput, Prisma.UserUncheckedUpdateWithoutPricedPurchaseRequestsInput>
+}
+
+export type UserUpdateWithoutPricedPurchaseRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPricedPurchaseRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  purchaseReceipts?: Prisma.PurchaseReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutPurchaseReceiptsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPurchaseReceiptsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutCreatedByInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedCreateNestedManyWithoutHolderInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedCreateNestedManyWithoutCreatedByInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedCreateNestedManyWithoutActorInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedCreateNestedManyWithoutChangedByInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedCreateNestedManyWithoutActorInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutActorInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  damageInspections?: Prisma.DamageInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedCreateNestedManyWithoutAssessedByInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedCreateNestedManyWithoutIssuedByInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutAssessedByInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedCreateNestedManyWithoutRecordedByInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutPricedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPurchaseReceiptsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPurchaseReceiptsInput, Prisma.UserUncheckedCreateWithoutPurchaseReceiptsInput>
+}
+
+export type UserUpsertWithoutPurchaseReceiptsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPurchaseReceiptsInput, Prisma.UserUncheckedUpdateWithoutPurchaseReceiptsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPurchaseReceiptsInput, Prisma.UserUncheckedCreateWithoutPurchaseReceiptsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPurchaseReceiptsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPurchaseReceiptsInput, Prisma.UserUncheckedUpdateWithoutPurchaseReceiptsInput>
+}
+
+export type UserUpdateWithoutPurchaseReceiptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPurchaseReceiptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdWorkOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdPlannedCosts?: Prisma.PlannedCostUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  heldCashAdvances?: Prisma.CashAdvanceUncheckedUpdateManyWithoutHolderNestedInput
+  createdAdvanceReturns?: Prisma.AdvanceReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvalActions?: Prisma.ApprovalHistoryUncheckedUpdateManyWithoutActorNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  updatedWorkflowSettings?: Prisma.WorkflowSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  workflowSettingLogs?: Prisma.WorkflowSettingLogUncheckedUpdateManyWithoutChangedByNestedInput
+  containerPositionLogs?: Prisma.ContainerPositionLogUncheckedUpdateManyWithoutActorNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutActorNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  damageInspections?: Prisma.DamageInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  damageAssessments?: Prisma.DamageAssessmentUncheckedUpdateManyWithoutAssessedByNestedInput
+  issuedRepairOrders?: Prisma.RepairOrderUncheckedUpdateManyWithoutIssuedByNestedInput
+  assessedDamageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutAssessedByNestedInput
+  recordedRepairOrderParts?: Prisma.RepairOrderPartUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  pricedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutPricedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1759,6 +4321,17 @@ export type UserCountOutputType = {
   updatedWorkflowSettings: number
   workflowSettingLogs: number
   containerPositionLogs: number
+  stockMovements: number
+  damageReports: number
+  damageInspections: number
+  damageAssessments: number
+  issuedRepairOrders: number
+  assessedDamageReports: number
+  recordedRepairOrderParts: number
+  createdPurchaseRequests: number
+  pricedPurchaseRequests: number
+  refreshTokens: number
+  purchaseReceipts: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1773,6 +4346,17 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   updatedWorkflowSettings?: boolean | UserCountOutputTypeCountUpdatedWorkflowSettingsArgs
   workflowSettingLogs?: boolean | UserCountOutputTypeCountWorkflowSettingLogsArgs
   containerPositionLogs?: boolean | UserCountOutputTypeCountContainerPositionLogsArgs
+  stockMovements?: boolean | UserCountOutputTypeCountStockMovementsArgs
+  damageReports?: boolean | UserCountOutputTypeCountDamageReportsArgs
+  damageInspections?: boolean | UserCountOutputTypeCountDamageInspectionsArgs
+  damageAssessments?: boolean | UserCountOutputTypeCountDamageAssessmentsArgs
+  issuedRepairOrders?: boolean | UserCountOutputTypeCountIssuedRepairOrdersArgs
+  assessedDamageReports?: boolean | UserCountOutputTypeCountAssessedDamageReportsArgs
+  recordedRepairOrderParts?: boolean | UserCountOutputTypeCountRecordedRepairOrderPartsArgs
+  createdPurchaseRequests?: boolean | UserCountOutputTypeCountCreatedPurchaseRequestsArgs
+  pricedPurchaseRequests?: boolean | UserCountOutputTypeCountPricedPurchaseRequestsArgs
+  refreshTokens?: boolean | UserCountOutputTypeCountRefreshTokensArgs
+  purchaseReceipts?: boolean | UserCountOutputTypeCountPurchaseReceiptsArgs
 }
 
 /**
@@ -1862,6 +4446,83 @@ export type UserCountOutputTypeCountContainerPositionLogsArgs<ExtArgs extends ru
   where?: Prisma.ContainerPositionLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountStockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMovementWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDamageReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DamageReportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDamageInspectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DamageInspectionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDamageAssessmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DamageAssessmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIssuedRepairOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RepairOrderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssessedDamageReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DamageReportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRecordedRepairOrderPartsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RepairOrderPartWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedPurchaseRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPricedPurchaseRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRefreshTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RefreshTokenWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPurchaseReceiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseReceiptWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1883,6 +4544,18 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedWorkflowSettings?: boolean | Prisma.User$updatedWorkflowSettingsArgs<ExtArgs>
   workflowSettingLogs?: boolean | Prisma.User$workflowSettingLogsArgs<ExtArgs>
   containerPositionLogs?: boolean | Prisma.User$containerPositionLogsArgs<ExtArgs>
+  driver?: boolean | Prisma.User$driverArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.User$stockMovementsArgs<ExtArgs>
+  damageReports?: boolean | Prisma.User$damageReportsArgs<ExtArgs>
+  damageInspections?: boolean | Prisma.User$damageInspectionsArgs<ExtArgs>
+  damageAssessments?: boolean | Prisma.User$damageAssessmentsArgs<ExtArgs>
+  issuedRepairOrders?: boolean | Prisma.User$issuedRepairOrdersArgs<ExtArgs>
+  assessedDamageReports?: boolean | Prisma.User$assessedDamageReportsArgs<ExtArgs>
+  recordedRepairOrderParts?: boolean | Prisma.User$recordedRepairOrderPartsArgs<ExtArgs>
+  createdPurchaseRequests?: boolean | Prisma.User$createdPurchaseRequestsArgs<ExtArgs>
+  pricedPurchaseRequests?: boolean | Prisma.User$pricedPurchaseRequestsArgs<ExtArgs>
+  refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>
+  purchaseReceipts?: boolean | Prisma.User$purchaseReceiptsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1932,6 +4605,18 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedWorkflowSettings?: boolean | Prisma.User$updatedWorkflowSettingsArgs<ExtArgs>
   workflowSettingLogs?: boolean | Prisma.User$workflowSettingLogsArgs<ExtArgs>
   containerPositionLogs?: boolean | Prisma.User$containerPositionLogsArgs<ExtArgs>
+  driver?: boolean | Prisma.User$driverArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.User$stockMovementsArgs<ExtArgs>
+  damageReports?: boolean | Prisma.User$damageReportsArgs<ExtArgs>
+  damageInspections?: boolean | Prisma.User$damageInspectionsArgs<ExtArgs>
+  damageAssessments?: boolean | Prisma.User$damageAssessmentsArgs<ExtArgs>
+  issuedRepairOrders?: boolean | Prisma.User$issuedRepairOrdersArgs<ExtArgs>
+  assessedDamageReports?: boolean | Prisma.User$assessedDamageReportsArgs<ExtArgs>
+  recordedRepairOrderParts?: boolean | Prisma.User$recordedRepairOrderPartsArgs<ExtArgs>
+  createdPurchaseRequests?: boolean | Prisma.User$createdPurchaseRequestsArgs<ExtArgs>
+  pricedPurchaseRequests?: boolean | Prisma.User$pricedPurchaseRequestsArgs<ExtArgs>
+  refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>
+  purchaseReceipts?: boolean | Prisma.User$purchaseReceiptsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1951,6 +4636,18 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     updatedWorkflowSettings: Prisma.$WorkflowSettingPayload<ExtArgs>[]
     workflowSettingLogs: Prisma.$WorkflowSettingLogPayload<ExtArgs>[]
     containerPositionLogs: Prisma.$ContainerPositionLogPayload<ExtArgs>[]
+    driver: Prisma.$DriverPayload<ExtArgs> | null
+    stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
+    damageReports: Prisma.$DamageReportPayload<ExtArgs>[]
+    damageInspections: Prisma.$DamageInspectionPayload<ExtArgs>[]
+    damageAssessments: Prisma.$DamageAssessmentPayload<ExtArgs>[]
+    issuedRepairOrders: Prisma.$RepairOrderPayload<ExtArgs>[]
+    assessedDamageReports: Prisma.$DamageReportPayload<ExtArgs>[]
+    recordedRepairOrderParts: Prisma.$RepairOrderPartPayload<ExtArgs>[]
+    createdPurchaseRequests: Prisma.$PurchaseRequestPayload<ExtArgs>[]
+    pricedPurchaseRequests: Prisma.$PurchaseRequestPayload<ExtArgs>[]
+    refreshTokens: Prisma.$RefreshTokenPayload<ExtArgs>[]
+    purchaseReceipts: Prisma.$PurchaseReceiptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2366,6 +5063,18 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   updatedWorkflowSettings<T extends Prisma.User$updatedWorkflowSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$updatedWorkflowSettingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkflowSettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workflowSettingLogs<T extends Prisma.User$workflowSettingLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workflowSettingLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkflowSettingLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   containerPositionLogs<T extends Prisma.User$containerPositionLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$containerPositionLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContainerPositionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  driver<T extends Prisma.User$driverArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$driverArgs<ExtArgs>>): Prisma.Prisma__DriverClient<runtime.Types.Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  stockMovements<T extends Prisma.User$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  damageReports<T extends Prisma.User$damageReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$damageReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DamageReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  damageInspections<T extends Prisma.User$damageInspectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$damageInspectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DamageInspectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  damageAssessments<T extends Prisma.User$damageAssessmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$damageAssessmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DamageAssessmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  issuedRepairOrders<T extends Prisma.User$issuedRepairOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$issuedRepairOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RepairOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assessedDamageReports<T extends Prisma.User$assessedDamageReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assessedDamageReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DamageReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recordedRepairOrderParts<T extends Prisma.User$recordedRepairOrderPartsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedRepairOrderPartsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RepairOrderPartPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdPurchaseRequests<T extends Prisma.User$createdPurchaseRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdPurchaseRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pricedPurchaseRequests<T extends Prisma.User$pricedPurchaseRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pricedPurchaseRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  refreshTokens<T extends Prisma.User$refreshTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$refreshTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseReceipts<T extends Prisma.User$purchaseReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$purchaseReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3057,6 +5766,289 @@ export type User$containerPositionLogsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.ContainerPositionLogScalarFieldEnum | Prisma.ContainerPositionLogScalarFieldEnum[]
+}
+
+/**
+ * User.driver
+ */
+export type User$driverArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Driver
+   */
+  select?: Prisma.DriverSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Driver
+   */
+  omit?: Prisma.DriverOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DriverInclude<ExtArgs> | null
+  where?: Prisma.DriverWhereInput
+}
+
+/**
+ * User.stockMovements
+ */
+export type User$stockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMovement
+   */
+  select?: Prisma.StockMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMovement
+   */
+  omit?: Prisma.StockMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMovementInclude<ExtArgs> | null
+  where?: Prisma.StockMovementWhereInput
+  orderBy?: Prisma.StockMovementOrderByWithRelationInput | Prisma.StockMovementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
+}
+
+/**
+ * User.damageReports
+ */
+export type User$damageReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DamageReport
+   */
+  select?: Prisma.DamageReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DamageReport
+   */
+  omit?: Prisma.DamageReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DamageReportInclude<ExtArgs> | null
+  where?: Prisma.DamageReportWhereInput
+  orderBy?: Prisma.DamageReportOrderByWithRelationInput | Prisma.DamageReportOrderByWithRelationInput[]
+  cursor?: Prisma.DamageReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DamageReportScalarFieldEnum | Prisma.DamageReportScalarFieldEnum[]
+}
+
+/**
+ * User.damageInspections
+ */
+export type User$damageInspectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DamageInspection
+   */
+  select?: Prisma.DamageInspectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DamageInspection
+   */
+  omit?: Prisma.DamageInspectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DamageInspectionInclude<ExtArgs> | null
+  where?: Prisma.DamageInspectionWhereInput
+  orderBy?: Prisma.DamageInspectionOrderByWithRelationInput | Prisma.DamageInspectionOrderByWithRelationInput[]
+  cursor?: Prisma.DamageInspectionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DamageInspectionScalarFieldEnum | Prisma.DamageInspectionScalarFieldEnum[]
+}
+
+/**
+ * User.damageAssessments
+ */
+export type User$damageAssessmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DamageAssessment
+   */
+  select?: Prisma.DamageAssessmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DamageAssessment
+   */
+  omit?: Prisma.DamageAssessmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DamageAssessmentInclude<ExtArgs> | null
+  where?: Prisma.DamageAssessmentWhereInput
+  orderBy?: Prisma.DamageAssessmentOrderByWithRelationInput | Prisma.DamageAssessmentOrderByWithRelationInput[]
+  cursor?: Prisma.DamageAssessmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DamageAssessmentScalarFieldEnum | Prisma.DamageAssessmentScalarFieldEnum[]
+}
+
+/**
+ * User.issuedRepairOrders
+ */
+export type User$issuedRepairOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RepairOrder
+   */
+  select?: Prisma.RepairOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RepairOrder
+   */
+  omit?: Prisma.RepairOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepairOrderInclude<ExtArgs> | null
+  where?: Prisma.RepairOrderWhereInput
+  orderBy?: Prisma.RepairOrderOrderByWithRelationInput | Prisma.RepairOrderOrderByWithRelationInput[]
+  cursor?: Prisma.RepairOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RepairOrderScalarFieldEnum | Prisma.RepairOrderScalarFieldEnum[]
+}
+
+/**
+ * User.assessedDamageReports
+ */
+export type User$assessedDamageReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DamageReport
+   */
+  select?: Prisma.DamageReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DamageReport
+   */
+  omit?: Prisma.DamageReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DamageReportInclude<ExtArgs> | null
+  where?: Prisma.DamageReportWhereInput
+  orderBy?: Prisma.DamageReportOrderByWithRelationInput | Prisma.DamageReportOrderByWithRelationInput[]
+  cursor?: Prisma.DamageReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DamageReportScalarFieldEnum | Prisma.DamageReportScalarFieldEnum[]
+}
+
+/**
+ * User.recordedRepairOrderParts
+ */
+export type User$recordedRepairOrderPartsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RepairOrderPart
+   */
+  select?: Prisma.RepairOrderPartSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RepairOrderPart
+   */
+  omit?: Prisma.RepairOrderPartOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepairOrderPartInclude<ExtArgs> | null
+  where?: Prisma.RepairOrderPartWhereInput
+  orderBy?: Prisma.RepairOrderPartOrderByWithRelationInput | Prisma.RepairOrderPartOrderByWithRelationInput[]
+  cursor?: Prisma.RepairOrderPartWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RepairOrderPartScalarFieldEnum | Prisma.RepairOrderPartScalarFieldEnum[]
+}
+
+/**
+ * User.createdPurchaseRequests
+ */
+export type User$createdPurchaseRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseRequest
+   */
+  select?: Prisma.PurchaseRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseRequest
+   */
+  omit?: Prisma.PurchaseRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseRequestInclude<ExtArgs> | null
+  where?: Prisma.PurchaseRequestWhereInput
+  orderBy?: Prisma.PurchaseRequestOrderByWithRelationInput | Prisma.PurchaseRequestOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseRequestScalarFieldEnum | Prisma.PurchaseRequestScalarFieldEnum[]
+}
+
+/**
+ * User.pricedPurchaseRequests
+ */
+export type User$pricedPurchaseRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseRequest
+   */
+  select?: Prisma.PurchaseRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseRequest
+   */
+  omit?: Prisma.PurchaseRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseRequestInclude<ExtArgs> | null
+  where?: Prisma.PurchaseRequestWhereInput
+  orderBy?: Prisma.PurchaseRequestOrderByWithRelationInput | Prisma.PurchaseRequestOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseRequestScalarFieldEnum | Prisma.PurchaseRequestScalarFieldEnum[]
+}
+
+/**
+ * User.refreshTokens
+ */
+export type User$refreshTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RefreshToken
+   */
+  select?: Prisma.RefreshTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RefreshToken
+   */
+  omit?: Prisma.RefreshTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RefreshTokenInclude<ExtArgs> | null
+  where?: Prisma.RefreshTokenWhereInput
+  orderBy?: Prisma.RefreshTokenOrderByWithRelationInput | Prisma.RefreshTokenOrderByWithRelationInput[]
+  cursor?: Prisma.RefreshTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RefreshTokenScalarFieldEnum | Prisma.RefreshTokenScalarFieldEnum[]
+}
+
+/**
+ * User.purchaseReceipts
+ */
+export type User$purchaseReceiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseReceipt
+   */
+  select?: Prisma.PurchaseReceiptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseReceipt
+   */
+  omit?: Prisma.PurchaseReceiptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseReceiptInclude<ExtArgs> | null
+  where?: Prisma.PurchaseReceiptWhereInput
+  orderBy?: Prisma.PurchaseReceiptOrderByWithRelationInput | Prisma.PurchaseReceiptOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseReceiptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseReceiptScalarFieldEnum | Prisma.PurchaseReceiptScalarFieldEnum[]
 }
 
 /**
