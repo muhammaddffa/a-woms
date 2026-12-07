@@ -1,0 +1,2 @@
+DIR_USER="${DIR_USER:-direktur}"
+ADMIN_USER="${ADMIN_USER:-admin}"

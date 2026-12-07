@@ -1,0 +1,1 @@
+if [ "$FAILS" -eq 0 ]; then echo "Selesai: seluruh alur Step 7e lolos."; else echo "Selesai dengan $FAILS kegagalan."; exit 1; fi

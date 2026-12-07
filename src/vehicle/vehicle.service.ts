@@ -12,7 +12,7 @@ export class VehicleService {
       where: {
         ...(query.search ? { OR: [{ plateNo: { contains: query.search, mode: 'insensitive' } }, { ownerCode: { contains: query.search, mode: 'insensitive' } }] } : {}),
       },
-      select: { id: true, plateNo: true, ownerCode: true, isInternal: true },
+      select: { id: true, plateNo: true, ownerCode: true, isInternal: true, assetType: true },
       orderBy: { plateNo: 'asc' },
       take: 200,
     });

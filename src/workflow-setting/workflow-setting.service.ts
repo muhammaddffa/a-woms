@@ -11,6 +11,8 @@ export const CONFIGURABLE_STEPS: Record<ApprovalDocType, readonly ApprovalStep[]
   WORK_ORDER_COST: [],
   CASH_ADVANCE: ['CHECK', 'VERIFY_TRANSFER', 'REPORT_CHECK'],
   ADVANCE_RETURN: [],
+  DAMAGE_REPORT: [],
+  PURCHASE_REQUEST: [],
 };
 
 @Injectable()

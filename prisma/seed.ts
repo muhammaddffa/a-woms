@@ -8,6 +8,8 @@ import {
   PERMISSIONS as P,
   PERMISSION_LIST,
 } from '../src/common/constants/permission.constant.js';
+import type { GaragePermissionCode } from '../src/common/constants/garage-permissions.js';
+import { seedGarage } from './seed-garage.js';
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
@@ -19,6 +21,8 @@ const DEMO_PASSWORD = process.env.SEED_PASSWORD || 'password123';
 const RESET_PASSWORDS = process.env.SEED_RESET_PASSWORDS === 'true';
 
 const codes = (...list: { code: string }[]) => list.map((p) => p.code);
+// Pembungkus bertipe agar salah ketik kode permission garasi terdeteksi saat kompilasi.
+const garage = (...list: GaragePermissionCode[]): string[] => list;
 
 // ---------------------------------------------------------------
 // Role dan isi permission (USULAN AWAL; bisa diubah dari UI admin)
@@ -29,6 +33,7 @@ const ROLES = [
     name: 'Super Admin',
     isSystem: true,
     description: 'Akses penuh, tidak bisa dihapus',
+    // PERMISSION_LIST sudah memuat permission garasi.
     permissions: PERMISSION_LIST.map((p) => p.code),
   },
   {
@@ -46,17 +51,33 @@ const ROLES = [
     code: 'DIRECTOR',
     name: 'Direktur',
     description: 'Melihat semua, menyetujui, dan mengatur alur persetujuan',
-    permissions: codes(
-      P.DASHBOARD_VIEW,
-      P.WORK_ORDER_VIEW,
-      P.WORK_ORDER_COST_APPROVE,
-      P.CASH_ADVANCE_VIEW,
-      P.CASH_ADVANCE_APPROVE,
-      P.CASH_ADVANCE_APPROVE_REPORT,
-      P.PROFIT_VIEW,
-      P.CHARGE_VIEW_HIDDEN,
-      P.WORKFLOW_MANAGE,
-    ),
+    permissions: [
+      ...codes(
+        P.DASHBOARD_VIEW,
+        P.WORK_ORDER_VIEW,
+        P.WORK_ORDER_COST_APPROVE,
+        P.CASH_ADVANCE_VIEW,
+        P.CASH_ADVANCE_APPROVE,
+        P.CASH_ADVANCE_APPROVE_REPORT,
+        P.PROFIT_VIEW,
+        P.CHARGE_VIEW_HIDDEN,
+        P.WORKFLOW_MANAGE,
+      ),
+      // Garasi: hanya membaca, termasuk harga part.
+      ...garage(
+        'warehouse:read',
+        'vehicle_component:read',
+        'part:read',
+        'part_cost:read',
+        'stock:read',
+        'vehicle:read',
+        'driver:read',
+        'damage_report:read',
+        'purchase_request:read',
+        'garage_report:read',
+        'part_cost:read',
+      ),
+    ],
   },
   {
     code: 'HRD',
@@ -81,6 +102,7 @@ const ROLES = [
       P.ADVANCE_RETURN_CREATE,
       P.ATTACHMENT_UPLOAD,
       P.CONTAINER_POSITION_UPDATE,
+      P.REPORT_VIEW,
     ),
   },
   {
@@ -102,15 +124,94 @@ const ROLES = [
     code: 'FINANCE',
     name: 'Keuangan',
     description: 'Mencairkan dana, mengunggah bukti transfer, menerima pengembalian',
-    permissions: codes(
-      P.DASHBOARD_VIEW,
-      P.WORK_ORDER_VIEW,
-      P.CASH_ADVANCE_VIEW,
-      P.CASH_ADVANCE_PAY,
-      P.ADVANCE_RETURN_RECEIVE,
-      P.ATTACHMENT_UPLOAD,
-    ),
+    permissions: [
+      ...codes(
+        P.DASHBOARD_VIEW,
+        P.WORK_ORDER_VIEW,
+        P.CASH_ADVANCE_VIEW,
+        P.CASH_ADVANCE_PAY,
+        P.ADVANCE_RETURN_RECEIVE,
+        P.ATTACHMENT_UPLOAD,
+      ),
+      // Garasi: seluruh permission, termasuk harga, saldo awal/penyesuaian, dan penutupan periode.
+      ...garage(
+        'warehouse:read',
+        'warehouse:manage',
+        'vehicle_component:read',
+        'vehicle_component:manage',
+        'part:read',
+        'part:manage',
+        'part_cost:read',
+        'stock:read',
+        'stock:adjust',
+        'stock_snapshot:close',
+        'purchase_request:read',
+        'purchase_request:price',
+      ),
+    ],
   },
+  {
+    code: 'GARAGE',
+    name: 'Staf Garasi',
+    description: 'Membaca master dan stok garasi tanpa melihat harga part',
+    // Sengaja TANPA part_cost:read, stock:adjust, dan stock_snapshot:close.
+    permissions: [
+      ...codes(P.DASHBOARD_VIEW, P.ATTACHMENT_UPLOAD, P.CASH_ADVANCE_SUBMIT_REPORT, P.ADVANCE_RETURN_CREATE),
+      ...garage(
+        'warehouse:read',
+        'vehicle_component:read',
+        'part:read',
+        'stock:read',
+        'vehicle:read',
+        'driver:read',
+        'damage_report:read',
+        'damage_report:inspect',
+        'damage_assessment:create',
+        'repair_order:execute',
+        'purchase_request:create',
+        'purchase_request:advance',
+        'purchase_receipt:confirm',
+        'purchase_request:read',
+      ),
+    ],
+  },
+  {
+    code: 'DRIVER',
+    name: 'Driver',
+    description: 'Melaporkan kerusakan kendaraan dan melihat laporannya sendiri',
+    // Akses minimum: tanpa driver:read, tanpa data stok/harga, tanpa dokumen WO/cashbon.
+    permissions: [
+      ...codes(P.ATTACHMENT_UPLOAD),
+      ...garage(
+        'vehicle:read',
+        'vehicle_component:read',
+        'damage_report:create',
+        'damage_report:read_own',
+      ),
+    ],
+  },
+    {
+    code: 'GARAGE_HEAD',
+    name: 'Kepala Garasi',
+    description: 'Penyetuju garasi: menerbitkan/membatalkan Perintah Perbaikan dan mengonfirmasi penerimaan barang (tanpa pekerjaan mekanik, tanpa harga part)',
+    // Sengaja TANPA part_cost:read, stock:adjust, dan stock_snapshot:close.
+    permissions: [
+      ...codes(P.DASHBOARD_VIEW, P.ATTACHMENT_UPLOAD),
+      ...garage(
+        'warehouse:read',
+        'vehicle_component:read',
+        'part:read',
+        'stock:read',
+        'vehicle:read',
+        'driver:read',
+        'damage_report:read',
+        'repair_order:issue',
+        'purchase_receipt:confirm',
+        'purchase_request:read',
+      ),
+    ],
+  },
+  
 ];
 
 // ---------------------------------------------------------------
@@ -124,6 +225,10 @@ const USERS = [
   { username: 'operasional', fullName: 'Andi Operasional', role: 'OPERATIONS' },
   { username: 'checker', fullName: 'Rina Checker', role: 'CHECKER' },
   { username: 'keuangan', fullName: 'Tono Keuangan', role: 'FINANCE' },
+  { username: 'garasi', fullName: 'Joko Garasi', role: 'GARAGE' },
+  { username: 'supir1', fullName: 'Supir Satu', role: 'DRIVER' },
+  { username: 'supir2', fullName: 'Supir Dua', role: 'DRIVER' },
+  { username: 'kepalagarasi', fullName: 'Hadi Kepala Garasi', role: 'GARAGE_HEAD' },
 ];
 
 // ---------------------------------------------------------------
@@ -145,7 +250,7 @@ const CHARGE_TYPES = [
 ];
 
 async function main() {
-  // 1. Permission
+  // 1. Permission (PERMISSION_LIST sudah mencakup permission garasi)
   for (const p of PERMISSION_LIST) {
     await prisma.permission.upsert({
       where: { code: p.code },
@@ -169,13 +274,19 @@ async function main() {
       },
     });
     await prisma.rolePermission.createMany({
-      data: r.permissions.map((c) => ({
-        roleId: role.id,
-        permissionId: permId.get(c)!,
-      })),
+      data: r.permissions.map((c) => {
+        const permissionId = permId.get(c);
+        if (!permissionId) {
+          throw new Error(`Permission "${c}" pada role ${r.code} tidak ada di tabel permissions`);
+        }
+        return { roleId: role.id, permissionId };
+      }),
       skipDuplicates: true,
     });
   }
+
+  // 2b. Data awal garasi: gudang utama dan komponen kendaraan (idempoten).
+  await seedGarage(prisma);
 
   // 3. User demo
   const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10);
@@ -249,6 +360,21 @@ async function main() {
       prisma.driver.upsert({ where: { code: d.code }, update: {}, create: d }),
     ),
   );
+
+  // 4b. Tautkan driver demo ke akun (hanya bila belum tertaut; tidak menimpa tautan yang dibuat HRD)
+  for (const [driverCode, username] of [
+    ['DRV-01', 'supir1'],
+    ['DRV-02', 'supir2'],
+  ] as const) {
+    const u = await prisma.user.findUnique({ where: { username } });
+    if (!u) continue;
+    const alreadyLinked = await prisma.driver.findUnique({ where: { userId: u.id } });
+    if (alreadyLinked) continue;
+    await prisma.driver.updateMany({
+      where: { code: driverCode, userId: null },
+      data: { userId: u.id },
+    });
+  }
 
   // 5. Work Order contoh untuk demo
   const ops = await prisma.user.findUniqueOrThrow({
@@ -395,7 +521,7 @@ async function main() {
 
   console.log('Seed selesai.');
   console.log(
-    `Login demo: username (admin, direktur, operasional, ...) / password "${DEMO_PASSWORD}"`,
+    `Login demo: username (admin, direktur, operasional, garasi, supir1, ...) / password "${DEMO_PASSWORD}"`,
   );
 }
 

@@ -1,0 +1,76 @@
+// Konfirmasi penerimaan barang wajib ada (dan konsisten dengan realisasi) sebelum LPJ pembelian part diajukan.
+  private async assertReceiptReady(advanceType: string, id: string) {
+    if (advanceType !== 'PART_PURCHASE') return;
+    const items = await this.prisma.cashAdvanceItem.findMany({
+      where: { cashAdvanceId: id },
+      select: {
+        actualAmount: true,
+        receiptItem: { select: { receivedQuantity: true } },
+        purchaseRequestItem: { select: { part: { select: { code: true } } } },
+      },
+    });
+    const missing: string[] = [];
+    for (const it of items) {
+      const code = it.purchaseRequestItem?.part.code ?? '-';
+      if (!it.receiptItem) missing.push(`Part ${code}: penerimaan barang belum dikonfirmasi`);
+      else if (it.actualAmount && it.actualAmount.gt(0) && it.receiptItem.receivedQuantity.lte(0)) {
+        missing.push(`Part ${code}: ada biaya realisasi tetapi qty diterima 0`);
+      }
+    }
+    if (missing.length > 0) {
+      throw new ConflictException({ message: 'Konfirmasi penerimaan barang belum lengkap', missing });
+    }
+  }
+
+  // Stok IN dari penerimaan yang sudah dikonfirmasi: qty = qty terkonfirmasi, harga satuan = realisasi LPJ / qty.
+  // Dipanggil di transaksi persetujuan LPJ. Diposting satu kali (postedAt diklaim lewat pembaruan bersyarat).
+  private async postReceiptStock(tx: Db, cashAdvanceId: string) {
+    const receipt = await tx.purchaseReceipt.findUnique({
+      where: { cashAdvanceId },
+      select: {
+        id: true,
+        warehouseId: true,
+        receivedById: true,
+        items: {
+          select: {
+            receivedQuantity: true,
+            cashAdvanceItem: {
+              select: { actualAmount: true, purchaseRequestItem: { select: { partId: true } } },
+            },
+          },
+        },
+      },
+    });
+    if (!receipt) {
+      throw new ConflictException(
+        'Konfirmasi penerimaan barang belum ada. Kembalikan LPJ, lalu konfirmasi penerimaan barang',
+      );
+    }
+    const claim = await tx.purchaseReceipt.updateMany({
+      where: { id: receipt.id, postedAt: null },
+      data: { postedAt: new Date() },
+    });
+    if (claim.count !== 1) return; // sudah diposting
+
+    const rows = receipt.items
+      .flatMap((r) => {
+        const partId = r.cashAdvanceItem.purchaseRequestItem?.partId;
+        if (!partId || r.receivedQuantity.lte(0)) return [];
+        return [{ partId, quantity: r.receivedQuantity, actual: r.cashAdvanceItem.actualAmount ?? new Prisma.Decimal(0) }];
+      })
+      .sort((a, b) => (a.partId < b.partId ? -1 : a.partId > b.partId ? 1 : 0)); // urutan kunci saldo tetap
+    for (const r of rows) {
+      await this.stock.receive(tx, {
+        partId: r.partId,
+        warehouseId: receipt.warehouseId,
+        quantity: r.quantity,
+        unitCost: round4(r.actual.div(r.quantity)),
+        actorId: receipt.receivedById,
+        sourceType: 'PURCHASE_RECEIPT',
+        sourceId: receipt.id,
+        note: 'Penerimaan pembelian part (LPJ disetujui)',
+      });
+    }
+  }
+
+  private async loadExtra(cashAdvanceId: string, extraId: string) {

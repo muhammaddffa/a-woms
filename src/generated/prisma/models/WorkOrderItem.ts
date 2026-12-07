@@ -888,10 +888,6 @@ export type NullableDecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type WorkOrderItemCreateNestedOneWithoutPlannedCostsInput = {
   create?: Prisma.XOR<Prisma.WorkOrderItemCreateWithoutPlannedCostsInput, Prisma.WorkOrderItemUncheckedCreateWithoutPlannedCostsInput>
   connectOrCreate?: Prisma.WorkOrderItemCreateOrConnectWithoutPlannedCostsInput

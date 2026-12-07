@@ -226,7 +226,8 @@ interface ReadinessAdvance {
   items: {
     id: string;
     actualAmount: Prisma.Decimal | null;
-    plannedCost: { chargeType: { code: string }; workOrderItem: { lineNo: number } };
+    plannedCost: { chargeType: { code: string }; workOrderItem: { lineNo: number } } | null;
+    purchaseRequestItem?: { part: { code: string } } | null;
   }[];
   extraCosts: { id: string; description: string }[];
 }
@@ -242,7 +243,9 @@ export function missingDocuments(
     missing.push('Bukti transfer dana dari Keuangan belum ada');
   }
   for (const item of ca.items) {
-    const label = `Item ${item.plannedCost.workOrderItem.lineNo} (${item.plannedCost.chargeType.code})`;
+    const label = item.plannedCost
+      ? `Item ${item.plannedCost.workOrderItem.lineNo} (${item.plannedCost.chargeType.code})`
+      : `Part ${item.purchaseRequestItem?.part.code ?? '-'}`;
     if (item.actualAmount === null) missing.push(`${label}: realisasi belum diisi`);
     else if (item.actualAmount.gt(0) && !has('CASH_ADVANCE_ITEM', item.id, RECEIPT_KINDS)) {
       missing.push(`${label}: bon/bukti belum diunggah`);

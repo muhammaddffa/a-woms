@@ -2,6 +2,14 @@
 // dan oleh guard/decorator, contoh:
 //   @Permissions(PERMISSIONS.CASH_ADVANCE_APPROVE.code)
 // Menambah fitur baru = menambah permission di sini, lalu jalankan seed lagi.
+//
+// Permission modul garasi didefinisikan di garage-permissions.ts dan digabung
+// ke PERMISSION_LIST serta PermissionCode di bagian bawah berkas ini.
+
+import {
+  GARAGE_PERMISSIONS,
+  type GaragePermissionCode,
+} from './garage-permissions.js';
 
 export const PERMISSIONS = {
   DASHBOARD_VIEW: {
@@ -135,6 +143,11 @@ export const PERMISSIONS = {
     module: 'report',
     description: 'Melihat profit WO',
   },
+  REPORT_VIEW: {
+    code: 'report:view',
+    module: 'report',
+    description: 'Melihat dan mengekspor laporan operasional',
+  },
 
   USER_MANAGE: {
     code: 'user:manage',
@@ -154,6 +167,12 @@ export const PERMISSIONS = {
 } as const;
 
 export type PermissionKey = keyof typeof PERMISSIONS;
-export type PermissionCode = (typeof PERMISSIONS)[PermissionKey]['code'];
+export type PermissionCode =
+  | (typeof PERMISSIONS)[PermissionKey]['code']
+  | GaragePermissionCode;
 
-export const PERMISSION_LIST = Object.values(PERMISSIONS);
+// Seluruh permission (inti + garasi). Dipakai seed dan SUPER_ADMIN.
+export const PERMISSION_LIST = [
+  ...Object.values(PERMISSIONS),
+  ...GARAGE_PERMISSIONS,
+];

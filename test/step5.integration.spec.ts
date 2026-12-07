@@ -6,6 +6,7 @@ import { AttachmentService } from '../src/attachment/attachment.service.js';
 import { StorageService } from '../src/attachment/storage.service.js';
 import type { AuthUser } from '../src/auth/types/auth.types.js';
 import { CashAdvanceReportService } from '../src/cash-advance/cash-advance-report.service.js';
+import { StockService } from '../src/stock/stock.service.js';
 import { CashAdvanceService } from '../src/cash-advance/cash-advance.service.js';
 import { PERMISSIONS as P, PERMISSION_LIST } from '../src/common/constants/permission.constant.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
@@ -23,7 +24,7 @@ const approvals = new ApprovalService(prisma);
 const workflow = new WorkflowSettingService(prisma);
 const attachments = new AttachmentService(prisma, new StorageService());
 const advances = new CashAdvanceService(prisma, approvals, workflow);
-const report = new CashAdvanceReportService(prisma, approvals, advances, attachments);
+const report = new CashAdvanceReportService(prisma, approvals, advances, attachments, new StockService(prisma));
 const returns = new AdvanceReturnService(prisma, approvals);
 
 const codes = (...l: { code: string }[]) => l.map((p) => p.code);
@@ -155,8 +156,8 @@ describe('Alur utama uang jalan: sisa dikembalikan, tagihan sesuai realisasi', (
     expect(err.getResponse().missing.length).toBe(2);
 
     const d = await advances.findOne(ca.id);
-    const fuel = d.items.find((i) => i.plannedCost.chargeType.code === 'FUEL')!;
-    const toll = d.items.find((i) => i.plannedCost.chargeType.code === 'TOLL')!;
+    const fuel = d.items.find((i) => i.plannedCost?.chargeType.code === 'FUEL')!;
+    const toll = d.items.find((i) => i.plannedCost?.chargeType.code === 'TOLL')!;
     await report.saveActuals(ops, ca.id, { items: [{ itemId: fuel.id, actualAmount: 550000 }, { itemId: toll.id, actualAmount: 250000 }] });
     await upload(ops, 'CASH_ADVANCE_ITEM', fuel.id, 'RECEIPT');
     await upload(ops, 'CASH_ADVANCE_ITEM', toll.id, 'PHOTO');
@@ -245,7 +246,7 @@ describe('Aturan pengajuan', () => {
     await createCB(w.woId, [[w.pc.LOLO, 200000]]); // pengajuan batal tidak dihitung
     await rejectsWith(createUJ(w.woId, [[w.pc.FUEL, 100000]]), ConflictException, 'ditanggung vendor');
     const t = await createUJ(w.woId, [[w.pc.TOLL, 250000]]); // ditalangi lalu dipotong: boleh
-    expect(t.items[0].plannedCost.bearer).toBe('DEDUCT_FROM_VENDOR');
+    expect(t.items[0].plannedCost?.bearer).toBe('DEDUCT_FROM_VENDOR');
     await rejectsWith(createUJ(w.woId, [[w.pc.TOLL, 1000]]), ConflictException, 'melebihi biaya rencana'); // batas habis
 
     const w3 = await makeWo({ FUEL: 600000 });

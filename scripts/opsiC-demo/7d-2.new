@@ -1,0 +1,2 @@
+login "$DIR_USER" "$PASS";  T_DIR=$TOKEN
+login "$ADMIN_USER" "$PASS"; T_ADM=$TOKEN

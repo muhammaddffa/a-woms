@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  RefreshToken: 'RefreshToken',
   Role: 'Role',
   Permission: 'Permission',
   RolePermission: 'RolePermission',
@@ -76,7 +77,25 @@ export const ModelName = {
   WorkflowSetting: 'WorkflowSetting',
   WorkflowSettingLog: 'WorkflowSettingLog',
   ContainerPosition: 'ContainerPosition',
-  ContainerPositionLog: 'ContainerPositionLog'
+  ContainerPositionLog: 'ContainerPositionLog',
+  Warehouse: 'Warehouse',
+  VehicleComponent: 'VehicleComponent',
+  Part: 'Part',
+  PartAlternative: 'PartAlternative',
+  StockBalance: 'StockBalance',
+  StockMovement: 'StockMovement',
+  StockPeriodSnapshot: 'StockPeriodSnapshot',
+  DamageReport: 'DamageReport',
+  DamageReportItem: 'DamageReportItem',
+  DamageInspection: 'DamageInspection',
+  DamageAssessment: 'DamageAssessment',
+  RepairOrder: 'RepairOrder',
+  StockReservation: 'StockReservation',
+  RepairOrderPart: 'RepairOrderPart',
+  PurchaseRequest: 'PurchaseRequest',
+  PurchaseRequestItem: 'PurchaseRequestItem',
+  PurchaseReceipt: 'PurchaseReceipt',
+  PurchaseReceiptItem: 'PurchaseReceiptItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -107,6 +126,23 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const RefreshTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  familyId: 'familyId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  absoluteExpiresAt: 'absoluteExpiresAt',
+  revokedAt: 'revokedAt',
+  replacedById: 'replacedById',
+  ip: 'ip',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+} as const
+
+export type RefreshTokenScalarFieldEnum = (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum]
 
 
 export const RoleScalarFieldEnum = {
@@ -186,7 +222,8 @@ export const VehicleScalarFieldEnum = {
   id: 'id',
   plateNo: 'plateNo',
   ownerCode: 'ownerCode',
-  isInternal: 'isInternal'
+  isInternal: 'isInternal',
+  assetType: 'assetType'
 } as const
 
 export type VehicleScalarFieldEnum = (typeof VehicleScalarFieldEnum)[keyof typeof VehicleScalarFieldEnum]
@@ -196,7 +233,8 @@ export const DriverScalarFieldEnum = {
   id: 'id',
   code: 'code',
   name: 'name',
-  phone: 'phone'
+  phone: 'phone',
+  userId: 'userId'
 } as const
 
 export type DriverScalarFieldEnum = (typeof DriverScalarFieldEnum)[keyof typeof DriverScalarFieldEnum]
@@ -312,6 +350,7 @@ export const CashAdvanceItemScalarFieldEnum = {
   id: 'id',
   cashAdvanceId: 'cashAdvanceId',
   plannedCostId: 'plannedCostId',
+  purchaseRequestItemId: 'purchaseRequestItemId',
   advanceAmount: 'advanceAmount',
   actualAmount: 'actualAmount',
   note: 'note'
@@ -449,6 +488,276 @@ export const ContainerPositionLogScalarFieldEnum = {
 } as const
 
 export type ContainerPositionLogScalarFieldEnum = (typeof ContainerPositionLogScalarFieldEnum)[keyof typeof ContainerPositionLogScalarFieldEnum]
+
+
+export const WarehouseScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  isActive: 'isActive'
+} as const
+
+export type WarehouseScalarFieldEnum = (typeof WarehouseScalarFieldEnum)[keyof typeof WarehouseScalarFieldEnum]
+
+
+export const VehicleComponentScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive'
+} as const
+
+export type VehicleComponentScalarFieldEnum = (typeof VehicleComponentScalarFieldEnum)[keyof typeof VehicleComponentScalarFieldEnum]
+
+
+export const PartScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  unit: 'unit',
+  componentId: 'componentId',
+  minStock: 'minStock',
+  isActive: 'isActive',
+  note: 'note',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartScalarFieldEnum = (typeof PartScalarFieldEnum)[keyof typeof PartScalarFieldEnum]
+
+
+export const PartAlternativeScalarFieldEnum = {
+  partId: 'partId',
+  alternativePartId: 'alternativePartId',
+  note: 'note'
+} as const
+
+export type PartAlternativeScalarFieldEnum = (typeof PartAlternativeScalarFieldEnum)[keyof typeof PartAlternativeScalarFieldEnum]
+
+
+export const StockBalanceScalarFieldEnum = {
+  id: 'id',
+  partId: 'partId',
+  warehouseId: 'warehouseId',
+  onHand: 'onHand',
+  reserved: 'reserved',
+  avgCost: 'avgCost',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockBalanceScalarFieldEnum = (typeof StockBalanceScalarFieldEnum)[keyof typeof StockBalanceScalarFieldEnum]
+
+
+export const StockMovementScalarFieldEnum = {
+  id: 'id',
+  partId: 'partId',
+  warehouseId: 'warehouseId',
+  type: 'type',
+  quantityDelta: 'quantityDelta',
+  unitCost: 'unitCost',
+  totalCost: 'totalCost',
+  onHandAfter: 'onHandAfter',
+  avgCostAfter: 'avgCostAfter',
+  sourceType: 'sourceType',
+  sourceId: 'sourceId',
+  note: 'note',
+  actorId: 'actorId',
+  createdAt: 'createdAt'
+} as const
+
+export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
+
+
+export const StockPeriodSnapshotScalarFieldEnum = {
+  id: 'id',
+  partId: 'partId',
+  warehouseId: 'warehouseId',
+  year: 'year',
+  month: 'month',
+  openingQty: 'openingQty',
+  inQty: 'inQty',
+  outQty: 'outQty',
+  adjustQty: 'adjustQty',
+  closingQty: 'closingQty',
+  closingAvgCost: 'closingAvgCost',
+  closingValue: 'closingValue',
+  closedAt: 'closedAt'
+} as const
+
+export type StockPeriodSnapshotScalarFieldEnum = (typeof StockPeriodSnapshotScalarFieldEnum)[keyof typeof StockPeriodSnapshotScalarFieldEnum]
+
+
+export const DamageReportScalarFieldEnum = {
+  id: 'id',
+  number: 'number',
+  vehicleId: 'vehicleId',
+  reportedById: 'reportedById',
+  driverId: 'driverId',
+  urgency: 'urgency',
+  odometerKm: 'odometerKm',
+  location: 'location',
+  description: 'description',
+  status: 'status',
+  cancelReason: 'cancelReason',
+  submittedAt: 'submittedAt',
+  cancelledAt: 'cancelledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  assessedById: 'assessedById',
+  assessedAt: 'assessedAt'
+} as const
+
+export type DamageReportScalarFieldEnum = (typeof DamageReportScalarFieldEnum)[keyof typeof DamageReportScalarFieldEnum]
+
+
+export const DamageReportItemScalarFieldEnum = {
+  id: 'id',
+  damageReportId: 'damageReportId',
+  lineNo: 'lineNo',
+  componentId: 'componentId',
+  description: 'description'
+} as const
+
+export type DamageReportItemScalarFieldEnum = (typeof DamageReportItemScalarFieldEnum)[keyof typeof DamageReportItemScalarFieldEnum]
+
+
+export const DamageInspectionScalarFieldEnum = {
+  id: 'id',
+  damageReportId: 'damageReportId',
+  inspectorId: 'inspectorId',
+  startedAt: 'startedAt',
+  inspectedAt: 'inspectedAt',
+  findings: 'findings',
+  result: 'result'
+} as const
+
+export type DamageInspectionScalarFieldEnum = (typeof DamageInspectionScalarFieldEnum)[keyof typeof DamageInspectionScalarFieldEnum]
+
+
+export const DamageAssessmentScalarFieldEnum = {
+  id: 'id',
+  damageReportItemId: 'damageReportItemId',
+  decision: 'decision',
+  reason: 'reason',
+  originalPartId: 'originalPartId',
+  partId: 'partId',
+  quantity: 'quantity',
+  availableAtAssessment: 'availableAtAssessment',
+  estimatedPartCost: 'estimatedPartCost',
+  assessedById: 'assessedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DamageAssessmentScalarFieldEnum = (typeof DamageAssessmentScalarFieldEnum)[keyof typeof DamageAssessmentScalarFieldEnum]
+
+
+export const RepairOrderScalarFieldEnum = {
+  id: 'id',
+  number: 'number',
+  damageReportId: 'damageReportId',
+  status: 'status',
+  issuedById: 'issuedById',
+  issuedAt: 'issuedAt',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  cancelledAt: 'cancelledAt',
+  cancelReason: 'cancelReason'
+} as const
+
+export type RepairOrderScalarFieldEnum = (typeof RepairOrderScalarFieldEnum)[keyof typeof RepairOrderScalarFieldEnum]
+
+
+export const StockReservationScalarFieldEnum = {
+  id: 'id',
+  repairOrderId: 'repairOrderId',
+  damageAssessmentId: 'damageAssessmentId',
+  partId: 'partId',
+  warehouseId: 'warehouseId',
+  quantity: 'quantity',
+  status: 'status',
+  createdAt: 'createdAt',
+  closedAt: 'closedAt',
+  consumedQuantity: 'consumedQuantity'
+} as const
+
+export type StockReservationScalarFieldEnum = (typeof StockReservationScalarFieldEnum)[keyof typeof StockReservationScalarFieldEnum]
+
+
+export const RepairOrderPartScalarFieldEnum = {
+  id: 'id',
+  repairOrderId: 'repairOrderId',
+  reservationId: 'reservationId',
+  partId: 'partId',
+  quantity: 'quantity',
+  unitCost: 'unitCost',
+  totalCost: 'totalCost',
+  stockMovementId: 'stockMovementId',
+  note: 'note',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type RepairOrderPartScalarFieldEnum = (typeof RepairOrderPartScalarFieldEnum)[keyof typeof RepairOrderPartScalarFieldEnum]
+
+
+export const PurchaseRequestScalarFieldEnum = {
+  id: 'id',
+  number: 'number',
+  status: 'status',
+  note: 'note',
+  createdById: 'createdById',
+  submittedAt: 'submittedAt',
+  pricedById: 'pricedById',
+  pricedAt: 'pricedAt',
+  cancelReason: 'cancelReason',
+  cancelledAt: 'cancelledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PurchaseRequestScalarFieldEnum = (typeof PurchaseRequestScalarFieldEnum)[keyof typeof PurchaseRequestScalarFieldEnum]
+
+
+export const PurchaseRequestItemScalarFieldEnum = {
+  id: 'id',
+  purchaseRequestId: 'purchaseRequestId',
+  lineNo: 'lineNo',
+  partId: 'partId',
+  quantity: 'quantity',
+  source: 'source',
+  damageReportId: 'damageReportId',
+  note: 'note',
+  estimatedUnitCost: 'estimatedUnitCost',
+  estimatedTotal: 'estimatedTotal'
+} as const
+
+export type PurchaseRequestItemScalarFieldEnum = (typeof PurchaseRequestItemScalarFieldEnum)[keyof typeof PurchaseRequestItemScalarFieldEnum]
+
+
+export const PurchaseReceiptScalarFieldEnum = {
+  id: 'id',
+  cashAdvanceId: 'cashAdvanceId',
+  warehouseId: 'warehouseId',
+  receivedById: 'receivedById',
+  receivedAt: 'receivedAt',
+  note: 'note',
+  postedAt: 'postedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PurchaseReceiptScalarFieldEnum = (typeof PurchaseReceiptScalarFieldEnum)[keyof typeof PurchaseReceiptScalarFieldEnum]
+
+
+export const PurchaseReceiptItemScalarFieldEnum = {
+  id: 'id',
+  receiptId: 'receiptId',
+  cashAdvanceItemId: 'cashAdvanceItemId',
+  receivedQuantity: 'receivedQuantity'
+} as const
+
+export type PurchaseReceiptItemScalarFieldEnum = (typeof PurchaseReceiptItemScalarFieldEnum)[keyof typeof PurchaseReceiptItemScalarFieldEnum]
 
 
 export const SortOrder = {

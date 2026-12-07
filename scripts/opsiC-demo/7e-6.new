@@ -1,0 +1,10 @@
+echo; echo "== 8. Pemisahan tugas penerbit dan penutup (penerbit = admin)"
+ISSUER="$TA" prepare "Uji penerbit" 1
+R3=$REPORT
+expect "garasi memulai perbaikan" 200 POST "/damage-reports/$R3/repair-order/start" "$TG"
+expect "penerbit (admin) tidak boleh menutup (pemisahan tugas)" 403 POST "/damage-reports/$R3/repair-order/complete" "$TA" '{}'
+expect "garasi (bukan penerbit) menutup" 200 POST "/damage-reports/$R3/repair-order/complete" "$TG" '{}'
+eq "status Perintah Perbaikan" DONE "$(echo "$BODY" | jq -r .status)"
+
+echo
+if [ "$FAILS" -eq 0 ]; then echo "Selesai: seluruh alur Step 7e lolos."; else echo "Selesai dengan $FAILS kegagalan."; exit 1; fi

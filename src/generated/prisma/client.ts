@@ -47,6 +47,11 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model RefreshToken
+ * 
+ */
+export type RefreshToken = Prisma.RefreshTokenModel
+/**
  * Model Role
  * 
  */
@@ -171,3 +176,93 @@ export type ContainerPosition = Prisma.ContainerPositionModel
  * 
  */
 export type ContainerPositionLog = Prisma.ContainerPositionLogModel
+/**
+ * Model Warehouse
+ * 
+ */
+export type Warehouse = Prisma.WarehouseModel
+/**
+ * Model VehicleComponent
+ * 
+ */
+export type VehicleComponent = Prisma.VehicleComponentModel
+/**
+ * Model Part
+ * 
+ */
+export type Part = Prisma.PartModel
+/**
+ * Model PartAlternative
+ * 
+ */
+export type PartAlternative = Prisma.PartAlternativeModel
+/**
+ * Model StockBalance
+ * 
+ */
+export type StockBalance = Prisma.StockBalanceModel
+/**
+ * Model StockMovement
+ * 
+ */
+export type StockMovement = Prisma.StockMovementModel
+/**
+ * Model StockPeriodSnapshot
+ * 
+ */
+export type StockPeriodSnapshot = Prisma.StockPeriodSnapshotModel
+/**
+ * Model DamageReport
+ * 
+ */
+export type DamageReport = Prisma.DamageReportModel
+/**
+ * Model DamageReportItem
+ * 
+ */
+export type DamageReportItem = Prisma.DamageReportItemModel
+/**
+ * Model DamageInspection
+ * 
+ */
+export type DamageInspection = Prisma.DamageInspectionModel
+/**
+ * Model DamageAssessment
+ * 
+ */
+export type DamageAssessment = Prisma.DamageAssessmentModel
+/**
+ * Model RepairOrder
+ * 
+ */
+export type RepairOrder = Prisma.RepairOrderModel
+/**
+ * Model StockReservation
+ * 
+ */
+export type StockReservation = Prisma.StockReservationModel
+/**
+ * Model RepairOrderPart
+ * 
+ */
+export type RepairOrderPart = Prisma.RepairOrderPartModel
+/**
+ * Model PurchaseRequest
+ * 
+ */
+export type PurchaseRequest = Prisma.PurchaseRequestModel
+/**
+ * Model PurchaseRequestItem
+ * 
+ */
+export type PurchaseRequestItem = Prisma.PurchaseRequestItemModel
+/**
+ * Model PurchaseReceipt
+ * 
+ */
+export type PurchaseReceipt = Prisma.PurchaseReceiptModel
+/**
+ * Model PurchaseReceiptItem
+ * 
+ */
+export type PurchaseReceiptItem = Prisma.PurchaseReceiptItemModel

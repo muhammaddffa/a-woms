@@ -7,6 +7,7 @@ import {
   createWorkOrderItemSchema,
   updateWorkOrderItemSchema,
 } from '../src/work-order-item/dto/work-order-item.dto.js';
+import type { AuthUser } from '../src/auth/types/auth.types.js';
 
 const prisma = new PrismaService();
 const svc = new ContainerPositionService(prisma);
@@ -29,7 +30,13 @@ async function main() {
   const user = await prisma.user.create({
     data: { username: 'ops', fullName: 'Andi Operasional', passwordHash: 'x' },
   });
-  const actor = { id: user.id, username: 'ops', permissions: [] };
+  const actor: AuthUser = {
+    id: user.id,
+    username: 'ops',
+    fullName: user.fullName,
+    roles: [],
+    permissions: [],
+  };
   const cust = await prisma.customer.create({
     data: { code: 'C1', name: 'Cust' },
   });

@@ -40,6 +40,7 @@ export type CashAdvanceItemMinAggregateOutputType = {
   id: string | null
   cashAdvanceId: string | null
   plannedCostId: string | null
+  purchaseRequestItemId: string | null
   advanceAmount: runtime.Decimal | null
   actualAmount: runtime.Decimal | null
   note: string | null
@@ -49,6 +50,7 @@ export type CashAdvanceItemMaxAggregateOutputType = {
   id: string | null
   cashAdvanceId: string | null
   plannedCostId: string | null
+  purchaseRequestItemId: string | null
   advanceAmount: runtime.Decimal | null
   actualAmount: runtime.Decimal | null
   note: string | null
@@ -58,6 +60,7 @@ export type CashAdvanceItemCountAggregateOutputType = {
   id: number
   cashAdvanceId: number
   plannedCostId: number
+  purchaseRequestItemId: number
   advanceAmount: number
   actualAmount: number
   note: number
@@ -79,6 +82,7 @@ export type CashAdvanceItemMinAggregateInputType = {
   id?: true
   cashAdvanceId?: true
   plannedCostId?: true
+  purchaseRequestItemId?: true
   advanceAmount?: true
   actualAmount?: true
   note?: true
@@ -88,6 +92,7 @@ export type CashAdvanceItemMaxAggregateInputType = {
   id?: true
   cashAdvanceId?: true
   plannedCostId?: true
+  purchaseRequestItemId?: true
   advanceAmount?: true
   actualAmount?: true
   note?: true
@@ -97,6 +102,7 @@ export type CashAdvanceItemCountAggregateInputType = {
   id?: true
   cashAdvanceId?: true
   plannedCostId?: true
+  purchaseRequestItemId?: true
   advanceAmount?: true
   actualAmount?: true
   note?: true
@@ -192,7 +198,8 @@ export type CashAdvanceItemGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 export type CashAdvanceItemGroupByOutputType = {
   id: string
   cashAdvanceId: string
-  plannedCostId: string
+  plannedCostId: string | null
+  purchaseRequestItemId: string | null
   advanceAmount: runtime.Decimal
   actualAmount: runtime.Decimal | null
   note: string | null
@@ -224,44 +231,55 @@ export type CashAdvanceItemWhereInput = {
   NOT?: Prisma.CashAdvanceItemWhereInput | Prisma.CashAdvanceItemWhereInput[]
   id?: Prisma.UuidFilter<"CashAdvanceItem"> | string
   cashAdvanceId?: Prisma.UuidFilter<"CashAdvanceItem"> | string
-  plannedCostId?: Prisma.UuidFilter<"CashAdvanceItem"> | string
+  plannedCostId?: Prisma.UuidNullableFilter<"CashAdvanceItem"> | string | null
+  purchaseRequestItemId?: Prisma.UuidNullableFilter<"CashAdvanceItem"> | string | null
   advanceAmount?: Prisma.DecimalFilter<"CashAdvanceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalNullableFilter<"CashAdvanceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.StringNullableFilter<"CashAdvanceItem"> | string | null
   cashAdvance?: Prisma.XOR<Prisma.CashAdvanceScalarRelationFilter, Prisma.CashAdvanceWhereInput>
-  plannedCost?: Prisma.XOR<Prisma.PlannedCostScalarRelationFilter, Prisma.PlannedCostWhereInput>
+  plannedCost?: Prisma.XOR<Prisma.PlannedCostNullableScalarRelationFilter, Prisma.PlannedCostWhereInput> | null
+  purchaseRequestItem?: Prisma.XOR<Prisma.PurchaseRequestItemNullableScalarRelationFilter, Prisma.PurchaseRequestItemWhereInput> | null
+  receiptItem?: Prisma.XOR<Prisma.PurchaseReceiptItemNullableScalarRelationFilter, Prisma.PurchaseReceiptItemWhereInput> | null
 }
 
 export type CashAdvanceItemOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   cashAdvanceId?: Prisma.SortOrder
-  plannedCostId?: Prisma.SortOrder
+  plannedCostId?: Prisma.SortOrderInput | Prisma.SortOrder
+  purchaseRequestItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   advanceAmount?: Prisma.SortOrder
   actualAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   cashAdvance?: Prisma.CashAdvanceOrderByWithRelationInput
   plannedCost?: Prisma.PlannedCostOrderByWithRelationInput
+  purchaseRequestItem?: Prisma.PurchaseRequestItemOrderByWithRelationInput
+  receiptItem?: Prisma.PurchaseReceiptItemOrderByWithRelationInput
 }
 
 export type CashAdvanceItemWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  cashAdvanceId_purchaseRequestItemId?: Prisma.CashAdvanceItemCashAdvanceIdPurchaseRequestItemIdCompoundUniqueInput
   cashAdvanceId_plannedCostId?: Prisma.CashAdvanceItemCashAdvanceIdPlannedCostIdCompoundUniqueInput
   AND?: Prisma.CashAdvanceItemWhereInput | Prisma.CashAdvanceItemWhereInput[]
   OR?: Prisma.CashAdvanceItemWhereInput[]
   NOT?: Prisma.CashAdvanceItemWhereInput | Prisma.CashAdvanceItemWhereInput[]
   cashAdvanceId?: Prisma.UuidFilter<"CashAdvanceItem"> | string
-  plannedCostId?: Prisma.UuidFilter<"CashAdvanceItem"> | string
+  plannedCostId?: Prisma.UuidNullableFilter<"CashAdvanceItem"> | string | null
+  purchaseRequestItemId?: Prisma.UuidNullableFilter<"CashAdvanceItem"> | string | null
   advanceAmount?: Prisma.DecimalFilter<"CashAdvanceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalNullableFilter<"CashAdvanceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.StringNullableFilter<"CashAdvanceItem"> | string | null
   cashAdvance?: Prisma.XOR<Prisma.CashAdvanceScalarRelationFilter, Prisma.CashAdvanceWhereInput>
-  plannedCost?: Prisma.XOR<Prisma.PlannedCostScalarRelationFilter, Prisma.PlannedCostWhereInput>
-}, "id" | "cashAdvanceId_plannedCostId">
+  plannedCost?: Prisma.XOR<Prisma.PlannedCostNullableScalarRelationFilter, Prisma.PlannedCostWhereInput> | null
+  purchaseRequestItem?: Prisma.XOR<Prisma.PurchaseRequestItemNullableScalarRelationFilter, Prisma.PurchaseRequestItemWhereInput> | null
+  receiptItem?: Prisma.XOR<Prisma.PurchaseReceiptItemNullableScalarRelationFilter, Prisma.PurchaseReceiptItemWhereInput> | null
+}, "id" | "cashAdvanceId_purchaseRequestItemId" | "cashAdvanceId_plannedCostId">
 
 export type CashAdvanceItemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   cashAdvanceId?: Prisma.SortOrder
-  plannedCostId?: Prisma.SortOrder
+  plannedCostId?: Prisma.SortOrderInput | Prisma.SortOrder
+  purchaseRequestItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   advanceAmount?: Prisma.SortOrder
   actualAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -278,7 +296,8 @@ export type CashAdvanceItemScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CashAdvanceItemScalarWhereWithAggregatesInput | Prisma.CashAdvanceItemScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"CashAdvanceItem"> | string
   cashAdvanceId?: Prisma.UuidWithAggregatesFilter<"CashAdvanceItem"> | string
-  plannedCostId?: Prisma.UuidWithAggregatesFilter<"CashAdvanceItem"> | string
+  plannedCostId?: Prisma.UuidNullableWithAggregatesFilter<"CashAdvanceItem"> | string | null
+  purchaseRequestItemId?: Prisma.UuidNullableWithAggregatesFilter<"CashAdvanceItem"> | string | null
   advanceAmount?: Prisma.DecimalWithAggregatesFilter<"CashAdvanceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalNullableWithAggregatesFilter<"CashAdvanceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"CashAdvanceItem"> | string | null
@@ -290,16 +309,20 @@ export type CashAdvanceItemCreateInput = {
   actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: string | null
   cashAdvance: Prisma.CashAdvanceCreateNestedOneWithoutItemsInput
-  plannedCost: Prisma.PlannedCostCreateNestedOneWithoutAdvanceItemsInput
+  plannedCost?: Prisma.PlannedCostCreateNestedOneWithoutAdvanceItemsInput
+  purchaseRequestItem?: Prisma.PurchaseRequestItemCreateNestedOneWithoutAdvanceItemsInput
+  receiptItem?: Prisma.PurchaseReceiptItemCreateNestedOneWithoutCashAdvanceItemInput
 }
 
 export type CashAdvanceItemUncheckedCreateInput = {
   id?: string
   cashAdvanceId: string
-  plannedCostId: string
+  plannedCostId?: string | null
+  purchaseRequestItemId?: string | null
   advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: string | null
+  receiptItem?: Prisma.PurchaseReceiptItemUncheckedCreateNestedOneWithoutCashAdvanceItemInput
 }
 
 export type CashAdvanceItemUpdateInput = {
@@ -308,22 +331,27 @@ export type CashAdvanceItemUpdateInput = {
   actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cashAdvance?: Prisma.CashAdvanceUpdateOneRequiredWithoutItemsNestedInput
-  plannedCost?: Prisma.PlannedCostUpdateOneRequiredWithoutAdvanceItemsNestedInput
+  plannedCost?: Prisma.PlannedCostUpdateOneWithoutAdvanceItemsNestedInput
+  purchaseRequestItem?: Prisma.PurchaseRequestItemUpdateOneWithoutAdvanceItemsNestedInput
+  receiptItem?: Prisma.PurchaseReceiptItemUpdateOneWithoutCashAdvanceItemNestedInput
 }
 
 export type CashAdvanceItemUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cashAdvanceId?: Prisma.StringFieldUpdateOperationsInput | string
-  plannedCostId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedCostId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchaseRequestItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptItem?: Prisma.PurchaseReceiptItemUncheckedUpdateOneWithoutCashAdvanceItemNestedInput
 }
 
 export type CashAdvanceItemCreateManyInput = {
   id?: string
   cashAdvanceId: string
-  plannedCostId: string
+  plannedCostId?: string | null
+  purchaseRequestItemId?: string | null
   advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: string | null
@@ -339,7 +367,8 @@ export type CashAdvanceItemUpdateManyMutationInput = {
 export type CashAdvanceItemUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cashAdvanceId?: Prisma.StringFieldUpdateOperationsInput | string
-  plannedCostId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedCostId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchaseRequestItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -355,6 +384,11 @@ export type CashAdvanceItemOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type CashAdvanceItemCashAdvanceIdPurchaseRequestItemIdCompoundUniqueInput = {
+  cashAdvanceId: string
+  purchaseRequestItemId: string
+}
+
 export type CashAdvanceItemCashAdvanceIdPlannedCostIdCompoundUniqueInput = {
   cashAdvanceId: string
   plannedCostId: string
@@ -364,6 +398,7 @@ export type CashAdvanceItemCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   cashAdvanceId?: Prisma.SortOrder
   plannedCostId?: Prisma.SortOrder
+  purchaseRequestItemId?: Prisma.SortOrder
   advanceAmount?: Prisma.SortOrder
   actualAmount?: Prisma.SortOrder
   note?: Prisma.SortOrder
@@ -378,6 +413,7 @@ export type CashAdvanceItemMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   cashAdvanceId?: Prisma.SortOrder
   plannedCostId?: Prisma.SortOrder
+  purchaseRequestItemId?: Prisma.SortOrder
   advanceAmount?: Prisma.SortOrder
   actualAmount?: Prisma.SortOrder
   note?: Prisma.SortOrder
@@ -387,6 +423,7 @@ export type CashAdvanceItemMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   cashAdvanceId?: Prisma.SortOrder
   plannedCostId?: Prisma.SortOrder
+  purchaseRequestItemId?: Prisma.SortOrder
   advanceAmount?: Prisma.SortOrder
   actualAmount?: Prisma.SortOrder
   note?: Prisma.SortOrder
@@ -395,6 +432,11 @@ export type CashAdvanceItemMinOrderByAggregateInput = {
 export type CashAdvanceItemSumOrderByAggregateInput = {
   advanceAmount?: Prisma.SortOrder
   actualAmount?: Prisma.SortOrder
+}
+
+export type CashAdvanceItemScalarRelationFilter = {
+  is?: Prisma.CashAdvanceItemWhereInput
+  isNot?: Prisma.CashAdvanceItemWhereInput
 }
 
 export type CashAdvanceItemCreateNestedManyWithoutPlannedCostInput = {
@@ -481,20 +523,80 @@ export type CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceNestedInput = {
   deleteMany?: Prisma.CashAdvanceItemScalarWhereInput | Prisma.CashAdvanceItemScalarWhereInput[]
 }
 
+export type CashAdvanceItemCreateNestedManyWithoutPurchaseRequestItemInput = {
+  create?: Prisma.XOR<Prisma.CashAdvanceItemCreateWithoutPurchaseRequestItemInput, Prisma.CashAdvanceItemUncheckedCreateWithoutPurchaseRequestItemInput> | Prisma.CashAdvanceItemCreateWithoutPurchaseRequestItemInput[] | Prisma.CashAdvanceItemUncheckedCreateWithoutPurchaseRequestItemInput[]
+  connectOrCreate?: Prisma.CashAdvanceItemCreateOrConnectWithoutPurchaseRequestItemInput | Prisma.CashAdvanceItemCreateOrConnectWithoutPurchaseRequestItemInput[]
+  createMany?: Prisma.CashAdvanceItemCreateManyPurchaseRequestItemInputEnvelope
+  connect?: Prisma.CashAdvanceItemWhereUniqueInput | Prisma.CashAdvanceItemWhereUniqueInput[]
+}
+
+export type CashAdvanceItemUncheckedCreateNestedManyWithoutPurchaseRequestItemInput = {
+  create?: Prisma.XOR<Prisma.CashAdvanceItemCreateWithoutPurchaseRequestItemInput, Prisma.CashAdvanceItemUncheckedCreateWithoutPurchaseRequestItemInput> | Prisma.CashAdvanceItemCreateWithoutPurchaseRequestItemInput[] | Prisma.CashAdvanceItemUncheckedCreateWithoutPurchaseRequestItemInput[]
+  connectOrCreate?: Prisma.CashAdvanceItemCreateOrConnectWithoutPurchaseRequestItemInput | Prisma.CashAdvanceItemCreateOrConnectWithoutPurchaseRequestItemInput[]
+  createMany?: Prisma.CashAdvanceItemCreateManyPurchaseRequestItemInputEnvelope
+  connect?: Prisma.CashAdvanceItemWhereUniqueInput | Prisma.CashAdvanceItemWhereUniqueInput[]
+}
+
+export type CashAdvanceItemUpdateManyWithoutPurchaseRequestItemNestedInput = {
+  create?: Prisma.XOR<Prisma.CashAdvanceItemCreateWithoutPurchaseRequestItemInput, Prisma.CashAdvanceItemUncheckedCreateWithoutPurchaseRequestItemInput> | Prisma.CashAdvanceItemCreateWithoutPurchaseRequestItemInput[] | Prisma.CashAdvanceItemUncheckedCreateWithoutPurchaseRequestItemInput[]
+  connectOrCreate?: Prisma.CashAdvanceItemCreateOrConnectWithoutPurchaseRequestItemInput | Prisma.CashAdvanceItemCreateOrConnectWithoutPurchaseRequestItemInput[]
+  upsert?: Prisma.CashAdvanceItemUpsertWithWhereUniqueWithoutPurchaseRequestItemInput | Prisma.CashAdvanceItemUpsertWithWhereUniqueWithoutPurchaseRequestItemInput[]
+  createMany?: Prisma.CashAdvanceItemCreateManyPurchaseRequestItemInputEnvelope
+  set?: Prisma.CashAdvanceItemWhereUniqueInput | Prisma.CashAdvanceItemWhereUniqueInput[]
+  disconnect?: Prisma.CashAdvanceItemWhereUniqueInput | Prisma.CashAdvanceItemWhereUniqueInput[]
+  delete?: Prisma.CashAdvanceItemWhereUniqueInput | Prisma.CashAdvanceItemWhereUniqueInput[]
+  connect?: Prisma.CashAdvanceItemWhereUniqueInput | Prisma.CashAdvanceItemWhereUniqueInput[]
+  update?: Prisma.CashAdvanceItemUpdateWithWhereUniqueWithoutPurchaseRequestItemInput | Prisma.CashAdvanceItemUpdateWithWhereUniqueWithoutPurchaseRequestItemInput[]
+  updateMany?: Prisma.CashAdvanceItemUpdateManyWithWhereWithoutPurchaseRequestItemInput | Prisma.CashAdvanceItemUpdateManyWithWhereWithoutPurchaseRequestItemInput[]
+  deleteMany?: Prisma.CashAdvanceItemScalarWhereInput | Prisma.CashAdvanceItemScalarWhereInput[]
+}
+
+export type CashAdvanceItemUncheckedUpdateManyWithoutPurchaseRequestItemNestedInput = {
+  create?: Prisma.XOR<Prisma.CashAdvanceItemCreateWithoutPurchaseRequestItemInput, Prisma.CashAdvanceItemUncheckedCreateWithoutPurchaseRequestItemInput> | Prisma.CashAdvanceItemCreateWithoutPurchaseRequestItemInput[] | Prisma.CashAdvanceItemUncheckedCreateWithoutPurchaseRequestItemInput[]
+  connectOrCreate?: Prisma.CashAdvanceItemCreateOrConnectWithoutPurchaseRequestItemInput | Prisma.CashAdvanceItemCreateOrConnectWithoutPurchaseRequestItemInput[]
+  upsert?: Prisma.CashAdvanceItemUpsertWithWhereUniqueWithoutPurchaseRequestItemInput | Prisma.CashAdvanceItemUpsertWithWhereUniqueWithoutPurchaseRequestItemInput[]
+  createMany?: Prisma.CashAdvanceItemCreateManyPurchaseRequestItemInputEnvelope
+  set?: Prisma.CashAdvanceItemWhereUniqueInput | Prisma.CashAdvanceItemWhereUniqueInput[]
+  disconnect?: Prisma.CashAdvanceItemWhereUniqueInput | Prisma.CashAdvanceItemWhereUniqueInput[]
+  delete?: Prisma.CashAdvanceItemWhereUniqueInput | Prisma.CashAdvanceItemWhereUniqueInput[]
+  connect?: Prisma.CashAdvanceItemWhereUniqueInput | Prisma.CashAdvanceItemWhereUniqueInput[]
+  update?: Prisma.CashAdvanceItemUpdateWithWhereUniqueWithoutPurchaseRequestItemInput | Prisma.CashAdvanceItemUpdateWithWhereUniqueWithoutPurchaseRequestItemInput[]
+  updateMany?: Prisma.CashAdvanceItemUpdateManyWithWhereWithoutPurchaseRequestItemInput | Prisma.CashAdvanceItemUpdateManyWithWhereWithoutPurchaseRequestItemInput[]
+  deleteMany?: Prisma.CashAdvanceItemScalarWhereInput | Prisma.CashAdvanceItemScalarWhereInput[]
+}
+
+export type CashAdvanceItemCreateNestedOneWithoutReceiptItemInput = {
+  create?: Prisma.XOR<Prisma.CashAdvanceItemCreateWithoutReceiptItemInput, Prisma.CashAdvanceItemUncheckedCreateWithoutReceiptItemInput>
+  connectOrCreate?: Prisma.CashAdvanceItemCreateOrConnectWithoutReceiptItemInput
+  connect?: Prisma.CashAdvanceItemWhereUniqueInput
+}
+
+export type CashAdvanceItemUpdateOneRequiredWithoutReceiptItemNestedInput = {
+  create?: Prisma.XOR<Prisma.CashAdvanceItemCreateWithoutReceiptItemInput, Prisma.CashAdvanceItemUncheckedCreateWithoutReceiptItemInput>
+  connectOrCreate?: Prisma.CashAdvanceItemCreateOrConnectWithoutReceiptItemInput
+  upsert?: Prisma.CashAdvanceItemUpsertWithoutReceiptItemInput
+  connect?: Prisma.CashAdvanceItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CashAdvanceItemUpdateToOneWithWhereWithoutReceiptItemInput, Prisma.CashAdvanceItemUpdateWithoutReceiptItemInput>, Prisma.CashAdvanceItemUncheckedUpdateWithoutReceiptItemInput>
+}
+
 export type CashAdvanceItemCreateWithoutPlannedCostInput = {
   id?: string
   advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: string | null
   cashAdvance: Prisma.CashAdvanceCreateNestedOneWithoutItemsInput
+  purchaseRequestItem?: Prisma.PurchaseRequestItemCreateNestedOneWithoutAdvanceItemsInput
+  receiptItem?: Prisma.PurchaseReceiptItemCreateNestedOneWithoutCashAdvanceItemInput
 }
 
 export type CashAdvanceItemUncheckedCreateWithoutPlannedCostInput = {
   id?: string
   cashAdvanceId: string
+  purchaseRequestItemId?: string | null
   advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: string | null
+  receiptItem?: Prisma.PurchaseReceiptItemUncheckedCreateNestedOneWithoutCashAdvanceItemInput
 }
 
 export type CashAdvanceItemCreateOrConnectWithoutPlannedCostInput = {
@@ -529,7 +631,8 @@ export type CashAdvanceItemScalarWhereInput = {
   NOT?: Prisma.CashAdvanceItemScalarWhereInput | Prisma.CashAdvanceItemScalarWhereInput[]
   id?: Prisma.UuidFilter<"CashAdvanceItem"> | string
   cashAdvanceId?: Prisma.UuidFilter<"CashAdvanceItem"> | string
-  plannedCostId?: Prisma.UuidFilter<"CashAdvanceItem"> | string
+  plannedCostId?: Prisma.UuidNullableFilter<"CashAdvanceItem"> | string | null
+  purchaseRequestItemId?: Prisma.UuidNullableFilter<"CashAdvanceItem"> | string | null
   advanceAmount?: Prisma.DecimalFilter<"CashAdvanceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalNullableFilter<"CashAdvanceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.StringNullableFilter<"CashAdvanceItem"> | string | null
@@ -540,15 +643,19 @@ export type CashAdvanceItemCreateWithoutCashAdvanceInput = {
   advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: string | null
-  plannedCost: Prisma.PlannedCostCreateNestedOneWithoutAdvanceItemsInput
+  plannedCost?: Prisma.PlannedCostCreateNestedOneWithoutAdvanceItemsInput
+  purchaseRequestItem?: Prisma.PurchaseRequestItemCreateNestedOneWithoutAdvanceItemsInput
+  receiptItem?: Prisma.PurchaseReceiptItemCreateNestedOneWithoutCashAdvanceItemInput
 }
 
 export type CashAdvanceItemUncheckedCreateWithoutCashAdvanceInput = {
   id?: string
-  plannedCostId: string
+  plannedCostId?: string | null
+  purchaseRequestItemId?: string | null
   advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: string | null
+  receiptItem?: Prisma.PurchaseReceiptItemUncheckedCreateNestedOneWithoutCashAdvanceItemInput
 }
 
 export type CashAdvanceItemCreateOrConnectWithoutCashAdvanceInput = {
@@ -577,9 +684,112 @@ export type CashAdvanceItemUpdateManyWithWhereWithoutCashAdvanceInput = {
   data: Prisma.XOR<Prisma.CashAdvanceItemUpdateManyMutationInput, Prisma.CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceInput>
 }
 
+export type CashAdvanceItemCreateWithoutPurchaseRequestItemInput = {
+  id?: string
+  advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  note?: string | null
+  cashAdvance: Prisma.CashAdvanceCreateNestedOneWithoutItemsInput
+  plannedCost?: Prisma.PlannedCostCreateNestedOneWithoutAdvanceItemsInput
+  receiptItem?: Prisma.PurchaseReceiptItemCreateNestedOneWithoutCashAdvanceItemInput
+}
+
+export type CashAdvanceItemUncheckedCreateWithoutPurchaseRequestItemInput = {
+  id?: string
+  cashAdvanceId: string
+  plannedCostId?: string | null
+  advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  note?: string | null
+  receiptItem?: Prisma.PurchaseReceiptItemUncheckedCreateNestedOneWithoutCashAdvanceItemInput
+}
+
+export type CashAdvanceItemCreateOrConnectWithoutPurchaseRequestItemInput = {
+  where: Prisma.CashAdvanceItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.CashAdvanceItemCreateWithoutPurchaseRequestItemInput, Prisma.CashAdvanceItemUncheckedCreateWithoutPurchaseRequestItemInput>
+}
+
+export type CashAdvanceItemCreateManyPurchaseRequestItemInputEnvelope = {
+  data: Prisma.CashAdvanceItemCreateManyPurchaseRequestItemInput | Prisma.CashAdvanceItemCreateManyPurchaseRequestItemInput[]
+  skipDuplicates?: boolean
+}
+
+export type CashAdvanceItemUpsertWithWhereUniqueWithoutPurchaseRequestItemInput = {
+  where: Prisma.CashAdvanceItemWhereUniqueInput
+  update: Prisma.XOR<Prisma.CashAdvanceItemUpdateWithoutPurchaseRequestItemInput, Prisma.CashAdvanceItemUncheckedUpdateWithoutPurchaseRequestItemInput>
+  create: Prisma.XOR<Prisma.CashAdvanceItemCreateWithoutPurchaseRequestItemInput, Prisma.CashAdvanceItemUncheckedCreateWithoutPurchaseRequestItemInput>
+}
+
+export type CashAdvanceItemUpdateWithWhereUniqueWithoutPurchaseRequestItemInput = {
+  where: Prisma.CashAdvanceItemWhereUniqueInput
+  data: Prisma.XOR<Prisma.CashAdvanceItemUpdateWithoutPurchaseRequestItemInput, Prisma.CashAdvanceItemUncheckedUpdateWithoutPurchaseRequestItemInput>
+}
+
+export type CashAdvanceItemUpdateManyWithWhereWithoutPurchaseRequestItemInput = {
+  where: Prisma.CashAdvanceItemScalarWhereInput
+  data: Prisma.XOR<Prisma.CashAdvanceItemUpdateManyMutationInput, Prisma.CashAdvanceItemUncheckedUpdateManyWithoutPurchaseRequestItemInput>
+}
+
+export type CashAdvanceItemCreateWithoutReceiptItemInput = {
+  id?: string
+  advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  note?: string | null
+  cashAdvance: Prisma.CashAdvanceCreateNestedOneWithoutItemsInput
+  plannedCost?: Prisma.PlannedCostCreateNestedOneWithoutAdvanceItemsInput
+  purchaseRequestItem?: Prisma.PurchaseRequestItemCreateNestedOneWithoutAdvanceItemsInput
+}
+
+export type CashAdvanceItemUncheckedCreateWithoutReceiptItemInput = {
+  id?: string
+  cashAdvanceId: string
+  plannedCostId?: string | null
+  purchaseRequestItemId?: string | null
+  advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  note?: string | null
+}
+
+export type CashAdvanceItemCreateOrConnectWithoutReceiptItemInput = {
+  where: Prisma.CashAdvanceItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.CashAdvanceItemCreateWithoutReceiptItemInput, Prisma.CashAdvanceItemUncheckedCreateWithoutReceiptItemInput>
+}
+
+export type CashAdvanceItemUpsertWithoutReceiptItemInput = {
+  update: Prisma.XOR<Prisma.CashAdvanceItemUpdateWithoutReceiptItemInput, Prisma.CashAdvanceItemUncheckedUpdateWithoutReceiptItemInput>
+  create: Prisma.XOR<Prisma.CashAdvanceItemCreateWithoutReceiptItemInput, Prisma.CashAdvanceItemUncheckedCreateWithoutReceiptItemInput>
+  where?: Prisma.CashAdvanceItemWhereInput
+}
+
+export type CashAdvanceItemUpdateToOneWithWhereWithoutReceiptItemInput = {
+  where?: Prisma.CashAdvanceItemWhereInput
+  data: Prisma.XOR<Prisma.CashAdvanceItemUpdateWithoutReceiptItemInput, Prisma.CashAdvanceItemUncheckedUpdateWithoutReceiptItemInput>
+}
+
+export type CashAdvanceItemUpdateWithoutReceiptItemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashAdvance?: Prisma.CashAdvanceUpdateOneRequiredWithoutItemsNestedInput
+  plannedCost?: Prisma.PlannedCostUpdateOneWithoutAdvanceItemsNestedInput
+  purchaseRequestItem?: Prisma.PurchaseRequestItemUpdateOneWithoutAdvanceItemsNestedInput
+}
+
+export type CashAdvanceItemUncheckedUpdateWithoutReceiptItemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cashAdvanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedCostId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchaseRequestItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
 export type CashAdvanceItemCreateManyPlannedCostInput = {
   id?: string
   cashAdvanceId: string
+  purchaseRequestItemId?: string | null
   advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: string | null
@@ -591,19 +801,24 @@ export type CashAdvanceItemUpdateWithoutPlannedCostInput = {
   actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cashAdvance?: Prisma.CashAdvanceUpdateOneRequiredWithoutItemsNestedInput
+  purchaseRequestItem?: Prisma.PurchaseRequestItemUpdateOneWithoutAdvanceItemsNestedInput
+  receiptItem?: Prisma.PurchaseReceiptItemUpdateOneWithoutCashAdvanceItemNestedInput
 }
 
 export type CashAdvanceItemUncheckedUpdateWithoutPlannedCostInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cashAdvanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseRequestItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptItem?: Prisma.PurchaseReceiptItemUncheckedUpdateOneWithoutCashAdvanceItemNestedInput
 }
 
 export type CashAdvanceItemUncheckedUpdateManyWithoutPlannedCostInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cashAdvanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseRequestItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -611,7 +826,8 @@ export type CashAdvanceItemUncheckedUpdateManyWithoutPlannedCostInput = {
 
 export type CashAdvanceItemCreateManyCashAdvanceInput = {
   id?: string
-  plannedCostId: string
+  plannedCostId?: string | null
+  purchaseRequestItemId?: string | null
   advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: string | null
@@ -622,20 +838,63 @@ export type CashAdvanceItemUpdateWithoutCashAdvanceInput = {
   advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  plannedCost?: Prisma.PlannedCostUpdateOneRequiredWithoutAdvanceItemsNestedInput
+  plannedCost?: Prisma.PlannedCostUpdateOneWithoutAdvanceItemsNestedInput
+  purchaseRequestItem?: Prisma.PurchaseRequestItemUpdateOneWithoutAdvanceItemsNestedInput
+  receiptItem?: Prisma.PurchaseReceiptItemUpdateOneWithoutCashAdvanceItemNestedInput
 }
 
 export type CashAdvanceItemUncheckedUpdateWithoutCashAdvanceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  plannedCostId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedCostId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchaseRequestItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptItem?: Prisma.PurchaseReceiptItemUncheckedUpdateOneWithoutCashAdvanceItemNestedInput
+}
+
+export type CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedCostId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchaseRequestItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-export type CashAdvanceItemUncheckedUpdateManyWithoutCashAdvanceInput = {
+export type CashAdvanceItemCreateManyPurchaseRequestItemInput = {
+  id?: string
+  cashAdvanceId: string
+  plannedCostId?: string | null
+  advanceAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  note?: string | null
+}
+
+export type CashAdvanceItemUpdateWithoutPurchaseRequestItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  plannedCostId?: Prisma.StringFieldUpdateOperationsInput | string
+  advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashAdvance?: Prisma.CashAdvanceUpdateOneRequiredWithoutItemsNestedInput
+  plannedCost?: Prisma.PlannedCostUpdateOneWithoutAdvanceItemsNestedInput
+  receiptItem?: Prisma.PurchaseReceiptItemUpdateOneWithoutCashAdvanceItemNestedInput
+}
+
+export type CashAdvanceItemUncheckedUpdateWithoutPurchaseRequestItemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cashAdvanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedCostId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptItem?: Prisma.PurchaseReceiptItemUncheckedUpdateOneWithoutCashAdvanceItemNestedInput
+}
+
+export type CashAdvanceItemUncheckedUpdateManyWithoutPurchaseRequestItemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cashAdvanceId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedCostId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   advanceAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -647,68 +906,83 @@ export type CashAdvanceItemSelect<ExtArgs extends runtime.Types.Extensions.Inter
   id?: boolean
   cashAdvanceId?: boolean
   plannedCostId?: boolean
+  purchaseRequestItemId?: boolean
   advanceAmount?: boolean
   actualAmount?: boolean
   note?: boolean
   cashAdvance?: boolean | Prisma.CashAdvanceDefaultArgs<ExtArgs>
-  plannedCost?: boolean | Prisma.PlannedCostDefaultArgs<ExtArgs>
+  plannedCost?: boolean | Prisma.CashAdvanceItem$plannedCostArgs<ExtArgs>
+  purchaseRequestItem?: boolean | Prisma.CashAdvanceItem$purchaseRequestItemArgs<ExtArgs>
+  receiptItem?: boolean | Prisma.CashAdvanceItem$receiptItemArgs<ExtArgs>
 }, ExtArgs["result"]["cashAdvanceItem"]>
 
 export type CashAdvanceItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   cashAdvanceId?: boolean
   plannedCostId?: boolean
+  purchaseRequestItemId?: boolean
   advanceAmount?: boolean
   actualAmount?: boolean
   note?: boolean
   cashAdvance?: boolean | Prisma.CashAdvanceDefaultArgs<ExtArgs>
-  plannedCost?: boolean | Prisma.PlannedCostDefaultArgs<ExtArgs>
+  plannedCost?: boolean | Prisma.CashAdvanceItem$plannedCostArgs<ExtArgs>
+  purchaseRequestItem?: boolean | Prisma.CashAdvanceItem$purchaseRequestItemArgs<ExtArgs>
 }, ExtArgs["result"]["cashAdvanceItem"]>
 
 export type CashAdvanceItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   cashAdvanceId?: boolean
   plannedCostId?: boolean
+  purchaseRequestItemId?: boolean
   advanceAmount?: boolean
   actualAmount?: boolean
   note?: boolean
   cashAdvance?: boolean | Prisma.CashAdvanceDefaultArgs<ExtArgs>
-  plannedCost?: boolean | Prisma.PlannedCostDefaultArgs<ExtArgs>
+  plannedCost?: boolean | Prisma.CashAdvanceItem$plannedCostArgs<ExtArgs>
+  purchaseRequestItem?: boolean | Prisma.CashAdvanceItem$purchaseRequestItemArgs<ExtArgs>
 }, ExtArgs["result"]["cashAdvanceItem"]>
 
 export type CashAdvanceItemSelectScalar = {
   id?: boolean
   cashAdvanceId?: boolean
   plannedCostId?: boolean
+  purchaseRequestItemId?: boolean
   advanceAmount?: boolean
   actualAmount?: boolean
   note?: boolean
 }
 
-export type CashAdvanceItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cashAdvanceId" | "plannedCostId" | "advanceAmount" | "actualAmount" | "note", ExtArgs["result"]["cashAdvanceItem"]>
+export type CashAdvanceItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cashAdvanceId" | "plannedCostId" | "purchaseRequestItemId" | "advanceAmount" | "actualAmount" | "note", ExtArgs["result"]["cashAdvanceItem"]>
 export type CashAdvanceItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cashAdvance?: boolean | Prisma.CashAdvanceDefaultArgs<ExtArgs>
-  plannedCost?: boolean | Prisma.PlannedCostDefaultArgs<ExtArgs>
+  plannedCost?: boolean | Prisma.CashAdvanceItem$plannedCostArgs<ExtArgs>
+  purchaseRequestItem?: boolean | Prisma.CashAdvanceItem$purchaseRequestItemArgs<ExtArgs>
+  receiptItem?: boolean | Prisma.CashAdvanceItem$receiptItemArgs<ExtArgs>
 }
 export type CashAdvanceItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cashAdvance?: boolean | Prisma.CashAdvanceDefaultArgs<ExtArgs>
-  plannedCost?: boolean | Prisma.PlannedCostDefaultArgs<ExtArgs>
+  plannedCost?: boolean | Prisma.CashAdvanceItem$plannedCostArgs<ExtArgs>
+  purchaseRequestItem?: boolean | Prisma.CashAdvanceItem$purchaseRequestItemArgs<ExtArgs>
 }
 export type CashAdvanceItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cashAdvance?: boolean | Prisma.CashAdvanceDefaultArgs<ExtArgs>
-  plannedCost?: boolean | Prisma.PlannedCostDefaultArgs<ExtArgs>
+  plannedCost?: boolean | Prisma.CashAdvanceItem$plannedCostArgs<ExtArgs>
+  purchaseRequestItem?: boolean | Prisma.CashAdvanceItem$purchaseRequestItemArgs<ExtArgs>
 }
 
 export type $CashAdvanceItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CashAdvanceItem"
   objects: {
     cashAdvance: Prisma.$CashAdvancePayload<ExtArgs>
-    plannedCost: Prisma.$PlannedCostPayload<ExtArgs>
+    plannedCost: Prisma.$PlannedCostPayload<ExtArgs> | null
+    purchaseRequestItem: Prisma.$PurchaseRequestItemPayload<ExtArgs> | null
+    receiptItem: Prisma.$PurchaseReceiptItemPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     cashAdvanceId: string
-    plannedCostId: string
+    plannedCostId: string | null
+    purchaseRequestItemId: string | null
     advanceAmount: runtime.Decimal
     actualAmount: runtime.Decimal | null
     note: string | null
@@ -1107,7 +1381,9 @@ readonly fields: CashAdvanceItemFieldRefs;
 export interface Prisma__CashAdvanceItemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   cashAdvance<T extends Prisma.CashAdvanceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvanceDefaultArgs<ExtArgs>>): Prisma.Prisma__CashAdvanceClient<runtime.Types.Result.GetResult<Prisma.$CashAdvancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  plannedCost<T extends Prisma.PlannedCostDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlannedCostDefaultArgs<ExtArgs>>): Prisma.Prisma__PlannedCostClient<runtime.Types.Result.GetResult<Prisma.$PlannedCostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  plannedCost<T extends Prisma.CashAdvanceItem$plannedCostArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvanceItem$plannedCostArgs<ExtArgs>>): Prisma.Prisma__PlannedCostClient<runtime.Types.Result.GetResult<Prisma.$PlannedCostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  purchaseRequestItem<T extends Prisma.CashAdvanceItem$purchaseRequestItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvanceItem$purchaseRequestItemArgs<ExtArgs>>): Prisma.Prisma__PurchaseRequestItemClient<runtime.Types.Result.GetResult<Prisma.$PurchaseRequestItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  receiptItem<T extends Prisma.CashAdvanceItem$receiptItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CashAdvanceItem$receiptItemArgs<ExtArgs>>): Prisma.Prisma__PurchaseReceiptItemClient<runtime.Types.Result.GetResult<Prisma.$PurchaseReceiptItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1140,6 +1416,7 @@ export interface CashAdvanceItemFieldRefs {
   readonly id: Prisma.FieldRef<"CashAdvanceItem", 'String'>
   readonly cashAdvanceId: Prisma.FieldRef<"CashAdvanceItem", 'String'>
   readonly plannedCostId: Prisma.FieldRef<"CashAdvanceItem", 'String'>
+  readonly purchaseRequestItemId: Prisma.FieldRef<"CashAdvanceItem", 'String'>
   readonly advanceAmount: Prisma.FieldRef<"CashAdvanceItem", 'Decimal'>
   readonly actualAmount: Prisma.FieldRef<"CashAdvanceItem", 'Decimal'>
   readonly note: Prisma.FieldRef<"CashAdvanceItem", 'String'>
@@ -1541,6 +1818,63 @@ export type CashAdvanceItemDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many CashAdvanceItems to delete.
    */
   limit?: number
+}
+
+/**
+ * CashAdvanceItem.plannedCost
+ */
+export type CashAdvanceItem$plannedCostArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlannedCost
+   */
+  select?: Prisma.PlannedCostSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlannedCost
+   */
+  omit?: Prisma.PlannedCostOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlannedCostInclude<ExtArgs> | null
+  where?: Prisma.PlannedCostWhereInput
+}
+
+/**
+ * CashAdvanceItem.purchaseRequestItem
+ */
+export type CashAdvanceItem$purchaseRequestItemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseRequestItem
+   */
+  select?: Prisma.PurchaseRequestItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseRequestItem
+   */
+  omit?: Prisma.PurchaseRequestItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseRequestItemInclude<ExtArgs> | null
+  where?: Prisma.PurchaseRequestItemWhereInput
+}
+
+/**
+ * CashAdvanceItem.receiptItem
+ */
+export type CashAdvanceItem$receiptItemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseReceiptItem
+   */
+  select?: Prisma.PurchaseReceiptItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseReceiptItem
+   */
+  omit?: Prisma.PurchaseReceiptItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseReceiptItemInclude<ExtArgs> | null
+  where?: Prisma.PurchaseReceiptItemWhereInput
 }
 
 /**

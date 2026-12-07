@@ -1,0 +1,10 @@
+# Opsi C: Kepala Garasi penyetuju murni (tanpa damage_assessment:create). Pemisahan tugas diuji dengan admin
+# (memegang semua izin) sebagai penyelesai analisis sekaligus calon penerbit.
+put_item "$T_HEAD" "$R3" "$I3" '{"decision":"PERBAIKI","reason":"Perlu perbaikan di bengkel sendiri"}'; expect "kepala garasi tidak boleh menganalisis (penyetuju murni)" 403
+put_item "$T_ADM" "$R3" "$I3" '{"decision":"TIDAK_PERLU_TINDAKAN","reason":"Kerusakan ringan, tidak perlu tindakan"}'; expect "analisis: tidak perlu tindakan" 200
+call POST "/damage-reports/$R3/assessment/finalize" "$T_ADM"; expect "seluruh item tanpa tindakan tidak dapat diselesaikan" 409
+put_item "$T_ADM" "$R3" "$I3" '{"decision":"PERBAIKI","reason":"Perlu perbaikan di bengkel sendiri"}'; expect "ganti keputusan menjadi perbaiki" 200
+call POST "/damage-reports/$R3/assessment/finalize" "$T_ADM"; expect "admin menyelesaikan analisis" 200
+call POST "/damage-reports/$R3/repair-order/issue" "$T_ADM"; expect "penerbit tidak boleh penyelesai analisis (pemisahan tugas)" 403
+call POST "/damage-reports/$R3/repair-order/issue" "$T_HEAD"; expect "kepala garasi (bukan penyelesai analisis) menerbitkan" 200
+eq "hasil" "$(echo "$BODY" | jq -r .outcome)" "ISSUED"

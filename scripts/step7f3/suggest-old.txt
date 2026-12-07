@@ -1,0 +1,13 @@
+    const open = await this.prisma.purchaseRequestItem.findMany({
+      where: {
+        partId: { in: ids },
+        purchaseRequest: { status: { in: [...ACTIVE_STATUSES] } },
+      },
+      select: { partId: true, quantity: true },
+    });
+    const openByPart = new Map<string, Dec>();
+    for (const o of open)
+      openByPart.set(
+        o.partId,
+        (openByPart.get(o.partId) ?? ZERO).plus(o.quantity),
+      );

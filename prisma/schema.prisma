@@ -65,6 +65,7 @@ enum CostBearer {
 enum CashAdvanceType {
   OPERATIONAL // cashbon biaya operasional / pengurusan
   DRIVER_ALLOWANCE // uang jalan
+  PART_PURCHASE // cashbon pembelian suku cadang
 }
 
 // Alur penuh:
@@ -107,6 +108,8 @@ enum ApprovalDocType {
   WORK_ORDER_COST
   CASH_ADVANCE
   ADVANCE_RETURN
+  DAMAGE_REPORT
+  PURCHASE_REQUEST
 }
 
 enum ApprovalStep {
@@ -118,6 +121,10 @@ enum ApprovalStep {
   REPORT_CHECK
   REPORT_APPROVE
   RECEIVE
+  START
+  COMPLETE
+  SUBMIT
+  PRICE
 }
 
 enum ApprovalAction {
@@ -132,6 +139,8 @@ enum AttachmentOwnerType {
   CASH_ADVANCE_EXTRA_COST
   ADVANCE_RETURN
   WORK_ORDER_ITEM
+  DAMAGE_REPORT
+  DAMAGE_INSPECTION
 }
 
 enum AttachmentKind {
@@ -145,6 +154,91 @@ enum AccountingEventStatus {
   PENDING
   POSTED
   FAILED
+}
+
+enum AssetType {
+  TRUCK_HEAD
+  TRAILER
+  CHASSIS
+  OTHER
+}
+
+// IN     = penerimaan (quantityDelta positif)
+// OUT    = pengeluaran (quantityDelta negatif)
+// ADJUST = koreksi/opname (quantityDelta positif atau negatif)
+enum StockMovementType {
+  IN
+  OUT
+  ADJUST
+}
+
+enum StockSourceType {
+  OPENING_BALANCE
+  PURCHASE_RECEIPT
+  REPAIR_ORDER
+  STOCK_OPNAME
+  MANUAL_ADJUSTMENT
+}
+
+enum DamageUrgency {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum DamageReportStatus {
+  DRAFT
+  SUBMITTED
+  INSPECTING
+  CONFIRMED
+  ASSESSED
+  WAITING_PART
+  APPROVED
+  IN_REPAIR
+  DONE
+  REJECTED
+  CANCELLED
+}
+enum DamageInspectionResult {
+  CONFIRMED
+  NOT_PROVEN
+}
+
+// Keputusan analisis per komponen rusak (nama mengikuti dokumen konteks).
+enum AssessmentDecision {
+  PERBAIKI
+  GANTI_PART_BARU
+  GANTI_PART_ALTERNATIF
+  TIDAK_PERLU_TINDAKAN
+}
+
+// 7d hanya menerbitkan (ISSUED). Nilai lain (IN_PROGRESS, DONE, CANCELLED) ditambahkan di 7e.
+enum RepairOrderStatus {
+  ISSUED
+  IN_PROGRESS
+  DONE
+  CANCELLED
+}
+
+// ACTIVE = stok dicadangkan; CONSUMED = dipakai (7e); RELEASED = dilepas.
+enum ReservationStatus {
+  ACTIVE
+  CONSUMED
+  RELEASED
+}
+
+enum PurchaseRequestStatus {
+  DRAFT
+  SUBMITTED
+  PRICED
+  CANCELLED
+}
+
+enum PurchaseRequestSource {
+  WAITING_PART
+  LOW_STOCK
+  MANUAL
 }
 
 // ---------------------------------------------------------------------
@@ -164,23 +258,55 @@ model User {
 
   roles UserRole[]
 
-  createdWorkOrders       WorkOrder[]          @relation("WorkOrderCreatedBy")
-  createdPlannedCosts     PlannedCost[]        @relation("PlannedCostCreatedBy")
-  createdCashAdvances     CashAdvance[]        @relation("CashAdvanceCreatedBy")
-  heldCashAdvances        CashAdvance[]        @relation("CashAdvanceHolder")
-  createdAdvanceReturns   AdvanceReturn[]      @relation("AdvanceReturnCreatedBy")
-  approvalActions         ApprovalHistory[]
-  uploadedAttachments     Attachment[]
-  updatedWorkflowSettings WorkflowSetting[]    @relation("WorkflowSettingUpdatedBy")
-  workflowSettingLogs     WorkflowSettingLog[] @relation("WorkflowSettingLogChangedBy")
-  containerPositionLogs   ContainerPositionLog[]
+  createdWorkOrders           WorkOrder[]               @relation("WorkOrderCreatedBy")
+  createdPlannedCosts         PlannedCost[]             @relation("PlannedCostCreatedBy")
+  createdCashAdvances         CashAdvance[]             @relation("CashAdvanceCreatedBy")
+  heldCashAdvances            CashAdvance[]             @relation("CashAdvanceHolder")
+  createdAdvanceReturns       AdvanceReturn[]           @relation("AdvanceReturnCreatedBy")
+  approvalActions             ApprovalHistory[]
+  uploadedAttachments         Attachment[]
+  updatedWorkflowSettings     WorkflowSetting[]         @relation("WorkflowSettingUpdatedBy")
+  workflowSettingLogs         WorkflowSettingLog[]      @relation("WorkflowSettingLogChangedBy")
+  containerPositionLogs       ContainerPositionLog[]
+  driver                      Driver?
+  stockMovements              StockMovement[]
+  damageReports               DamageReport[]            @relation("DamageReportReportedBy")
+  damageInspections           DamageInspection[]        @relation("DamageInspectionInspector")
+  damageAssessments           DamageAssessment[]        @relation("DamageAssessmentAssessedBy")
+  issuedRepairOrders          RepairOrder[]             @relation("RepairOrderIssuedBy")
+  assessedDamageReports       DamageReport[]            @relation("DamageReportAssessedBy")
+  recordedRepairOrderParts    RepairOrderPart[]         @relation("RepairOrderPartRecordedBy")
+  createdPurchaseRequests     PurchaseRequest[]         @relation("PurchaseRequestCreatedBy")
+  pricedPurchaseRequests      PurchaseRequest[]         @relation("PurchaseRequestPricedBy")
+  refreshTokens               RefreshToken[]
   @@map("users")
+  purchaseReceipts PurchaseReceipt[] @relation("PurchaseReceiptConfirmedBy")
+}
+
+model RefreshToken {
+  id                String    @id @default(uuid(7)) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  familyId          String    @map("family_id") @db.Uuid
+  tokenHash         String    @unique @map("token_hash")
+  expiresAt         DateTime  @map("expires_at") @db.Timestamptz(6)
+  absoluteExpiresAt DateTime  @map("absolute_expires_at") @db.Timestamptz(6)
+  revokedAt         DateTime? @map("revoked_at") @db.Timestamptz(6)
+  replacedById      String?   @map("replaced_by") @db.Uuid
+  ip                String?
+  userAgent         String?   @map("user_agent")
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([familyId])
+  @@map("refresh_tokens")
 }
 
 model Role {
   id          String   @id @default(uuid(7)) @db.Uuid
   code        String   @unique // mis. DIRECTOR, COMMISSIONER
-  name        String // nama tampilan: "Direktur"
+  name        String   // nama tampilan: "Direktur"
   description String?
   isSystem    Boolean  @default(false) @map("is_system") // role bawaan, tidak boleh dihapus
   isActive    Boolean  @default(true) @map("is_active")
@@ -269,23 +395,29 @@ model ChargeType {
 }
 
 model Vehicle {
-  id         String  @id @default(uuid(7)) @db.Uuid
-  plateNo    String  @unique @map("plate_no")
-  ownerCode  String? @map("owner_code")
-  isInternal Boolean @default(false) @map("is_internal")
+  id         String    @id @default(uuid(7)) @db.Uuid
+  plateNo    String    @unique @map("plate_no")
+  ownerCode  String?   @map("owner_code")
+  isInternal Boolean   @default(false) @map("is_internal")
+  assetType  AssetType @default(TRUCK_HEAD) @map("asset_type")
 
   workOrderItems WorkOrderItem[]
+  damageReports  DamageReport[]
 
+  @@index([assetType])
   @@map("vehicles")
 }
 
 model Driver {
-  id    String @id @default(uuid(7)) @db.Uuid
-  code  String @unique
-  name  String
-  phone String?
+  id     String  @id @default(uuid(7)) @db.Uuid
+  code   String  @unique
+  name   String
+  phone  String?
+  userId String? @unique @map("user_id") @db.Uuid
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   workOrderItems WorkOrderItem[]
+  damageReports  DamageReport[]
 
   @@map("drivers")
 }
@@ -356,15 +488,15 @@ model WorkOrderItem {
   vehicle   Vehicle?  @relation(fields: [vehicleId], references: [id])
   driver    Driver?   @relation(fields: [driverId], references: [id])
 
-  currentPosition     ContainerPosition?     @relation(fields: [currentPositionId], references: [id])
-  positionLogs        ContainerPositionLog[]
+  currentPosition ContainerPosition?     @relation(fields: [currentPositionId], references: [id])
+  positionLogs    ContainerPositionLog[]
 
-  plannedCosts        PlannedCost[]
-  billableCharges     BillableCharge[]
-  extraCosts          CashAdvanceExtraCost[]
+  plannedCosts    PlannedCost[]
+  billableCharges BillableCharge[]
+  extraCosts      CashAdvanceExtraCost[]
 
-  @@index([currentPositionId])
   @@unique([workOrderId, lineNo])
+  @@index([currentPositionId])
   @@index([containerNo])
   @@index([vehicleId])
   @@map("work_order_items")
@@ -420,54 +552,59 @@ model BillableCharge {
 // 5. PENGAJUAN DANA (uang jalan & cashbon biaya operasional)
 // ---------------------------------------------------------------------
 model CashAdvance {
-  id            String            @id @default(uuid(7)) @db.Uuid
-  number        String            @unique
-  advanceType   CashAdvanceType   @default(OPERATIONAL) @map("advance_type")
-  workOrderId   String            @map("work_order_id") @db.Uuid
-  advanceDate   DateTime          @map("advance_date") @db.Date
-  recipient     String // penerima dana
-  holderId      String?           @map("holder_user_id") @db.Uuid // staf operasional pemegang dana, wajib membuat LPJ
-  cashAccountId String?           @map("cash_account_id") @db.Uuid
-  transferFee   Decimal           @default(0) @map("transfer_fee") @db.Decimal(18, 2)
-  description   String?
-  status        CashAdvanceStatus @default(DRAFT)
+  id              String              @id @default(uuid(7)) @db.Uuid
+  number          String              @unique
+  advanceType     CashAdvanceType     @default(OPERATIONAL) @map("advance_type")
+  workOrderId     String?             @map("work_order_id") @db.Uuid
+  advanceDate     DateTime            @map("advance_date") @db.Date
+  recipient       String // penerima dana
+  holderId        String?             @map("holder_user_id") @db.Uuid // staf operasional pemegang dana, wajib membuat LPJ
+  cashAccountId   String?             @map("cash_account_id") @db.Uuid
+  transferFee     Decimal             @default(0) @map("transfer_fee") @db.Decimal(18, 2)
+  description     String?
+  status          CashAdvanceStatus   @default(DRAFT)
   // Langkah pengecekan yang berlaku untuk dokumen ini (CHECK, VERIFY_TRANSFER, REPORT_CHECK).
   // Dihitung dari workflow_settings dan total pengajuan selama DRAFT, lalu dibekukan
   // saat dokumen meninggalkan DRAFT agar perubahan pengaturan tidak memengaruhi dokumen berjalan.
-  requiredSteps ApprovalStep[]    @default([]) @map("required_steps")
-  createdById   String?           @map("created_by") @db.Uuid
-  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt     DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  requiredSteps   ApprovalStep[]      @default([]) @map("required_steps")
+  createdById     String?             @map("created_by") @db.Uuid
+  createdAt       DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  workOrder   WorkOrder           @relation(fields: [workOrderId], references: [id])
-  holder      User?               @relation("CashAdvanceHolder", fields: [holderId], references: [id])
-  createdBy   User?               @relation("CashAdvanceCreatedBy", fields: [createdById], references: [id])
-  cashAccount CashAccount?        @relation(fields: [cashAccountId], references: [id])
+  workOrder       WorkOrder?          @relation(fields: [workOrderId], references: [id])
+  holder          User?               @relation("CashAdvanceHolder", fields: [holderId], references: [id])
+  createdBy       User?               @relation("CashAdvanceCreatedBy", fields: [createdById], references: [id])
+  cashAccount     CashAccount?        @relation(fields: [cashAccountId], references: [id])
 
-  items       CashAdvanceItem[]
-  extraCosts  CashAdvanceExtraCost[]
-  returnItems AdvanceReturnItem[]
-  
+  items           CashAdvanceItem[]
+  extraCosts      CashAdvanceExtraCost[]
+  returnItems     AdvanceReturnItem[]
 
   @@index([workOrderId])
   @@index([status, advanceDate])
   @@map("cash_advances")
+  purchaseReceipt PurchaseReceipt?
 }
 
 model CashAdvanceItem {
   id            String   @id @default(uuid(7)) @db.Uuid
   cashAdvanceId String   @map("cash_advance_id") @db.Uuid
-  plannedCostId String   @map("planned_cost_id") @db.Uuid
+  plannedCostId String?   @map("planned_cost_id") @db.Uuid
+  purchaseRequestItemId String?  @map("purchase_request_item_id") @db.Uuid
   advanceAmount Decimal  @map("advance_amount") @db.Decimal(18, 2) // dana yang diberikan
   actualAmount  Decimal? @map("actual_amount") @db.Decimal(18, 2) // realisasi LPJ; null = belum dilaporkan
   note          String?
 
-  cashAdvance CashAdvance @relation(fields: [cashAdvanceId], references: [id], onDelete: Cascade)
-  plannedCost PlannedCost @relation(fields: [plannedCostId], references: [id])
-
+  cashAdvance           CashAdvance           @relation(fields: [cashAdvanceId], references: [id], onDelete: Cascade)
+  plannedCost           PlannedCost?          @relation(fields: [plannedCostId], references: [id])
+  purchaseRequestItem   PurchaseRequestItem?  @relation(fields: [purchaseRequestItemId], references: [id])
+  
+  @@unique([cashAdvanceId, purchaseRequestItemId])
+  @@index([purchaseRequestItemId])
   @@unique([cashAdvanceId, plannedCostId])
   @@index([plannedCostId])
   @@map("cash_advance_items")
+  receiptItem PurchaseReceiptItem?
 }
 
 // Biaya di luar rencana yang dilaporkan saat LPJ (dulu: "tambahan" uang jalan).
@@ -618,6 +755,7 @@ model WorkflowSettingLog {
   @@index([settingId, changedAt])
   @@map("workflow_setting_logs")
 }
+
 model ContainerPosition {
   id        String  @id @default(uuid(7)) @db.Uuid
   code      String  @unique
@@ -645,4 +783,396 @@ model ContainerPositionLog {
 
   @@index([workOrderItemId, createdAt])
   @@map("container_position_logs")
+}
+
+// Satu gudang untuk saat ini (diisi lewat seed), struktur siap bila bertambah.
+model Warehouse {
+  id              String          @id @default(uuid(7)) @db.Uuid
+  code            String          @unique
+  name            String
+  isActive        Boolean         @default(true) @map("is_active")
+
+  balances        StockBalance[]
+  movements       StockMovement[]
+  snapshots       StockPeriodSnapshot[]
+  reservations    StockReservation[]
+
+  @@map("warehouses")
+  purchaseReceipts PurchaseReceipt[]
+}
+
+// Master komponen kendaraan (BAN, REM, BODI, KELISTRIKAN, dst) untuk analisis lintas tahun.
+model VehicleComponent {
+  id                String              @id @default(uuid(7)) @db.Uuid
+  code              String              @unique
+  name              String
+  sortOrder         Int                 @default(0) @map("sort_order")
+  isActive          Boolean             @default(true) @map("is_active")
+
+  parts             Part[]
+  damageReportItems DamageReportItem[]
+
+  @@map("vehicle_components")
+}
+
+model Part {
+  id              String            @id @default(uuid(7)) @db.Uuid
+  code            String            @unique
+  name            String
+  unit            String // satuan: PCS, SET, LITER, dst
+  componentId     String?           @map("component_id") @db.Uuid
+  minStock        Decimal           @default(0) @map("min_stock") @db.Decimal(18, 4)
+  isActive        Boolean           @default(true) @map("is_active")
+  note            String?
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  
+
+  component               VehicleComponent?         @relation(fields: [componentId], references: [id])
+  balances                StockBalance[]
+  movements               StockMovement[]
+  snapshots               StockPeriodSnapshot[]
+  alternatives            PartAlternative[]         @relation("PartAlternativeSource")
+  alternativeOf           PartAlternative[]         @relation("PartAlternativeTarget")
+  assessmentsUsing        DamageAssessment[]        @relation("AssessmentPart")
+  assessmentsOriginal     DamageAssessment[]        @relation("AssessmentOriginalPart")
+  reservations            StockReservation[]
+  repairOrderParts        RepairOrderPart[]
+  purchaseRequestItems    PurchaseRequestItem[]
+
+  @@index([componentId])
+  @@map("parts")
+}
+
+// Satu arah: partId dapat digantikan oleh alternativePartId.
+model PartAlternative {
+  partId            String  @map("part_id") @db.Uuid
+  alternativePartId String  @map("alternative_part_id") @db.Uuid
+  note              String?
+
+  part            Part @relation("PartAlternativeSource", fields: [partId], references: [id], onDelete: Cascade)
+  alternativePart Part @relation("PartAlternativeTarget", fields: [alternativePartId], references: [id], onDelete: Cascade)
+
+  @@id([partId, alternativePartId])
+  @@index([alternativePartId])
+  @@map("part_alternatives")
+}
+
+// Saldo cache. Tersedia = onHand - reserved. avgCost = rata-rata bergerak.
+// Hanya diubah oleh StockService di dalam transaksi yang sama dengan StockMovement.
+// Catatan: avgCost dan unitCost memakai Decimal(18,4) (bukan 18,2) agar rata-rata
+// bergerak tidak menumpuk galat pembulatan; total tetap Decimal(18,2).
+model StockBalance {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  partId      String   @map("part_id") @db.Uuid
+  warehouseId String   @map("warehouse_id") @db.Uuid
+  onHand      Decimal  @default(0) @map("on_hand") @db.Decimal(18, 4)
+  reserved    Decimal  @default(0) @db.Decimal(18, 4)
+  avgCost     Decimal  @default(0) @map("avg_cost") @db.Decimal(18, 4)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  part      Part      @relation(fields: [partId], references: [id])
+  warehouse Warehouse @relation(fields: [warehouseId], references: [id])
+
+  @@unique([partId, warehouseId])
+  @@index([warehouseId])
+  @@map("stock_balances")
+}
+
+// Buku stok APPEND-ONLY (tidak ada updatedAt). Koreksi = movement baru.
+// sourceId tanpa FK (menunjuk ke beberapa tabel, dibedakan sourceType),
+// sama seperti ApprovalHistory/Attachment.
+model StockMovement {
+  id            String            @id @default(uuid(7)) @db.Uuid
+  partId        String            @map("part_id") @db.Uuid
+  warehouseId   String            @map("warehouse_id") @db.Uuid
+  type          StockMovementType
+  quantityDelta Decimal           @map("quantity_delta") @db.Decimal(18, 4)
+  unitCost      Decimal           @default(0) @map("unit_cost") @db.Decimal(18, 4) // IN: harga realisasi; OUT: avgCost saat itu (snapshot)
+  totalCost     Decimal           @default(0) @map("total_cost") @db.Decimal(18, 2) // |quantityDelta| x unitCost
+  onHandAfter   Decimal           @map("on_hand_after") @db.Decimal(18, 4)
+  avgCostAfter  Decimal           @map("avg_cost_after") @db.Decimal(18, 4)
+  sourceType    StockSourceType   @map("source_type")
+  sourceId      String?           @map("source_id") @db.Uuid
+  note          String?
+  actorId       String            @map("actor_id") @db.Uuid
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  part      Part      @relation(fields: [partId], references: [id])
+  warehouse Warehouse @relation(fields: [warehouseId], references: [id])
+  actor     User      @relation(fields: [actorId], references: [id])
+  repairOrderPart     RepairOrderPart?
+
+  @@index([partId, warehouseId, createdAt])
+  @@index([sourceType, sourceId])
+  @@index([createdAt])
+  @@map("stock_movements")
+}
+
+// Saldo penutupan per bulan (saldo awal/akhir bulan cepat dan konsisten dengan opname).
+model StockPeriodSnapshot {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  partId         String   @map("part_id") @db.Uuid
+  warehouseId    String   @map("warehouse_id") @db.Uuid
+  year           Int
+  month          Int
+  openingQty     Decimal  @map("opening_qty") @db.Decimal(18, 4)
+  inQty          Decimal  @map("in_qty") @db.Decimal(18, 4)
+  outQty         Decimal  @map("out_qty") @db.Decimal(18, 4)
+  adjustQty      Decimal  @map("adjust_qty") @db.Decimal(18, 4)
+  closingQty     Decimal  @map("closing_qty") @db.Decimal(18, 4)
+  closingAvgCost Decimal  @map("closing_avg_cost") @db.Decimal(18, 4)
+  closingValue   Decimal  @map("closing_value") @db.Decimal(18, 2)
+  closedAt       DateTime @default(now()) @map("closed_at") @db.Timestamptz(6)
+
+  part      Part      @relation(fields: [partId], references: [id])
+  warehouse Warehouse @relation(fields: [warehouseId], references: [id])
+
+  @@unique([partId, warehouseId, year, month])
+  @@index([year, month])
+  @@map("stock_period_snapshots")
+}
+
+model DamageReport {
+  id              String             @id @default(uuid(7)) @db.Uuid
+  number          String             @unique
+  vehicleId       String             @map("vehicle_id") @db.Uuid
+  reportedById    String             @map("reported_by") @db.Uuid
+  driverId        String?            @map("driver_id") @db.Uuid // snapshot driver yang tertaut ke pelapor saat laporan dibuat
+  urgency         DamageUrgency      @default(MEDIUM)
+  odometerKm      Int?               @map("odometer_km")
+  location        String? // posisi kendaraan saat rusak (teks bebas)
+  description     String? // ringkasan umum; rincian per komponen ada di items
+  status          DamageReportStatus @default(DRAFT)
+  cancelReason    String?            @map("cancel_reason")
+  submittedAt     DateTime?          @map("submitted_at") @db.Timestamptz(6)
+  cancelledAt     DateTime?          @map("cancelled_at") @db.Timestamptz(6)
+  createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  assessedById    String?            @map("assessed_by") @db.Uuid
+  assessedAt      DateTime?          @map("assessed_at") @db.Timestamptz(6)
+
+  inspection      DamageInspection?
+  vehicle         Vehicle              @relation(fields: [vehicleId], references: [id])
+  reportedBy      User                 @relation("DamageReportReportedBy", fields: [reportedById], references: [id])
+  driver          Driver?              @relation(fields: [driverId], references: [id])
+  
+
+  assessedBy      User?               @relation("DamageReportAssessedBy", fields: [assessedById], references: [id])
+  repairOrder     RepairOrder?
+
+  items                DamageReportItem[]
+  purchaseRequestItems PurchaseRequestItem[]
+
+  @@index([vehicleId, createdAt])
+  @@index([reportedById, status])
+  @@index([status, createdAt])
+  @@map("damage_reports")
+}
+
+model DamageReportItem {
+  id             String @id @default(uuid(7)) @db.Uuid
+  damageReportId String @map("damage_report_id") @db.Uuid
+  lineNo         Int    @map("line_no")
+  componentId    String @map("component_id") @db.Uuid
+  description    String
+
+  assessment    DamageAssessment?
+  damageReport  DamageReport     @relation(fields: [damageReportId], references: [id], onDelete: Cascade)
+  component     VehicleComponent @relation(fields: [componentId], references: [id])
+
+  @@unique([damageReportId, lineNo])
+  @@index([componentId])
+  @@map("damage_report_items")
+}
+
+model DamageInspection {
+  id             String                  @id @default(uuid(7)) @db.Uuid
+  damageReportId String                  @unique @map("damage_report_id") @db.Uuid
+  inspectorId    String                  @map("inspector_id") @db.Uuid
+  startedAt      DateTime                @default(now()) @map("started_at") @db.Timestamptz(6)
+  inspectedAt    DateTime?               @map("inspected_at") @db.Timestamptz(6)
+  findings       String?
+  result         DamageInspectionResult?
+
+  damageReport DamageReport @relation(fields: [damageReportId], references: [id])
+  inspector    User         @relation("DamageInspectionInspector", fields: [inspectorId], references: [id])
+
+  @@index([inspectorId, startedAt])
+  @@map("damage_inspections")
+}
+
+model DamageAssessment {
+  id                    String             @id @default(uuid(7)) @db.Uuid
+  damageReportItemId    String             @unique @map("damage_report_item_id") @db.Uuid
+  decision              AssessmentDecision
+  reason                String
+  originalPartId        String?            @map("original_part_id") @db.Uuid
+  partId                String?            @map("part_id") @db.Uuid
+  quantity              Decimal?           @db.Decimal(18, 4)
+  availableAtAssessment Decimal?           @map("available_at_assessment") @db.Decimal(18, 4)
+  estimatedPartCost     Decimal?           @map("estimated_part_cost") @db.Decimal(18, 2)
+  assessedById          String             @map("assessed_by") @db.Uuid
+  createdAt             DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  item         DamageReportItem  @relation(fields: [damageReportItemId], references: [id], onDelete: Cascade)
+  originalPart Part?             @relation("AssessmentOriginalPart", fields: [originalPartId], references: [id])
+  part         Part?             @relation("AssessmentPart", fields: [partId], references: [id])
+  assessedBy   User              @relation("DamageAssessmentAssessedBy", fields: [assessedById], references: [id])
+  reservation  StockReservation?
+
+  @@index([partId])
+  @@map("damage_assessments")
+}
+
+// Header Perintah Perbaikan. Satu per laporan. Rincian part dan pemakaian menyusul di 7e.
+model RepairOrder {
+  id             String            @id @default(uuid(7)) @db.Uuid
+  number         String            @unique
+  damageReportId String            @unique @map("damage_report_id") @db.Uuid
+  status         RepairOrderStatus @default(ISSUED)
+  issuedById     String            @map("issued_by") @db.Uuid
+  issuedAt       DateTime          @default(now()) @map("issued_at") @db.Timestamptz(6)
+
+  damageReport DamageReport @relation(fields: [damageReportId], references: [id])
+  issuedBy     User         @relation("RepairOrderIssuedBy", fields: [issuedById], references: [id])
+  startedAt    DateTime? @map("started_at") @db.Timestamptz(6)
+  completedAt  DateTime? @map("completed_at") @db.Timestamptz(6)
+  cancelledAt  DateTime? @map("cancelled_at") @db.Timestamptz(6)
+  cancelReason String?   @map("cancel_reason")
+  parts        RepairOrderPart[]
+
+  reservations StockReservation[]
+
+  @@map("repair_orders")
+}
+
+// Reservasi stok per baris analisis. Jumlah reservasi ACTIVE per part dan gudang harus sama dengan
+// StockBalance.reserved (dijaga StockService dalam transaksi yang sama; tidak ada CHECK database untuk itu).
+model StockReservation {
+  id                 String            @id @default(uuid(7)) @db.Uuid
+  repairOrderId      String            @map("repair_order_id") @db.Uuid
+  damageAssessmentId String            @unique @map("damage_assessment_id") @db.Uuid
+  partId             String            @map("part_id") @db.Uuid
+  warehouseId        String            @map("warehouse_id") @db.Uuid
+  quantity           Decimal           @db.Decimal(18, 4)
+  status             ReservationStatus @default(ACTIVE)
+  createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  closedAt           DateTime?         @map("closed_at") @db.Timestamptz(6)
+
+  repairOrder RepairOrder       @relation(fields: [repairOrderId], references: [id])
+  assessment  DamageAssessment  @relation(fields: [damageAssessmentId], references: [id])
+  part        Part              @relation(fields: [partId], references: [id])
+  warehouse   Warehouse         @relation(fields: [warehouseId], references: [id])
+  consumedQuantity              Decimal @default(0) @map("consumed_quantity") @db.Decimal(18, 4)
+  usages                        RepairOrderPart[]
+
+  @@index([partId, warehouseId, status])
+  @@index([repairOrderId])
+  @@map("stock_reservations")
+}
+model RepairOrderPart {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  repairOrderId   String   @map("repair_order_id") @db.Uuid
+  reservationId   String   @map("reservation_id") @db.Uuid
+  partId          String   @map("part_id") @db.Uuid
+  quantity        Decimal  @db.Decimal(18, 4)
+  unitCost        Decimal  @map("unit_cost") @db.Decimal(18, 4) // snapshot avgCost saat pengeluaran
+  totalCost       Decimal  @map("total_cost") @db.Decimal(18, 2)
+  stockMovementId String   @unique @map("stock_movement_id") @db.Uuid
+  note            String?
+  recordedById    String   @map("recorded_by") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  repairOrder   RepairOrder      @relation(fields: [repairOrderId], references: [id])
+  reservation   StockReservation @relation(fields: [reservationId], references: [id])
+  part          Part             @relation(fields: [partId], references: [id])
+  stockMovement StockMovement    @relation(fields: [stockMovementId], references: [id])
+  recordedBy    User             @relation("RepairOrderPartRecordedBy", fields: [recordedById], references: [id])
+
+  @@index([repairOrderId])
+  @@index([reservationId])
+  @@index([partId, createdAt])
+  @@map("repair_order_parts")
+}
+
+model PurchaseRequest {
+  id           String                @id @default(uuid(7)) @db.Uuid
+  number       String                @unique
+  status       PurchaseRequestStatus @default(DRAFT)
+  note         String?
+  createdById  String                @map("created_by") @db.Uuid
+  submittedAt  DateTime?             @map("submitted_at") @db.Timestamptz(6)
+  pricedById   String?               @map("priced_by") @db.Uuid
+  pricedAt     DateTime?             @map("priced_at") @db.Timestamptz(6)
+  cancelReason String?               @map("cancel_reason")
+  cancelledAt  DateTime?             @map("cancelled_at") @db.Timestamptz(6)
+  createdAt    DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  createdBy User  @relation("PurchaseRequestCreatedBy", fields: [createdById], references: [id])
+  pricedBy  User? @relation("PurchaseRequestPricedBy", fields: [pricedById], references: [id])
+
+  items PurchaseRequestItem[]
+
+  @@index([status, createdAt])
+  @@index([createdById, status])
+  @@map("purchase_requests")
+}
+
+model PurchaseRequestItem {
+  id                String                @id @default(uuid(7)) @db.Uuid
+  purchaseRequestId String                @map("purchase_request_id") @db.Uuid
+  lineNo            Int                   @map("line_no")
+  partId            String                @map("part_id") @db.Uuid
+  quantity          Decimal               @db.Decimal(18, 4)
+  source            PurchaseRequestSource @default(MANUAL)
+  damageReportId    String?               @map("damage_report_id") @db.Uuid
+  note              String?
+  estimatedUnitCost Decimal?              @map("estimated_unit_cost") @db.Decimal(18, 4)
+  estimatedTotal    Decimal?              @map("estimated_total") @db.Decimal(18, 2)
+
+  purchaseRequest PurchaseRequest @relation(fields: [purchaseRequestId], references: [id], onDelete: Cascade)
+  part            Part            @relation(fields: [partId], references: [id])
+  damageReport    DamageReport?   @relation(fields: [damageReportId], references: [id])
+  advanceItems    CashAdvanceItem[]
+
+  @@unique([purchaseRequestId, lineNo])
+  @@unique([purchaseRequestId, partId])
+  @@index([partId])
+  @@index([damageReportId])
+  @@map("purchase_request_items")
+}
+
+model PurchaseReceipt {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  cashAdvanceId String    @unique @map("cash_advance_id") @db.Uuid
+  warehouseId   String    @map("warehouse_id") @db.Uuid
+  receivedById  String    @map("received_by") @db.Uuid
+  receivedAt    DateTime  @default(now()) @map("received_at") @db.Timestamptz(6)
+  note          String?
+  postedAt      DateTime? @map("posted_at") @db.Timestamptz(6)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  cashAdvance CashAdvance           @relation(fields: [cashAdvanceId], references: [id])
+  warehouse   Warehouse             @relation(fields: [warehouseId], references: [id])
+  receivedBy  User                  @relation("PurchaseReceiptConfirmedBy", fields: [receivedById], references: [id])
+  items       PurchaseReceiptItem[]
+
+  @@index([receivedById])
+  @@map("purchase_receipts")
+}
+
+model PurchaseReceiptItem {
+  id                String  @id @default(uuid(7)) @db.Uuid
+  receiptId         String  @map("receipt_id") @db.Uuid
+  cashAdvanceItemId String  @unique @map("cash_advance_item_id") @db.Uuid
+  receivedQuantity  Decimal @map("received_quantity") @db.Decimal(18, 4)
+
+  receipt         PurchaseReceipt @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+  cashAdvanceItem CashAdvanceItem @relation(fields: [cashAdvanceItemId], references: [id])
+
+  @@index([receiptId])
+  @@map("purchase_receipt_items")
 }
